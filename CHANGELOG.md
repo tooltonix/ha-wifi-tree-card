@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.2.1...v0.3.0) (2026-12-30)
+
+Devices can now be grouped by connection (LAN, 2.4, 5 or 6 GHz), sorted by IP address, and shown with their Wi-Fi standard. Three new options turn this on, also in the visual editor: `group_by_connection`, `sort_by` and `show_wifi_standard`. Devices in the Wi-Fi guest network carry a mark, which was not yet checked with a real guest network. The details of a repeater show what its devices use together right now. The number of a deep level is easier to read in offline and faded rows.
+
+
+### Features
+
+* group and sort devices, mark guests, show the Wi-Fi standard and the traffic of repeaters ([#15](https://github.com/tooltonix/ha-wifi-tree-card/issues/15)) ([99ffb28](https://github.com/tooltonix/ha-wifi-tree-card/commit/99ffb28f58b55ebace00b8c7db3f5f49ca3ce355))
+
 ## [0.2.1](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.2.0...v0.2.1) (2026-12-30)
 
 Corrections: the way to the FRITZ!Box is only shown if it is known, a hint about a poor signal never contains an empty name, and rates just below 1 Gbit/s are written as 1 Gbit/s.
