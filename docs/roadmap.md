@@ -29,6 +29,15 @@ Each version is usable on its own.
 - [x] Mark for devices in the guest network (ROW-9)
 - [x] Rate in use by the devices of a box, repeater or switch, in the details (DET-5)
 
+## 0.4 – Way as a tree
+
+- [x] Way to the FRITZ!Box as a tree, from the box down to the device
+- [x] No number for deep levels in the list any more
+
+## 0.5 – View
+
+- [ ] Change grouping, sorting and the Wi-Fi standard in the card, in a panel of its own
+
 ## Default catalog
 
 - [x] First release, checked with `hacs/action` without exceptions

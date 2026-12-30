@@ -35,7 +35,7 @@ export interface ListContext {
   open(id: string): void;
 }
 
-/** Below this level the indent stops, so that names stay readable on a phone. A number replaces it. */
+/** Below this level the indent stops, so that names stay readable on a phone. Screen readers hear the level. */
 const DEEP = 4;
 
 const linkIcon = ({ links }: MeshNode): string =>
@@ -124,9 +124,7 @@ function row(ctx: ListContext, entry: TreeNode, children: boolean): TemplateResu
   const place = ctx.path === null ? '' : ctx.path.has(node.id) ? 'path' : match ? '' : 'faded';
 
   const content = html`
-    <span class="icon"><ha-icon .icon=${nodeIcon(node)} aria-hidden="true"></ha-icon>${
-      level === null ? nothing : html`<span class="level" aria-hidden="true">${level}</span>`
-    }</span>
+    <span class="icon"><ha-icon .icon=${nodeIcon(node)} aria-hidden="true"></ha-icon></span>
     <span class="text">
       <span class="name">
         ${

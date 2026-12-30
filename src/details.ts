@@ -1,4 +1,4 @@
-import { css, html, type TemplateResult } from 'lit';
+import { css, html, nothing, type TemplateResult } from 'lit';
 import type { DeviceInfo } from './ha/registry';
 import { describeLink, formatRates, formatSignal, type Texts } from './i18n';
 import { nodeIcon } from './list';
@@ -31,11 +31,17 @@ function signalText({ i18n, thresholds }: DetailsContext, signal: number | null)
   return `${formatSignal(i18n, signal)} (${i18n.t(`level_${signalLevel(signal, thresholds)}`)})`;
 }
 
-/** The stops from the device to the box, one below the other. Its own name is already the title. */
-const renderWay = (above: MeshNode[]): TemplateResult =>
+/** Below this step the indent stops, as in the list, so that names stay readable on a phone. */
+const DEEP = 4;
+
+/** From the box down to the device, one step further in with every stop, as in the list. */
+const renderWay = (above: MeshNode[], node: MeshNode): TemplateResult =>
   html`<ol class="way">
-    ${[...above].reverse().map(
-      (stop) => html`<li>
+    ${[...above, node].map(
+      (stop, step) => html`<li
+        class=${step > DEEP ? 'straight' : nothing}
+        style="--step: ${Math.min(step, DEEP)}"
+      >
         <ha-icon .icon=${nodeIcon(stop)} aria-hidden="true"></ha-icon><span>${stop.name}</span>
       </li>`,
     )}
@@ -77,7 +83,11 @@ export const detailsStyles = css`
     position: relative;
     display: flex;
     gap: 12px;
-    padding: 4px 0;
+    --left: calc(var(--step) * 24px);
+    padding: 4px 0 4px var(--left);
+  }
+  .way li:last-child {
+    font-weight: 500;
   }
   .way ha-icon {
     flex: none;
@@ -86,14 +96,34 @@ export const detailsStyles = css`
   .way span {
     min-width: 0;
   }
-  /* The line from one stop to the next, as in the tree. */
-  .way li:not(:last-child)::after {
+  /* The line from one stop to the next, as in the tree: down from the icon, then around the corner. */
+  .way li:not(:last-child)::after,
+  .way li:not(:first-child)::before {
     content: '';
     position: absolute;
+    box-sizing: border-box;
+    border: solid var(--divider-color, #c7c7c7);
+  }
+  .way li:not(:last-child)::after {
     top: 26px;
-    bottom: -2px;
-    left: 9px;
-    border-left: 2px solid var(--divider-color, #c7c7c7);
+    bottom: 0;
+    left: calc(var(--left) + 9px);
+    border-width: 0 0 0 2px;
+  }
+  .way li:not(:first-child)::before {
+    top: 0;
+    left: calc(var(--left) - 15px);
+    width: 13px;
+    height: 15px;
+    border-width: 0 0 2px 2px;
+    border-bottom-left-radius: 8px;
+  }
+  .way li.straight::before {
+    left: calc(var(--left) + 9px);
+    width: 2px;
+    height: 2px;
+    border-width: 0 0 0 2px;
+    border-radius: 0;
   }
 `;
 
@@ -108,7 +138,7 @@ export function renderDetails(ctx: DetailsContext): TemplateResult {
   const reachesBox = above[0]?.kind === 'box';
   const facts: [string, string | TemplateResult | null, boolean?][] = [
     [t('status'), node.online === false ? t('offline') : loose ? t('loose') : null],
-    [t('way'), reachesBox ? renderWay(above) : null, true],
+    [t('way'), reachesBox ? renderWay(above, node) : null, true],
     [t('connection'), link ? describeLink(i18n, link) : null],
     [t('data_rate'), link ? formatRates(i18n, link.rates) : null],
     [
