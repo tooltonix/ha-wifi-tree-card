@@ -2,6 +2,8 @@
 
 ## [0.6.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.5.0...v0.6.0) (2026-12-30)
 
+Repeaters that belong to the mesh have a symbol of their own now, and the details call them mesh repeater. The button for search and filters shows a funnel, so it is easier to tell from the button for the view.
+
 
 ### Features
 
