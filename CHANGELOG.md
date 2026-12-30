@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.2.0...v0.2.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* show the way to the FRITZ!Box only if it is known, and never an empty name in a hint ([#13](https://github.com/tooltonix/ha-wifi-tree-card/issues/13)) ([96bb03a](https://github.com/tooltonix/ha-wifi-tree-card/commit/96bb03a14143b1b33f60feebae12601dfd5733f0))
+
 ## [0.2.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.1.1...v0.2.0) (2026-12-30)
 
 New: tap the IP address in the details to open the web page of a device. The way to the FRITZ!Box is now a list that is easy to read on a phone, and the page behind an open dialog no longer scrolls.
