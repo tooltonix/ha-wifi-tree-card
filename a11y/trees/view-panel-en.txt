@@ -1,0 +1,13 @@
+dialog "View" [modal]
+  heading "View" [level=2]
+  button "Close"
+  heading "Order" [level=3]
+  group "Order"
+    button "Group by connection" [pressed=true]
+    button "Sort by IP address"
+  heading "In each row" [level=3]
+  group "In each row"
+    button "Show the Wi-Fi standard"
+  status [live=polite]
+  text "The card remembers this in this browser only."
+  button "Reset the view"

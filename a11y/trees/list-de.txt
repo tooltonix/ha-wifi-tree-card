@@ -2,6 +2,7 @@ sectionheader
   heading "WLAN-Mesh" [level=2]
   text "19 von 24 Geräten verbunden"
   button "Probleme" [hasPopup=dialog] (5 Probleme)
+  button "Ansicht" [hasPopup=dialog] (Ansicht)
   button "Suchen und filtern" [hasPopup=dialog] (Suchen und filtern)
 status [live=polite]
 list

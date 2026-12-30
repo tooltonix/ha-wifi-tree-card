@@ -100,6 +100,7 @@ test('A11Y-9: every way to close a dialog leads back to its button', async ({ pa
   const openers = {
     '.open-filters': 'open-filters',
     '.open-problems': 'open-problems',
+    '.open-view': 'open-view',
     'button.main >> nth=2': 'm:02:00:00:00:00:13',
   };
   const card = await enter(page, 'list');

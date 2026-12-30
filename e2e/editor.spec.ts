@@ -59,6 +59,18 @@ test.beforeEach(() => save([{ type: 'custom:wifi-tree-card' }]));
 // Other tests add the first card themselves.
 test.afterAll(() => save([]));
 
+test('VIEW-1: the card shows the configuration while the dashboard is edited', async ({ page }) => {
+  await open(page, 'admin', '/mesh-editor', 'en');
+  const card = page.locator('wifi-tree-card').first();
+  await card.getByRole('button', { name: 'View', exact: true }).click();
+  await card.getByRole('button', { name: 'Group by connection' }).click();
+  await expect(card.locator('.group').first()).toBeVisible();
+  await page.goto('/mesh-editor?edit=1');
+  await expect(card.locator('header h2')).toBeVisible();
+  await expect(card.locator('.open-view')).toHaveCount(0);
+  await expect(card.locator('.group')).toHaveCount(0);
+});
+
 for (const language of ['en', 'de'] as const) {
   test(`A11Y-5 A11Y-20 A11Y-22: the visual editor is accessible (${language})`, async ({
     page,

@@ -31,8 +31,10 @@ import { sheetStyles } from './shared/sheet';
 import { renderTool } from './shared/toolbar';
 import { treeStyles } from './shared/tree-styles';
 import { createSource, type SourceState } from './sources/source';
+import { chooseView, readView, saveView, type View } from './view';
+import { renderView } from './view-panel';
 
-type PanelName = 'filters' | 'problems';
+type PanelName = 'filters' | 'problems' | 'view';
 
 /** Its height in px. It stays on top of the scrolling page. */
 const DASHBOARD_HEADER = 56;
@@ -43,12 +45,19 @@ const NO_COUNTS = Object.fromEntries(FILTERS.map((filter) => [filter, 0])) as Re
 >;
 
 export class WifiTreeCard extends LitElement {
-  static override properties = { hass: { attribute: false }, revision: { state: true } };
+  static override properties = {
+    hass: { attribute: false },
+    preview: { attribute: false },
+    revision: { state: true },
+  };
 
   declare hass: HomeAssistant | undefined;
+  /** Set by Home Assistant while the dashboard is edited. */
+  declare preview: boolean | undefined;
   declare revision: number;
 
   private config: CardConfig = parseConfig({});
+  private chosenView = readView();
   private i18n: Texts = localizer('en');
   private source = createSource(() => this.changed());
   private state: SourceState = { status: 'missing', mesh: null, since: null };
@@ -146,12 +155,17 @@ export class WifiTreeCard extends LitElement {
     return this.shadowRoot?.querySelector<HTMLDialogElement>('dialog.panel[open]');
   }
 
+  /** Whoever edits the card has to see what the configuration does. */
+  private get view(): View {
+    return this.preview ? this.config : { ...this.config, ...this.chosenView };
+  }
+
   private changed(): void {
     this.revision++;
   }
 
   protected override shouldUpdate(changed: PropertyValues): boolean {
-    if (changed.has('revision')) return true;
+    if (changed.has('revision') || changed.has('preview')) return true;
     const before = changed.get('hass') as HomeAssistant | undefined;
     const after = this.hass;
     if (!before || !after) return true;
@@ -205,7 +219,8 @@ export class WifiTreeCard extends LitElement {
   /** The tree only depends on the mesh, the sort locale and the options. */
   private updateTree(mesh: Mesh | null): void {
     const { locale } = this.i18n;
-    const key = [mesh, locale];
+    const { sort_by: sortBy, group_by_connection: grouped } = this.view;
+    const key = [mesh, locale, sortBy, grouped];
     if (key.every((value, index) => value === this.treeKey[index])) return;
     this.treeKey = key;
     if (!mesh) {
@@ -216,7 +231,6 @@ export class WifiTreeCard extends LitElement {
     const shown = this.config.show_offline
       ? mesh.nodes
       : mesh.nodes.filter(({ kind, online }) => kind !== 'device' || online === true);
-    const { sort_by: sortBy, group_by_connection: grouped } = this.config;
     this.tree = buildTree({ nodes: shown }, { locale, sortBy, grouped });
     this.nodes = allEntries(this.tree)
       .map(({ node }) => node)
@@ -433,6 +447,12 @@ export class WifiTreeCard extends LitElement {
     this.announcer.say(
       t('position', { name, count: number(next + 1), total: number(matches.length) }),
     );
+  }
+
+  private setView(view: Partial<View>): void {
+    this.chosenView = view;
+    saveView(view);
+    this.changed();
   }
 
   private openPanel(name: PanelName): void {
@@ -659,6 +679,20 @@ export class WifiTreeCard extends LitElement {
               run: () => this.openPanel('problems'),
             })
       }
+      ${
+        this.preview
+          ? nothing
+          : renderTool({
+              name: 'view',
+              icon: 'mdi:tune-variant',
+              label: t('view'),
+              count: 0,
+              description: null,
+              on: false,
+              number,
+              run: () => this.openPanel('view'),
+            })
+      }
       ${renderTool({
         name: 'filters',
         icon: 'mdi:filter-variant',
@@ -748,6 +782,21 @@ export class WifiTreeCard extends LitElement {
       }),
     )}
     ${this.panel(
+      'view',
+      renderView({
+        i18n,
+        view: this.view,
+        changed: Object.keys(this.chosenView).length > 0,
+        announcement: this.announcer.text,
+        choose: (key, value) => this.setView(chooseView(this.chosenView, this.config, key, value)),
+        reset: () => {
+          this.setView({});
+          this.announcer.say(t('view_was_reset'));
+        },
+        close: () => this.closePanel(),
+      }),
+    )}
+    ${this.panel(
       'filters',
       renderFilters({
         ...shared,
@@ -788,9 +837,9 @@ export class WifiTreeCard extends LitElement {
         {
           i18n,
           thresholds: this.config.thresholds,
-          standard: this.config.show_wifi_standard,
-          addresses: this.config.sort_by === 'ip',
-          grouped: this.config.group_by_connection,
+          standard: this.view.show_wifi_standard,
+          addresses: this.view.sort_by === 'ip',
+          grouped: this.view.group_by_connection,
           collapsed: this.collapsed,
           selected: selected?.id ?? null,
           matches: new Set(this.found),
