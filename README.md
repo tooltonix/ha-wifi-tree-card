@@ -19,7 +19,7 @@ It is for everyone with a FRITZ!Box and at least one repeater who wants to know 
   <img src="docs/images/list-light.png" width="560" alt="The card: an indented list with the FRITZ!Box, its repeaters, a switch and their devices. Each row has the kind of connection, the data rate and, on Wi-Fi, the signal strength with bars. Round buttons for problems, view and filters are at the top.">
 </picture>
 
-- The FRITZ!Box, its repeaters and switches, and the devices connected to them. You can collapse and expand branches.
+- The FRITZ!Box, its repeaters and switches, and the devices connected to them. Repeaters in the mesh have a symbol of their own. You can collapse and expand branches.
 - How each device is connected: LAN, or Wi-Fi with its band.
 - The negotiated data rate, and the signal strength of Wi-Fi devices as a number and as bars.
 - For each repeater and switch: its own connection, how fast it is, and how many devices use it.

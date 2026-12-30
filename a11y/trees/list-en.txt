@@ -12,17 +12,17 @@ list
     list
       listitem [level=2]
         button "Collapse Garden repeater" [expanded]
-        button "Offline. Garden repeater Repeater. Offline" [hasPopup=dialog]
+        button "Offline. Garden repeater Mesh repeater. Offline" [hasPopup=dialog]
         list
           listitem [level=3]
             button "Pond pump Device. Offline" [hasPopup=dialog]
       listitem [level=2]
         button "Collapse Library repeater" [expanded]
-        button "Library repeater Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 4 devices" [hasPopup=dialog]
+        button "Library repeater Mesh repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 4 devices" [hasPopup=dialog]
         list
           listitem [level=3]
             button "Collapse Attic repeater" [expanded]
-            button "Attic repeater Repeater. Connection Wi-Fi 2.4 GHz Data rate 117 Mbit/s 2 devices" [hasPopup=dialog]
+            button "Attic repeater Mesh repeater. Connection Wi-Fi 2.4 GHz Data rate 117 Mbit/s 2 devices" [hasPopup=dialog]
             list
               listitem [level=4]
                 button "Attic camera Device. Connection Wi-Fi 2.4 GHz Data rate 13 Mbit/s Signal -79 dBm , poor" [hasPopup=dialog]
@@ -36,7 +36,7 @@ list
             button "Speaker shelf Device. Connection Wi-Fi 5 GHz Data rate 433 Mbit/s Signal -61 dBm , good" [hasPopup=dialog]
       listitem [level=2]
         button "Collapse Studio repeater" [expanded]
-        button "Studio repeater Repeater. Connection LAN Data rate 1 Gbit/s 3 devices" [hasPopup=dialog]
+        button "Studio repeater Mesh repeater. Connection LAN Data rate 1 Gbit/s 3 devices" [hasPopup=dialog]
         list
           listitem [level=3]
             button "Laptop red Device. Connection Wi-Fi 6 GHz Data rate 2.4 Gbit/s Signal -46 dBm , good" [hasPopup=dialog]
