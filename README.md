@@ -24,6 +24,13 @@ It is for everyone with a FRITZ!Box and at least one repeater who wants to know 
 - The negotiated data rate, and the signal strength of Wi-Fi devices as a number and as bars.
 - For each repeater and switch: its own connection, how fast it is, and how many devices use it.
 - Devices without a connection, under **No connection reported**.
+- Devices on the guest network have a suitcase icon and the text **Guest**.
+- Optional: group the devices by connection (`group_by_connection`), sort them by name or IP address (`sort_by`), and show the Wi-Fi standard of Wi-Fi devices (`show_wifi_standard`).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/grouped-dark.png">
+  <img src="docs/images/grouped-light.png" width="560" alt="The card with devices grouped by connection: groups named LAN, Wi-Fi 2.4 GHz and Wi-Fi 5 GHz under the repeaters. The rows show the Wi-Fi standard, and one device is marked Guest.">
+</picture>
 
 A value that the FRITZ!Box does not report is shown as "–", never as 0.
 
@@ -45,7 +52,7 @@ The causes are likely ones, not certain ones. 2.4 GHz alone does not count as a 
 
 ### Details
 
-Tap a device to see its way to the FRITZ!Box, its connection, addresses, area and model, and the likely cause of a problem. The IP address of a connected device opens its web page, if it has one. From there you can open its entity or, as an administrator, its device page. The card is available in English and German.
+Tap a device to see its way to the FRITZ!Box, its connection, addresses, area and model, and the likely cause of a problem. For the box, a repeater or a switch, it also shows the rate that its devices use together at the moment. The IP address of a connected device opens its web page, if it has one. From there you can open its entity or, as an administrator, its device page. The card is available in English and German.
 
 **The card only reads.** It restarts, blocks and changes nothing.
 
@@ -113,6 +120,9 @@ No option is required. You can also set these in the visual editor.
 | `title` | "Wi-Fi mesh" (translated) | Card title |
 | `entity` | found automatically | Topology sensor of FRITZ! Mesh. Only needed if you have more than one. |
 | `show_offline` | `true` | Show devices that are not connected. Repeaters and switches always stay visible. |
+| `show_wifi_standard` | `false` | Show "up to" with the Wi-Fi standard in the row of each device on Wi-Fi |
+| `group_by_connection` | `false` | Group the devices under the box, each repeater and each switch by their kind of connection: LAN, Wi-Fi bands, not reported, offline |
+| `sort_by` | `name` | `name` or `ip`. With `ip`, the rows also show the IP address. Numbers are compared as numbers, so `.9` comes before `.10`. |
 | `report_wifi_repeaters` | `true` | List repeaters on Wi-Fi under **Problems**, as a hint |
 | `thresholds.good` | `-65` | Signal in dBm from which it is good |
 | `thresholds.weak` | `-75` | Signal in dBm from which it is weak. Below it is poor. Must be lower than `good`. |
@@ -134,6 +144,9 @@ thresholds:
 
 - **Data rate:** the rate that both sides negotiated. The slower direction counts for problems and colours. The rate in use at the moment is only in the details, because it is low whenever a device is idle.
 - **Signal:** in dBm. Closer to 0 is better, so -50 is stronger than -80. FRITZ! Mesh has no signal for repeaters.
+- **Rate in use by its devices:** what all devices connected to a box, repeater or switch use together right now. The source does not say which direction is which.
+- **Wi-Fi standard:** shown as "up to", because the source knows what both ends support, not what they use.
+- **Guest:** a device on the Wi-Fi guest network is marked by the name of the access point. A device connected by cable to a guest port is not marked. The guest mark is not yet checked with a real guest network.
 - **Age:** FRITZ! Mesh asks the FRITZ!Box every 60 seconds by default. The card shows what it reports.
 
 ## Troubleshooting
@@ -159,7 +172,8 @@ thresholds:
 FRITZ! Mesh comes with a card of its own, and nothing else has to be installed for it. This card needs the integration too and shows the same data in another way.
 
 - **This card adds** problems with a likely cause, search and filters, signal strength in the list, details for each device and branches that collapse.
-- **The other card has** sorting and grouping, own colours and font size, and several ways to add up data rates.
+- **Both cards** group devices by connection, sort them, and mark devices on the guest network. This card sorts by name or IP address.
+- **The other card has** sorting by MAC address, own colours and font size, and several ways to add up the data rates of a repeater.
 
 Full table: [docs/comparison.md](docs/comparison.md).
 

@@ -16,6 +16,16 @@ export function flag(value: unknown, fallback: boolean, fail: () => never): bool
   return typeof value === 'boolean' ? value : fail();
 }
 
+export function oneOf<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+  fallback: T,
+  fail: () => never,
+): T {
+  if (unset(value)) return fallback;
+  return allowed.find((item) => item === value) ?? fail();
+}
+
 export function numberWithin(
   value: unknown,
   fallback: number,

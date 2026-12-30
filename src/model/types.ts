@@ -17,6 +17,8 @@ export interface Link {
   current: Rates;
   /** dBm. */
   signal: number | null;
+  /** Uses the guest network. False as well if that is not known. */
+  guest: boolean;
 }
 
 export interface MeshNode {
@@ -34,6 +36,8 @@ export interface MeshNode {
   mac: string | null;
   model: string | null;
   firmware: string | null;
+  /** What everything connected to it carried together when the source looked. */
+  traffic: Rates;
   /** An entity of the source for this device. */
   entity: string | null;
 }

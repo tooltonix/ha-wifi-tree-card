@@ -51,6 +51,7 @@ describe('topology sensor of FRITZ! Mesh', () => {
         rates: [864_700, 780_000],
         current: [null, null],
         signal: -58,
+        guest: true,
       },
     ]);
     expect(byName(home, 'Home server').links[0]).toMatchObject({
@@ -83,6 +84,36 @@ describe('topology sensor of FRITZ! Mesh', () => {
       null,
       null,
     ]);
+  });
+
+  it('ROW-9 marks Wi-Fi devices in the guest network', () => {
+    const linkOf = (changes: object) =>
+      byName(read(nodes(box([client(changes)]))), 'Phone').links[0];
+    const guestOf = (interface_name: unknown) => linkOf({ interface_name })?.guest;
+    expect(['AP_GUEST:2G:0', 'ap_guest:2g:0', 'AP:5G:0', '', undefined, 7].map(guestOf)).toEqual([
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+    ]);
+    expect(linkOf({ connection_type: 'LAN', interface_name: 'AP_GUEST:2G:0' })?.guest).toBe(false);
+    expect(linkOf({ interface_name: 'AP_GUEST:5G:0' })?.band).toBe('5');
+  });
+
+  it('DET-5 reads what the devices of a mesh node use together', () => {
+    const trafficOf = (rx: unknown, tx: unknown) =>
+      byName(
+        read(nodes({ ...box(), clients_cur_rx_kbps_total: rx, clients_cur_tx_kbps_total: tx })),
+        'Box',
+      ).traffic;
+    expect(trafficOf(1200, 340)).toEqual([1200, 340]);
+    expect(trafficOf(0, undefined)).toEqual([null, null]);
+    expect(trafficOf('1200', -1)).toEqual([null, null]);
+    expect(trafficOf(Number.NaN, 5)).toEqual([null, 5]);
+    const device = read(nodes(box([client({ clients_cur_rx_kbps_total: 9 })])));
+    expect(byName(device, 'Phone').traffic).toEqual([null, null]);
   });
 
   it('falls back to the last known connection of an offline repeater', () => {

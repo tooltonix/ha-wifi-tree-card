@@ -19,7 +19,7 @@ The card has no backend and never talks to the FRITZ!Box. Dashed parts are plann
 ```text
 src/
   wifi-tree-card.ts     Lit element: state, events, header
-  list.ts               Indented list
+  list.ts               Indented list, with the groups by connection
   details.ts            Device details
   filter-panel.ts       Panel with search and filters
   problem-panel.ts      Panel with problems and likely causes
@@ -67,6 +67,9 @@ State: number of mesh nodes. The attributes matter: `mesh_nodes` with `clients`,
 | Data rate | `max_*_kbps` | Negotiated. 0 means not reported |
 | Momentary rate | `cur_*_kbps` | Only in the details, because it drops on an idle connection |
 | Signal | `signal_strength` | dBm, connected Wi-Fi devices only |
+| Guest network | `interface_name` | Wi-Fi only. True if the name contains `GUEST`. Cable devices on a guest port are not marked |
+| Rate of the devices | `clients_cur_rx_kbps_total`, `clients_cur_tx_kbps_total` | Box, repeaters and switches only. Both directions, not named. Details only, and not while the node is offline. 0 means not reported |
+| Wi-Fi standard | `wifi_standard` | Wi-Fi only. Shown as "up to" in the details and, with `show_wifi_standard`, in the row. Not in repeaters |
 
 A node or device is identified by its MAC address. Without one, by `uid`, else by name and IP address.
 
@@ -76,6 +79,7 @@ The attributes with the topology are not written to the database: the integratio
 
 1. The first node with the role of the box is the root.
 2. Every node goes below its parent. Devices listed several times are merged first (TREE-6).
+   Within a level the order is: repeaters, switches, devices. Then comes the sort key: the name in the user's locale, or the IP address with `sort_by: ip`. An IP address is compared number by number, so .9 comes before .10, and a device without one comes last. With `group_by_connection`, devices are sorted by their group first. The list draws the groups from this order, so search and "next match" follow it too.
 3. What cannot be reached from the root goes under **No connection reported**: nodes without a parent, with an unknown parent, or in a loop. A repeater there keeps its own devices.
 
 Nothing is estimated. The FRITZ!Box knows the real connections.

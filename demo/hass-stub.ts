@@ -42,7 +42,11 @@ const card = document.createElement('wifi-tree-card') as HTMLElement & {
   hass: HomeAssistant;
   setConfig(config: unknown): void;
 };
-card.setConfig({ type: 'custom:wifi-tree-card' });
+const grouped = params.get('view') === 'grouped';
+card.setConfig({
+  type: 'custom:wifi-tree-card',
+  ...(grouped ? { group_by_connection: true, show_wifi_standard: true } : {}),
+});
 card.hass = {
   states,
   devices,

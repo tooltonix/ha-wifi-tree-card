@@ -60,7 +60,7 @@ list
       listitem [level=2]
         button "Network printer Device. Connection LAN Data rate 100 Mbit/s" [hasPopup=dialog]
       listitem [level=2]
-        button "Phone green Device. Connection Wi-Fi 5 GHz Data rate 780 Mbit/s Signal -58 dBm , good" [hasPopup=dialog]
+        button "Phone green Device. Connection Wi-Fi 5 GHz Data rate 780 Mbit/s Guest Signal -58 dBm , good" [hasPopup=dialog]
       listitem [level=2]
         button "Tablet blue Device. Connection Wi-Fi 5 GHz Data rate 961 Mbit/s Signal -48 dBm , good" [hasPopup=dialog]
 heading "No connection reported" [level=3]

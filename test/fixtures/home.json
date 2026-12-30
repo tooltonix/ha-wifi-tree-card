@@ -82,7 +82,7 @@
           "ip": "192.0.2.14",
           "connection_type": "WLAN",
           "connection_state": "CONNECTED",
-          "interface_name": "AP:5G:0",
+          "interface_name": "AP_GUEST:5G:0",
           "cur_rx_kbps": 0,
           "cur_tx_kbps": 0,
           "max_rx_kbps": 864700,

@@ -9,6 +9,7 @@ import { enter, row, type StateName } from './states';
 const SNAPSHOTS: [StateName, Language][] = [
   ['list', 'en'],
   ['list', 'de'],
+  ['grouped', 'en'],
   ['search', 'en'],
   ['filter panel', 'en'],
   ['problem panel', 'en'],

@@ -9,9 +9,9 @@ This page does not claim conformance. It says what was checked, how, and what is
 | | |
 |---|---|
 | Date | 2026-12-30 |
-| Checked | The card before its first release. The automatic checks again for 0.2.1 |
+| Checked | The card before its first release. The automatic checks again for 0.3 |
 | Browser | Chromium only |
-| States | The 23 states in `a11y/states.ts`: list, collapsed, selected, search, filter, both panels, no match, nothing passes the filters, three kinds of details, no new data, no sensor, sensor not ready, unknown sensor, no mesh, missing values, deep levels, long names |
+| States | The 25 states in `a11y/states.ts`: list, grouped, grouped with deep levels, collapsed, selected, search, filter, both panels, no match, nothing passes the filters, three kinds of details, no new data, no sensor, sensor not ready, unknown sensor, no mesh, missing values, deep levels, long names |
 | axe | Each state in light and dark, on phone and desktop, in English and German, and once in a custom theme |
 | Contrast of text and graphics | Each state in light, dark, a custom theme and one with translucent cards |
 | Cut off or overlapping text | Each state at five sizes and text settings, in German, whose texts are longer |
@@ -37,12 +37,12 @@ This page does not claim conformance. It says what was checked, how, and what is
 |---|---|---|---|
 | 1.1.1 Non-text Content | A | Met | Tree: every icon has a text next to it or in the name of its button, or is hidden. Test A11Y-19 |
 | 1.2.1–1.2.5 Audio and video | A, AA | Not applicable | Read: there is no audio or video |
-| 1.3.1 Info and Relationships | A | Met | Tree: headings, nested lists, terms and values. Test A11Y-18 compares every level with the tree |
+| 1.3.1 Info and Relationships | A | Met | Tree: headings, nested lists, terms and values. Test A11Y-18 compares every level with the tree. With grouping, each group is a nested list below its name, test A11Y-18 |
 | 1.3.2 Meaningful Sequence | A | Met | Tree: snapshots in `a11y/trees/`. Keyboard: test A11Y-6 |
 | 1.3.3 Sensory Characteristics | A | Met | Read: no text refers to a place, a shape or a colour |
 | 1.3.4 Orientation | AA | Met | Measured: all states work at 320 × 844 and 320 × 256 px. The styles ask only for the size, never the orientation |
 | 1.3.5 Identify Input Purpose | AA | Not applicable | Read: no field is about the user |
-| 1.4.1 Use of Color | A | Met | Test A11Y-12: every colour has a number, a text or a shape next to it |
+| 1.4.1 Use of Color | A | Met | Test A11Y-12: every colour has a number, a text or a shape next to it. The guest mark is an icon with the word "Guest" |
 | 1.4.2 Audio Control | A | Not applicable | Read: there is no sound |
 | 1.4.3 Contrast (Minimum) | AA | Card: met. Editor: **violated by HA** | axe in every state, test A11Y-10. In the editor, see [known gaps](#known-gaps) |
 | 1.4.4 Resize Text | AA | Met | Measured at 200 % text on phone and desktop, test A11Y-13. Looked at |
