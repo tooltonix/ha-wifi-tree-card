@@ -88,7 +88,7 @@ Start with a fresh instance each time, because the setup creates the users. `HA_
 
 ## Fixtures
 
-- `test/fixtures/home.ts`: an invented home in the format of the topology sensor. The demo and the end-to-end tests use it too
+- `test/fixtures/home.json`: an invented home in the format of the topology sensor. The demo and the end-to-end tests use it too
 - 200 devices: generated in the test
 - Small meshes, and damaged or looping answers, are written in the tests themselves
 
