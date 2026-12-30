@@ -211,7 +211,10 @@ test('SAFE-1 SAFE-3: the card only reads and contacts nobody', async ({ page }) 
   const foreign: string[] = [];
   page.on('websocket', (socket) =>
     socket.on('framesent', ({ payload }) => {
-      if (String(payload).includes('"call_service"')) calls.push(String(payload));
+      const text = String(payload);
+      // Home Assistant's own page logs a command its server does not know. The card sends no commands.
+      const ownLog = text.includes('"domain":"system_log"') && text.includes('unknown_command');
+      if (text.includes('"call_service"') && !ownLog) calls.push(text);
     }),
   );
   page.on('request', (request) => {

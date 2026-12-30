@@ -85,7 +85,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| DET-1 | Details show the status, the way to the FRITZ!Box, connection, data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
+| DET-1 | Details show the status, the way to the FRITZ!Box as a list with one stop per line, connection, data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
 | DET-2 | A repeater shows all its active connections if it has more than one, and its firmware. |
 | DET-3 | The Wi-Fi standard is shown as "up to", because the source knows what both ends support, not what they use. |
 
