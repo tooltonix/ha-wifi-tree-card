@@ -9,7 +9,7 @@ const PLATFORM = 'fritzmesh';
 
 type Raw = Record<string, unknown>;
 
-const KINDS: Record<string, NodeKind> = { master: 'box', slave: 'repeater', switch: 'switch' };
+const KINDS: Record<string, NodeKind> = { master: 'box', switch: 'switch' };
 const MEDIA: Record<string, Medium> = { LAN: 'lan', WLAN: 'wifi' };
 
 const isRecord = (value: unknown): value is Raw =>
@@ -71,7 +71,8 @@ function identify(raw: Raw): Pick<MeshNode, 'id' | 'name' | 'mac' | 'ip'> | null
 function readNode(raw: Raw): MeshNode | null {
   const identity = identify(raw);
   if (!identity) return null;
-  const kind = KINDS[(text(raw.role) ?? '').toLowerCase()] ?? 'device';
+  // Usually `slave`. A mesh node with an unknown role is still no ordinary device.
+  const kind = KINDS[(text(raw.role) ?? '').toLowerCase()] ?? 'repeater';
   const uplinks = present(
     records(raw.uplinks).map((uplink) => link(uplink, uplink.link_type, uplink.interface_name)),
   );

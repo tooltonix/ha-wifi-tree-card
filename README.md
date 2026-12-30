@@ -35,10 +35,10 @@ A value that the FRITZ!Box does not report is shown as "–", never as 0.
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/filters-dark.png">
-  <img src="docs/images/filters-light.png" width="300" alt="The panel with search and filters: a search field, a list of repeaters, areas, LAN and Wi-Fi, bands, weak signals and devices that are not connected.">
+  <img src="docs/images/filters-light.png" width="300" alt="The panel with search and filters: a search field, lists of repeaters and areas to choose from, LAN and Wi-Fi, bands, and weak signals. Weak signals are chosen, which leaves 5 of 24 devices.">
 </picture>
 
-- **Problems:** repeaters and switches that are offline, slow repeater links, poor signals, and repeaters on Wi-Fi instead of LAN. Tap an entry to see the devices, with the likely cause and a next step. The tree then shows only these devices.
+- **Problems:** repeaters and switches that are offline, slow links of repeaters and switches, poor signals, and repeaters on Wi-Fi instead of LAN. Tap an entry to see the devices, with the likely cause and a next step. The tree then shows only these devices.
 - **Search** by name, IP or MAC address, and **filters** for repeater, area, LAN or Wi-Fi, band, weak signal and devices that are not connected.
 
 The causes are likely ones, not certain ones. 2.4 GHz alone does not count as a problem.
@@ -112,7 +112,7 @@ No option is required. You can also set these in the visual editor.
 |---|---|---|
 | `title` | "Wi-Fi mesh" (translated) | Card title |
 | `entity` | found automatically | Topology sensor of FRITZ! Mesh. Only needed if you have more than one. |
-| `show_offline` | `true` | Show devices that are not connected |
+| `show_offline` | `true` | Show devices that are not connected. Repeaters and switches always stay visible. |
 | `report_wifi_repeaters` | `true` | List repeaters on Wi-Fi under **Problems**, as a hint |
 | `thresholds.good` | `-65` | Signal in dBm from which it is good |
 | `thresholds.weak` | `-75` | Signal in dBm from which it is weak. Below it is poor. Must be lower than `good`. |

@@ -51,7 +51,7 @@ Rules:
 
 ## Sources
 
-A source says which entity it reads and turns its state into a `Mesh`: a flat list of nodes, each with its connection to its parent. The model builds the tree. A source that has to ask for its data, such as an action, gets a callback when it is created and calls it when new data has arrived. Adding one means a new file and a line in the list of sources.
+A source says which entity it reads and turns its state into a `Mesh`: a flat list of nodes, each with its connection to its parent. The model builds the tree. A source that has to ask for its data, such as an action, gets a callback when it is created and calls it when new data has arrived. Adding one means a new file and a choice in `createSource`.
 
 ### Topology sensor
 
@@ -59,7 +59,7 @@ State: number of mesh nodes. The attributes matter: `mesh_nodes` with `clients`,
 
 | Value | Field | Notes |
 |---|---|---|
-| Kind | `role` | `master` is the box, `slave` a repeater, `switch` a switch. A second box in the mesh is a `slave` too |
+| Kind | `role` | `master` is the box, `switch` a switch, `slave` and everything unknown a repeater. A second box in the mesh is a `slave` too |
 | Parent of a node | `parent_uid` | Refers to `uid`, not to the MAC address |
 | Connection of a node | `uplinks`, else `parent_*` | `uplinks` lists all active connections, best first |
 | Online | `parent_link_state`, `connection_state` | `CONNECTED`, `DISCONNECTED`, or `unknown` for unassigned devices |
