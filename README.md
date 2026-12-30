@@ -45,7 +45,7 @@ The causes are likely ones, not certain ones. 2.4 GHz alone does not count as a 
 
 ### Details
 
-Tap a device to see its way to the FRITZ!Box, its connection, addresses, area and model, and the likely cause of a problem. From there you can open its entity or, as an administrator, its device page. The card is available in English and German.
+Tap a device to see its way to the FRITZ!Box, its connection, addresses, area and model, and the likely cause of a problem. The IP address of a connected device opens its web page, if it has one. From there you can open its entity or, as an administrator, its device page. The card is available in English and German.
 
 **The card only reads.** It restarts, blocks and changes nothing.
 
@@ -159,7 +159,7 @@ thresholds:
 FRITZ! Mesh comes with a card of its own, and nothing else has to be installed for it. This card needs the integration too and shows the same data in another way.
 
 - **This card adds** problems with a likely cause, search and filters, signal strength in the list, details for each device and branches that collapse.
-- **The other card has** sorting and grouping, links to the web page of a device, own colours and font size, and several ways to add up data rates.
+- **The other card has** sorting and grouping, own colours and font size, and several ways to add up data rates.
 
 Full table: [docs/comparison.md](docs/comparison.md).
 

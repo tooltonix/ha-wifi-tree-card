@@ -51,6 +51,7 @@
   "current_rate": "Gerade genutzt",
   "connected_devices": "Daran verbunden",
   "ip": "IP-Adresse",
+  "open_address": "{name}, öffnet die Weboberfläche des Geräts in einem neuen Tab",
   "mac": "MAC-Adresse",
   "area": "Raum",
   "model": "Modell",

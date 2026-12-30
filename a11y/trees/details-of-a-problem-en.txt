@@ -32,7 +32,8 @@ dialog "Robot mower" [modal]
     term
       text "IP address"
     definition
-      text "192.0.2.20"
+      link "192.0.2.20, opens the web page of the device in a new tab"
+        text "192.0.2.20"
     term
       text "MAC address"
     definition
