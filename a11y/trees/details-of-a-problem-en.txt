@@ -8,7 +8,11 @@ dialog "Robot mower" [modal]
     term
       text "Way to the FRITZ!Box"
     definition
-      text "Robot mower → Studio repeater → FRITZ!Box"
+      list
+        listitem [level=1]
+          text "Studio repeater"
+        listitem [level=1]
+          text "FRITZ!Box"
     term
       text "Connection"
     definition

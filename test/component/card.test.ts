@@ -272,7 +272,6 @@ describe('details', () => {
     const dialog = await openDetails('Robot mower');
     expect(dialog.open).toBe(true);
     for (const part of [
-      'Robot mower → Studio repeater → FRITZ!Box',
       ...['Wi-Fi 2.4 GHz', '-82 dBm (poor)', '192.0.2.', '02:00:00:00:00:0A', 'Garden'],
       ...['up to Wi-Fi 4', 'probably too far from Studio repeater'],
     ]) {
@@ -301,7 +300,7 @@ describe('details', () => {
     expect(changed).toHaveBeenCalled();
 
     const dialog = await openDetails('Library repeater');
-    expect(text(dialog)).toMatch(/Also connectedWi-Fi 2.4 GHz.*Firmware8.20/);
+    expect(text(dialog)).toMatch(/Also connected Wi-Fi 2.4 GHz.*Firmware 8.20/);
     await press(action(dialog, 'Collapse branch'));
     expect(dialog.open).toBe(false);
     expect(labels()).not.toContain('E-reader');
@@ -309,14 +308,28 @@ describe('details', () => {
     expect(labels()).toContain('E-reader');
   });
 
+  it('DET-1 lists the way to the box with one stop per line', async () => {
+    document.body.style.width = '320px';
+    await mount();
+    const dialog = await openDetails('Robot mower');
+    const stops = [...dialog.querySelectorAll('.way li')];
+    expect(stops.map((stop) => stop.textContent?.trim())).toEqual(['Studio repeater', 'FRITZ!Box']);
+    const [first, second] = stops.map((stop) => stop.getBoundingClientRect());
+    expect(second?.top).toBeGreaterThanOrEqual(first?.bottom ?? Number.NaN);
+    // Below its name and not beside it, so that long names have room.
+    const name = dialog.querySelector('.wide dt')?.getBoundingClientRect();
+    expect(first?.top).toBeGreaterThanOrEqual(name?.bottom ?? Number.NaN);
+    document.body.style.width = '';
+  });
+
   it('DET-1 USE-9 shows devices without a connection or an entity', async () => {
     await mount();
     const dialog = await openDetails('Old phone');
-    expect(text(dialog)).toContain('StatusNo connection reported');
+    expect(text(dialog)).toContain('Status No connection reported');
     expect(text(dialog)).not.toContain('Way to');
     expect(action(dialog, 'More info')).toBeUndefined();
     await press('.details .close');
-    expect(text(await openDetails('Garden repeater'))).toContain('StatusOffline');
+    expect(text(await openDetails('Garden repeater'))).toContain('Status Offline');
   });
 
   it('A11Y-9 stays open if it was reopened right after closing', async () => {
