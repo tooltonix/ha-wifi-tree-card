@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.2.1...v0.3.0) (2026-12-30)
+
+
+### Features
+
+* group and sort devices, mark guests, show the Wi-Fi standard and the traffic of repeaters ([#15](https://github.com/tooltonix/ha-wifi-tree-card/issues/15)) ([99ffb28](https://github.com/tooltonix/ha-wifi-tree-card/commit/99ffb28f58b55ebace00b8c7db3f5f49ca3ce355))
+
 ## [0.2.1](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.2.0...v0.2.1) (2026-12-30)
 
 Corrections: the way to the FRITZ!Box is only shown if it is known, a hint about a poor signal never contains an empty name, and rates just below 1 Gbit/s are written as 1 Gbit/s.
