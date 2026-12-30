@@ -2,6 +2,8 @@
 
 ## [0.6.2](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.6.1...v0.6.2) (2026-12-30)
 
+Corrections from a review of the whole card. A choice under **View** no longer gets lost with several cards or tabs. Sorted by IP address, offline devices and the box show their address too. Devices of a repeater that the source lists twice stay visible, and closing the details leads back to the row in more browsers.
+
 
 ### Bug Fixes
 
