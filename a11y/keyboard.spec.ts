@@ -30,8 +30,9 @@ async function tabThrough(page: Page, key: 'Tab' | 'Shift+Tab' = 'Tab'): Promise
 test('A11Y-1 A11Y-6: Tab follows the visual order and leaves the card', async ({ page }) => {
   await enter(page, 'search');
   const stops = await tabThrough(page);
-  expect(stops.slice(0, 4).map(({ name }) => name)).toEqual([
+  expect(stops.slice(0, 5).map(({ name }) => name)).toEqual([
     'open-problems',
+    'open-view',
     'open-filters',
     't:02:00:00:00:00:07',
     'm:02:00:00:00:00:07',
