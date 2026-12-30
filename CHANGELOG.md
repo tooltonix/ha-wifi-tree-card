@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.1.1...v0.2.0) (2026-12-30)
+
+
+### Features
+
+* open the web page of a device from its IP address ([#12](https://github.com/tooltonix/ha-wifi-tree-card/issues/12)) ([a6b29da](https://github.com/tooltonix/ha-wifi-tree-card/commit/a6b29dabf04d00952e403a729d0179d83271b3b5))
+
+
+### Bug Fixes
+
+* keep the page behind a dialog from scrolling ([a6b29da](https://github.com/tooltonix/ha-wifi-tree-card/commit/a6b29dabf04d00952e403a729d0179d83271b3b5))
+* list the way to the FRITZ!Box with one stop per line ([#10](https://github.com/tooltonix/ha-wifi-tree-card/issues/10)) ([98e5b3c](https://github.com/tooltonix/ha-wifi-tree-card/commit/98e5b3c7c081ce4b8d569c388cde8d7cf0bad0c6))
+
 ## [0.1.1](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.1.0...v0.1.1) (2026-12-30)
 
 The card is the same as in 0.1.0. This release follows the first complete check for the default catalog.
