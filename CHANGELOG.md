@@ -2,6 +2,8 @@
 
 ## [0.2.1](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.2.0...v0.2.1) (2026-12-30)
 
+Corrections: the way to the FRITZ!Box is only shown if it is known, a hint about a poor signal never contains an empty name, and rates just below 1 Gbit/s are written as 1 Gbit/s.
+
 
 ### Bug Fixes
 
