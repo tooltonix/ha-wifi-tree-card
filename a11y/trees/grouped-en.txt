@@ -12,7 +12,7 @@ list
     list
       listitem [level=2]
         button "Collapse Studio repeater" [expanded]
-        button "Studio repeater Repeater. Connection LAN Data rate 1 Gbit/s IP address 192.0.2.21 3 devices" [hasPopup=dialog]
+        button "Studio repeater Mesh repeater. Connection LAN Data rate 1 Gbit/s IP address 192.0.2.21 3 devices" [hasPopup=dialog]
         list
           listitem [level=3]
             text "Wi-Fi 2.4 GHz"
@@ -31,11 +31,11 @@ list
                 button "Laptop red Device. Connection Wi-Fi 6 GHz up to Wi-Fi 6E Data rate 2.4 Gbit/s IP address 192.0.2.19 Signal -46 dBm , good" [hasPopup=dialog]
       listitem [level=2]
         button "Collapse Library repeater" [expanded]
-        button "Library repeater Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s IP address 192.0.2.25 4 devices" [hasPopup=dialog]
+        button "Library repeater Mesh repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s IP address 192.0.2.25 4 devices" [hasPopup=dialog]
         list
           listitem [level=3]
             button "Collapse Attic repeater" [expanded]
-            button "Attic repeater Repeater. Connection Wi-Fi 2.4 GHz Data rate 117 Mbit/s IP address 192.0.2.28 2 devices" [hasPopup=dialog]
+            button "Attic repeater Mesh repeater. Connection Wi-Fi 2.4 GHz Data rate 117 Mbit/s IP address 192.0.2.28 2 devices" [hasPopup=dialog]
             list
               listitem [level=4]
                 text "Wi-Fi 2.4 GHz"
@@ -58,7 +58,7 @@ list
                 button "Speaker shelf Device. Connection Wi-Fi 5 GHz up to Wi-Fi 5 Data rate 433 Mbit/s IP address 192.0.2.22 Signal -61 dBm , good" [hasPopup=dialog]
       listitem [level=2]
         button "Collapse Garden repeater" [expanded]
-        button "Offline. Garden repeater Repeater. Offline" [hasPopup=dialog]
+        button "Offline. Garden repeater Mesh repeater. Offline" [hasPopup=dialog]
         list
           listitem [level=3]
             text "Offline"

@@ -63,7 +63,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 | ID | Requirement |
 |---|---|
 | ROW-1 | A device shows a symbol, its name, **LAN** or **Wi-Fi** with the band, its data rate, and for Wi-Fi the signal strength in dBm plus bars. Symbol and text both tell LAN from Wi-Fi. |
-| ROW-2 | A repeater or switch shows how it is connected (LAN or Wi-Fi with the band), the data rate of that connection and the number of devices that are connected to it right now. |
+| ROW-2 | A repeater in the mesh has a symbol of its own, and its details call it **Mesh repeater**. A repeater that the FRITZ!Box does not count as part of the mesh arrives as a device and looks like one. A repeater or switch shows how it is connected (LAN or Wi-Fi with the band), the data rate of that connection and the number of devices that are connected to it right now. |
 | ROW-3 | A missing value is shown as "–", never as 0. Values that do not exist, such as the signal of a cable or of a repeater, are left out. |
 | ROW-4 | An offline device is dimmed and says **Offline**. This is no warning, because phones leave the house. An offline repeater carries a warning icon with text for screen readers. |
 | ROW-5 | Tapping a device selects it and opens its details (DET-1). |

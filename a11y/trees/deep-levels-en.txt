@@ -12,31 +12,31 @@ list
     list
       listitem [level=2]
         button "Collapse Extension repeater number 1" [expanded]
-        button "Extension repeater number 1 Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+        button "Extension repeater number 1 Mesh repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
         list
           listitem [level=3]
             button "Collapse Extension repeater number 2" [expanded]
-            button "Extension repeater number 2 Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+            button "Extension repeater number 2 Mesh repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
             list
               listitem [level=4]
                 button "Collapse Extension repeater number 3" [expanded]
-                button "Extension repeater number 3 Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                button "Extension repeater number 3 Mesh repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
                 list
                   listitem [level=5]
                     button "Collapse Extension repeater number 4" [expanded]
-                    button "Extension repeater number 4 Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                    button "Extension repeater number 4 Mesh repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
                     list
                       listitem [level=6]
                         button "Collapse Extension repeater number 5" [expanded]
-                        button "Extension repeater number 5 Repeater. Level 5. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                        button "Extension repeater number 5 Mesh repeater. Level 5. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
                         list
                           listitem [level=7]
                             button "Collapse Extension repeater number 6" [expanded]
-                            button "Extension repeater number 6 Repeater. Level 6. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                            button "Extension repeater number 6 Mesh repeater. Level 6. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
                             list
                               listitem [level=8]
                                 button "Collapse Extension repeater number 7" [expanded]
-                                button "Extension repeater number 7 Repeater. Level 7. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                                button "Extension repeater number 7 Mesh repeater. Level 7. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
                                 list
                                   listitem [level=9]
-                                    button "Extension repeater number 8 Repeater. Level 8. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s" [hasPopup=dialog]
+                                    button "Extension repeater number 8 Mesh repeater. Level 8. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s" [hasPopup=dialog]

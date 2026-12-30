@@ -38,6 +38,11 @@ Each version is usable on its own.
 
 - [x] Change grouping, sorting and the Wi-Fi standard in the card, in a panel of its own
 
+## 0.6 – Mesh symbol
+
+- [x] Repeaters in the mesh have a symbol of their own and are called mesh repeater
+- [x] A funnel for the filter button, because its lines looked like sorting next to the button for the view
+
 ## Default catalog
 
 - [x] First release, checked with `hacs/action` without exceptions

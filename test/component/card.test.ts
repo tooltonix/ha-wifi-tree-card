@@ -159,6 +159,12 @@ describe('list', () => {
     const icon = (name: string) =>
       (row(name).querySelector('.icon ha-icon') as HTMLElement & { icon: string }).icon;
     expect([icon('Robot mower'), icon('Home server')]).toEqual(['mdi:wifi', 'mdi:ethernet']);
+    // Only what belongs to the mesh has its symbol.
+    expect([icon('Studio repeater'), icon('Workshop switch')]).toEqual([
+      'mdi:access-point-network',
+      'mdi:switch',
+    ]);
+    expect(text(row('Studio repeater'))).toContain('Mesh repeater. ');
     expect(text(row('Library repeater'))).toMatch(/Wi-Fi 5 GHz.*867 Mbit\/s.*4 devices/);
     expect(row('Library repeater').querySelector('.link')).toBeNull();
     expect(text(row('Studio repeater'))).toMatch(/LAN.*1 Gbit\/s.*3 devices/);

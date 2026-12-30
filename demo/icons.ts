@@ -3,8 +3,8 @@
 // Simple shapes instead of the Material Design Icons.
 const SHAPES: Record<string, string> = {
   'mdi:router-wireless': 'M3 14h18v7H3zM6 6h2v7H6zM16 6h2v7h-2z',
-  'mdi:access-point':
-    'M12 9a3 3 0 0 1 1 5.8V21h-2v-6.2A3 3 0 0 1 12 9zM5 5l1.5 1.5a8 8 0 0 0 0 11L5 19A10 10 0 0 1 5 5zM19 5a10 10 0 0 1 0 14l-1.5-1.5a8 8 0 0 0 0-11z',
+  'mdi:access-point-network':
+    'M12 6a2 2 0 0 1 1 3.7V16h3v2h5v2h-5v2H8v-2H3v-2h5v-2h3V9.7A2 2 0 0 1 12 6zM7 3l1.4 1.4a5 5 0 0 0 0 7.2L7 13A7 7 0 0 1 7 3zM17 3a7 7 0 0 1 0 10l-1.4-1.4a5 5 0 0 0 0-7.2z',
   'mdi:switch': 'M4 4h16v8H4zM7 7v2h2V7zm4 0v2h2V7zm4 0v2h2V7zM11 12h2v5h7v2H4v-2h7z',
   'mdi:ethernet': 'M4 5h16v14h-3v-4h-2v4h-2v-4h-2v4H9v-4H7v4H4z',
   'mdi:wifi':
@@ -21,7 +21,8 @@ const SHAPES: Record<string, string> = {
   'mdi:alert': 'M12 3l10 18H2z',
   'mdi:alert-outline': 'M12 2L1 21h22zm0 4l7.5 13h-15zm-1 4h2v4h-2zm0 5h2v2h-2z',
   'mdi:tune-variant': 'M3 6h9v2H3zM16 6h5v2h-5zM13 4h2v6h-2zM3 16h5v2H3zM12 16h9v2h-9zM9 14h2v6H9z',
-  'mdi:filter-variant': 'M3 6h18v2H3zm3 5h12v2H6zm4 5h4v2h-4z',
+  'mdi:filter-outline':
+    'M3 3h18v2.4L15 12.6V21l-6-3v-5.4L3 5.4zM5.8 5l5.2 6.6v5.2l2 1v-6.2L18.2 5z',
   'mdi:checkbox-blank-outline': 'M3 3v18h18V3zm2 2h14v14H5z',
   'mdi:checkbox-marked': 'M3 3v18h18V3zm7 14l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8z',
   'mdi:close': 'M5 7l2-2 5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z',

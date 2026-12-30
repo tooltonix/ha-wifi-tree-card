@@ -3,7 +3,7 @@
   "card_description": "Dein FRITZ!Box-Mesh als übersichtliche Liste. Braucht die Integration FRITZ! Mesh.",
   "connected": "{count} von {total} Geräten verbunden",
   "box": "FRITZ!Box",
-  "repeater": "Repeater",
+  "repeater": "Mesh-Repeater",
   "switch": "Switch",
   "device": "Gerät",
   "lan": "LAN",
