@@ -30,7 +30,7 @@ export interface ProblemOptions {
 }
 
 /** Offline, or in the mesh without any connection to it. */
-const isLost = (node: MeshNode): boolean =>
+export const isLost = (node: MeshNode): boolean =>
   isInfrastructure(node) &&
   (node.online === false || (node.online === null && node.parent === null));
 
