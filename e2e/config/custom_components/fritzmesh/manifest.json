@@ -1,0 +1,10 @@
+{
+  "domain": "fritzmesh",
+  "name": "FRITZ! Mesh (stand-in)",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/tooltonix/ha-wifi-tree-card/blob/main/docs/testing.md",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.0.0"
+}

@@ -16,7 +16,7 @@ This page does not claim conformance. It says what was checked, how, and what is
 | Contrast of text and graphics | Each state in light, dark, a custom theme and one with translucent cards |
 | Cut off or overlapping text | Each state at five sizes and text settings, in German, whose texts are longer |
 | Screenshots | 22 pictures: most states, some of them dark, translucent, at 200 % text, with forced colours, at 320 px and at 320 × 256 px |
-| Visual editor | **Not checked yet**, see [known gaps](#known-gaps) |
+| Visual editor | In a real Home Assistant 2026.12, both languages, light theme, phone and desktop |
 
 **Kinds of check:**
 
@@ -44,7 +44,7 @@ This page does not claim conformance. It says what was checked, how, and what is
 | 1.3.5 Identify Input Purpose | AA | Not applicable | Read: no field is about the user |
 | 1.4.1 Use of Color | A | Met | Test A11Y-12: every colour has a number, a text or a shape next to it |
 | 1.4.2 Audio Control | A | Not applicable | Read: there is no sound |
-| 1.4.3 Contrast (Minimum) | AA | Met | axe in every state, test A11Y-10 |
+| 1.4.3 Contrast (Minimum) | AA | Card: met. Editor: **violated by HA** | axe in every state, test A11Y-10. In the editor, see [known gaps](#known-gaps) |
 | 1.4.4 Resize Text | AA | Met | Measured at 200 % text on phone and desktop, test A11Y-13. Looked at |
 | 1.4.5 Images of Text | AA | Met | Read: there are none |
 | 1.4.10 Reflow | AA | Met | Measured at 320 px and 320 × 256 px, test A11Y-14. Looked at |
@@ -56,7 +56,7 @@ This page does not claim conformance. It says what was checked, how, and what is
 
 | Criterion | Level | Result | Check and evidence |
 |---|---|---|---|
-| 2.1.1 Keyboard | A | Met | Keyboard: a task from start to end, test A11Y-1 |
+| 2.1.1 Keyboard | A | Met | Keyboard: a task from start to end, test A11Y-1. Editor: `e2e/editor.spec.ts` |
 | 2.1.2 No Keyboard Trap | A | Met | Keyboard: Tab leaves the card, Esc leaves every dialog. Tests A11Y-6 and A11Y-9 |
 | 2.1.4 Character Key Shortcuts | A | Not applicable | Read: the only shortcut is Esc |
 | 2.2.1 Timing Adjustable | A | Not applicable | Read: nothing has a time limit |
@@ -88,8 +88,8 @@ This page does not claim conformance. It says what was checked, how, and what is
 | 3.2.3 Consistent Navigation | AA | HA | Read: concerns sets of pages |
 | 3.2.4 Consistent Identification | AA | Met | Texts, read: the same function has the same name |
 | 3.2.6 Consistent Help | A | HA | Read: concerns sets of pages |
-| 3.3.1 Error Identification | A | Open | Only the editor has input that can be wrong |
-| 3.3.2 Labels or Instructions | A | Card: met. Editor: open | Test A11Y-20 |
+| 3.3.1 Error Identification | A | Met | Editor: `e2e/editor.spec.ts` enters a wrong value |
+| 3.3.2 Labels or Instructions | A | Met | Tests A11Y-20, card and editor |
 | 3.3.3 Error Suggestion | AA | Met | Texts, read: every configuration error names the field and what it accepts |
 | 3.3.4 Error Prevention | AA | Not applicable | Read: no legal, financial or stored data |
 | 3.3.7 Redundant Entry | A | Not applicable | Read: nothing is asked twice. Closing a panel keeps the input, test A11Y-9 |
@@ -112,7 +112,7 @@ A11Y-21 (forced colours) was simulated in Chromium and looked at, but not checke
 
 - **Not tested with real screen readers** (NVDA, JAWS, VoiceOver, TalkBack), voice control, switch devices or a real high contrast mode. Not verifiable with the means of this project. Nobody should conclude that they work.
 - **Only Chromium was used.** Firefox and Safari were not checked.
-- **A11Y-5, visual editor:** its check in a real Home Assistant is still missing.
+- **Visual editor, 1.4.3:** in the default dark theme, the labels inside the text fields of Home Assistant have a contrast of 4.34:1 instead of 4.5:1. This was measured with the sister project [ha-zigbee-tree-card](https://github.com/tooltonix/ha-zigbee-tree-card), whose editor has the same fields. They and their colours belong to Home Assistant. axe checks the editor in the light theme only, so that nothing has to be ignored.
 - **Themes, 1.4.3 and 1.4.11:** the card uses the colours of the theme. If they are too weak against each other, so is the card. With translucent cards, the contrast of the list also depends on the wallpaper behind the card.
 - **Truncated names:** a long name ends with "…" after two lines. The details show it in full.
 - **Decoration below 3:1:** the vertical guide lines and the unlit bars. The indent, the level for screen readers and the number say the same.
