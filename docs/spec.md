@@ -1,0 +1,228 @@
+# Specification
+
+Status: 2026-12-30. Requirements marked **Planned** are not part of version 0.1. The order of the work is in the [roadmap](roadmap.md). Requirement IDs are stable; tests refer to them. The IDs A11Y-*, USE-*, THEME-*, I18N-* mean the same as in [ha-zigbee-tree-card](https://github.com/tooltonix/ha-zigbee-tree-card), the sister project of this card.
+
+## 1. Problem
+
+A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi-Fi, and how well. Its own mesh view is a drawing in the user interface of the box. On a dashboard, a drawing gets hard to read on a phone. An indented list with one row per device stays readable at any size.
+
+## 2. Goals and non-goals
+
+**Goals**
+
+- One readable row per device at 320 px width, without horizontal scrolling.
+- Shows at a glance what hangs on which repeater, and how that repeater is connected.
+- Finds problems of the mesh for the user instead of only drawing it, with a likely cause and a next step.
+- Works for every Home Assistant user, not only administrators.
+- Honest about missing or outdated data.
+- Looks and works like Zigbee Tree Card.
+
+**Non-goals for 1.0**
+
+- Controlling anything: no restarting, blocking, renaming or waking of devices.
+- An own integration. The data comes from existing ones ([ADR 2](adr/0002-topology-sensor-as-first-source.md)).
+- A drawn graph or floor plan.
+- Long-term history, statistics and notifications.
+- Mesh systems of other manufacturers.
+- Looking up the manufacturer of a device by its MAC address, because that needs a request to a third party.
+
+## 3. Requirements
+
+### Layout
+
+| ID | Requirement |
+|---|---|
+| LAY-1 | An indented list with one row per device. Names use up to two lines. After four levels the indent stops and a number shows the level. |
+
+### Data sources
+
+| ID | Requirement |
+|---|---|
+| SRC-1 | The card reads the topology sensor of the integration [FRITZ! Mesh](https://github.com/werthdavid/homeassistant-fritzmesh) (version 1.3.7 or newer). It finds the sensor by its content, so a renamed sensor works too. With several, `entity` chooses one. |
+| SRC-2 | It works for all users, including read-only ones. |
+| SRC-3 | Only `src/sources/` knows field names of an integration. A further source can be added without changing the model or the interface. |
+| SRC-4 | Unknown, missing or damaged fields never cause an error card. A value that cannot be read counts as missing. |
+| SRC-5 | If the sensor becomes unavailable, for example because the FRITZ!Box does not answer, the card keeps the last known mesh, says so and names the time. With nothing known yet, it says what is missing. |
+| SRC-6 | **Planned.** The action `fritz.get_mesh_info` of the built-in integration FRITZ!Box Tools as a second source. |
+
+### Tree structure
+
+| ID | Requirement |
+|---|---|
+| TREE-1 | The FRITZ!Box is the root. Repeaters and switches are nested below what they are connected to, devices below theirs. A repeater behind a repeater is nested too. |
+| TREE-2 | Within a level, repeaters come first, then switches, then devices. Each group is sorted by name using the user's locale. The order does not depend on live values, so rows do not jump. |
+| TREE-3 | A node with children can be collapsed and expanded. Everything is expanded initially. The state lasts while the card is on screen. |
+| TREE-4 | Devices without a known connection appear under **No connection reported**, never silently dropped. A short text explains it. |
+| TREE-5 | Loops and references to unknown nodes never cause an endless loop or an error card. |
+| TREE-6 | A device that the source lists several times, for example with a stale connection to another repeater, appears once. A connected entry wins, then a cable, then the faster one. |
+
+### Device row
+
+| ID | Requirement |
+|---|---|
+| ROW-1 | A device shows a symbol, its name, **LAN** or **Wi-Fi** with the band, its data rate, and for Wi-Fi the signal strength in dBm plus bars. Symbol and text both tell LAN from Wi-Fi. |
+| ROW-2 | A repeater or switch shows how it is connected (LAN or Wi-Fi with the band), the data rate of that connection and the number of devices that are connected to it right now. |
+| ROW-3 | A missing value is shown as "–", never as 0. Values that make no sense, such as the signal of a cable, are left out. |
+| ROW-4 | An offline device is dimmed and says **Offline**. This is no warning, because phones leave the house. An offline repeater carries a warning icon with text for screen readers. |
+| ROW-5 | Tapping a device selects it and opens its details (DET-1). |
+| ROW-6 | Connector lines use the colour of the connection below them. Colour is never the only signal. |
+| ROW-7 | The data rate is the negotiated one of the slower direction. The momentary rate drops to almost nothing on an idle connection and would look like a problem. |
+
+### Find and follow
+
+| ID | Requirement |
+|---|---|
+| FIND-1 | Search by name, IP address, MAC address, area and model, ignoring case, accents and the separators of a MAC address. It marks the matches and scrolls to the first. Enter or **Show** in the panel closes it and leads to the match. The bar at the bottom of the card then shows the position among the matches, and a button moves to the next. |
+| FIND-2 | Selecting a device fades everything but the device and its path to the FRITZ!Box, and shows its name in bold. The background of a row never changes. The text of faded rows stays readable. |
+| FIND-3 | Filters: LAN, Wi-Fi, each band that occurs, weak signal, offline. They apply at once and can be combined. Each number says what a tap leaves. With none left, the filter is disabled. Filters that exclude each other, such as two bands, replace each other. Matching devices stay visible together with their path. |
+| FIND-4 | A visible **Clear** button in the panel and in the bar at the bottom of the card resets selection, search and filters. Esc does the same while no panel or dialog is open. Closing the panel resets nothing. |
+| FIND-5 | Two dropdowns filter by area and by what a device is connected to. They offer only what occurs, with the number of devices that the other filters leave, and combine with them. |
+| FIND-6 | The header has up to two round buttons with an icon only: problems (only if there are any) and filter. Numbers show how many problems and how many active filters there are; a search counts as one. The buttons each open a panel that slides in from the right, on phones too. A panel closes with Esc, its close button or a tap next to it, and the focus returns to its button. |
+| FIND-7 | Each panel says how many devices are left. Its button **Show** closes the panel and moves the focus to the current match, or to the first device that is left. |
+| FIND-8 | An open problem and the search with its filters replace each other: choosing one resets the other, and the panel says so beforehand. |
+
+### Device details
+
+| ID | Requirement |
+|---|---|
+| DET-1 | Details show the status, the way to the FRITZ!Box, connection, data rate in both directions, signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
+| DET-2 | A repeater shows all its active connections if it has more than one, and its firmware. |
+| DET-3 | The Wi-Fi standard is shown as "up to", because the source knows what both ends support, not what they use. |
+
+### Problems
+
+| ID | Requirement |
+|---|---|
+| INS-1 | A panel (FIND-6) lists the problems: offline repeaters, slow connections of repeaters, poor signal, repeaters on Wi-Fi. Tapping an entry lists its devices and filters the tree to them, and tapping a device closes the panel and leads to its row. With no problems, there is no button for them. |
+| INS-2 | Each device in an entry has at least one likely cause and a next step. |
+| INS-3 | If a repeater is offline behind another offline repeater, the card names the first one as the likely cause. |
+| INS-4 | No problem on their own: the 2.4 GHz band, an offline device, a weak but usable signal, an unknown value. |
+| INS-5 | A repeater on Wi-Fi is a hint, not a fault. `report_wifi_repeaters: false` turns this entry off. |
+
+Rules: every rule is a pure function with its own tests, without AI and without a network request. Wording states likelihood ("probably"), never certainty.
+
+### Safety and privacy
+
+| ID | Requirement |
+|---|---|
+| SAFE-1 | The card only reads. It calls no Home Assistant action and changes nothing in Home Assistant or the FRITZ!Box. |
+| SAFE-2 | Device names are rendered as text, never as HTML. |
+| SAFE-3 | The card makes no requests to third parties and has no telemetry. It stores nothing in the browser. |
+
+### Accessibility
+
+The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA for the whole card, in every view and state, and for the visual editor as far as the card controls it. This is also the bar that [Home Assistant sets for itself](https://contributors.home-assistant.io/design/foundations/accessibility/). Level AAA applies only where a requirement says so.
+
+**Open** means: not implemented or not proven yet. [accessibility.md](accessibility.md) lists the result for each WCAG criterion. Numbers in brackets are WCAG success criteria. Requirements marked *own rule* go beyond WCAG and Home Assistant's guidelines.
+
+| ID | Status | Requirement |
+|---|---|---|
+| A11Y-1 | open | All functions work by keyboard with a visible focus. Expand buttons expose `aria-expanded` and name the device. |
+| A11Y-2 | open | Touch targets are at least 44 × 44 px (2.5.5, AAA). Automated checks find no WCAG 2.2 AA violations in light and dark themes. |
+| A11Y-3 | open | Animations, such as the sliding panel, respect `prefers-reduced-motion`. |
+| A11Y-4 | open | Dialogs are native modal dialogs with a name. The page behind them cannot be reached by keyboard. A dialog never opens again by itself, and closes if the card leaves the page. |
+| A11Y-5 | open | Every WCAG 2.2 criterion of level A and AA is met, or accessibility.md names the gap and its reason. "The automated check finds nothing" is not proof on its own. The automated check covers every state of the card, not only the list. |
+| A11Y-6 | open | The focus follows the visual order, top to bottom (2.4.3), and Tab leaves the card again (2.1.2). If a focused control disappears, the focus moves to a control that is still there, never to the start of the page. |
+| A11Y-7 | open | The focused control is never covered by other content, such as the bar at the bottom of the card (2.4.11). *Own rule:* it is fully visible, not only in part. |
+| A11Y-8 | open | The focus indicator is at least 2 px thick and has a contrast of at least 3:1 to what is next to it (1.4.11). |
+| A11Y-9 | open | Every dialog and panel has a role, a name and a visible close button (4.1.2). The focus moves into it when it opens and back to the control that opened it when it closes, unless the user chose to go elsewhere. Esc, the close button and a tap next to it close it. Closing never discards input. |
+| A11Y-10 | open | Text has a contrast of at least 4.5:1, large text 3:1 (1.4.3). This includes faded and dimmed rows. |
+| A11Y-11 | open | Icons with a meaning, the bars, borders of input fields and the look of states such as "on" have a contrast of at least 3:1 (1.4.11), including in faded and dimmed rows. Disabled controls are exempt. |
+| A11Y-12 | open | Colour is never the only signal (1.4.1): a number, a text or a shape says the same. |
+| A11Y-13 | open | With text at 200 %, by zoom or by larger text alone, nothing overlaps or gets cut off, and all functions stay usable (1.4.4). A name may end with "…" if the details show it in full. |
+| A11Y-14 | open | At a width of 320 px, and at 320 × 256 px (400 % zoom on a small desktop screen), nothing scrolls sideways and all functions stay usable (1.4.10). This includes panels and dialogs. |
+| A11Y-15 | open | With the text spacing of 1.4.12, nothing overlaps or gets cut off. The exception for names in A11Y-13 applies. |
+| A11Y-16 | open | Screen readers learn about results without a change of focus (4.1.3): the sensor becomes unavailable or comes back, number of devices left by search and filters, no match, and the position among the matches. |
+| A11Y-17 | open | Changes of live values, such as signal strength or data rate, are never announced. |
+| A11Y-18 | open | The structure is available without seeing it (1.3.1, 1.3.2): the title and groups are headings, devices are nested lists whose depth matches the tree, and reading order matches the visual order. |
+| A11Y-19 | open | Every control has a role and a name that contains its visible text (2.5.3, 4.1.2). States that are visible are also exposed: expanded, selected, search match, filter on, warning. |
+| A11Y-20 | open | Every input field has a visible label that does not disappear while typing (3.3.2). A placeholder is not a label. |
+| A11Y-21 | open | With forced colours, such as the Windows contrast themes, bars, connector lines, states, focus and the edges of buttons and dialogs stay visible. *Own rule.* |
+| A11Y-22 | open | If the card uses another language than the page, its content carries the right `lang` (3.1.2). All words of the card are then in that language. |
+
+### Usability
+
+These are our own rules. Where Home Assistant has a guideline, the rule links to it.
+
+| ID | Status | Requirement |
+|---|---|---|
+| USE-1 | open | The card looks and behaves like Home Assistant: `ha-card`, Material Design Icons through `ha-icon`, sentence case, and [theme variables](https://contributors.home-assistant.io/design/foundations/color/) for every colour. Fixed colours are only fallbacks and the shade behind dialogs. |
+| USE-2 | open | The card works with any theme, see [Themes](#themes). |
+| USE-3 | open | The phone comes first: every function works at 320 px with one finger. Nothing is reachable by hover only, so whatever a tooltip says is also available by tapping or as text. |
+| USE-4 | open | Without any option the card shows the mesh, or says what is missing. |
+| USE-5 | open | [Empty](https://contributors.home-assistant.io/design/patterns/empty-states/), [loading](https://contributors.home-assistant.io/design/patterns/loading/) and [error](https://contributors.home-assistant.io/design/patterns/errors/) states say what is going on and, if the user can do something, what. The card never says that there is no mesh while the sensor is only unavailable. |
+| USE-6 | open | Active search, filters, problem and selection are visible without opening a panel, and one control resets all of them. |
+| USE-7 | open | Texts are short: a button label has at most 30 characters without inserted names and numbers, a sentence at most 20 words. Both languages. |
+| USE-8 | open | The layout does not jump: new live values, opening a panel, selecting a device or collapsing a branch never move the control that was just used. |
+| USE-9 | open | What an icon warns about can also be read as text in the details of the device. |
+
+### Themes
+
+Every theme for Home Assistant sets the same variables. The card supports themes through these variables only, never through the name of a theme. [themes.md](themes.md) lists them.
+
+| ID | Status | Requirement |
+|---|---|---|
+| THEME-1 | open | Every colour comes from a theme variable or is mixed from them. Fixed colours are only fallbacks and the shade behind dialogs. |
+| THEME-2 | open | If the colours of a theme have enough contrast to each other, so have those of the card: 4.5:1 for text, 3:1 for graphics. Checked in the default light and dark theme, in a theme with its own colours and in one with translucent cards. |
+| THEME-3 | open | With translucent cards, as in "glass" themes, nothing shines through panels, dialogs, the selection bar, badges and level numbers. The card itself stays translucent, as the theme intends. This also holds if the page colour is transparent. |
+| THEME-4 | open | Panels and dialogs use `--ha-dialog-surface-background` if the theme sets it, otherwise the card colour, like the dialogs of Home Assistant. |
+| THEME-5 | open | All text uses the font of the theme. Text sizes, and the round corners of buttons, panels and dialogs, are fixed on purpose: they belong to the layout that A11Y-13 to A11Y-15 check. |
+
+### Language
+
+| ID | Requirement |
+|---|---|
+| I18N-1 | English and German are included, with all visible texts and accessible names. This includes configuration errors, the card picker and the visual editor. Other languages fall back to English. |
+| I18N-2 | Dates, relative times and numbers use the platform's `Intl` functions. |
+
+### Performance
+
+| ID | Requirement |
+|---|---|
+| PERF-1 | The tree is recalculated only when the source or the language changes. Unrelated state changes cause no re-render. |
+| PERF-2 | The tree for 200 devices is built in under 100 ms on the CI runner. |
+| PERF-3 | The bundle is at most 60 kB gzipped, including Lit. |
+| PERF-4 | An update with new data loses neither the focus nor the scroll position. |
+
+## 4. Configuration
+
+```yaml
+type: custom:wifi-tree-card
+```
+
+No option is required.
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `entity` | string | detected | Topology sensor of FRITZ! Mesh |
+| `title` | string | "Wi-Fi mesh" (translated) | Card title |
+| `language` | string | from Home Assistant | Override the language |
+| `show_offline` | boolean | `true` | Show devices that are offline or have no known connection |
+| `report_wifi_repeaters` | boolean | `true` | List repeaters that are connected by Wi-Fi as a problem |
+| `thresholds.good` | number | `-65` | Signal strength in dBm from which a signal is good |
+| `thresholds.weak` | number | `-75` | Signal strength in dBm from which a signal is weak; below is poor |
+| `thresholds.slow_uplink` | number | `150` | Data rate in Mbit/s below which the connection of a repeater is slow |
+
+- All options are editable in the dashboard's visual editor.
+- Invalid values (for example `weak` above `good`) raise a clear configuration error.
+- Offline repeaters are always shown, because they are a problem.
+
+## 5. Signal strength
+
+| Level | Default range | Bars |
+|---|---|---|
+| Good | −65 dBm or more | 3, or 4 from −55 |
+| Weak | −75 to −66 dBm | 2 |
+| Poor | below −75 dBm | 1 |
+| Unknown | no value | 0 |
+
+These limits are common rules of thumb, not values from FRITZ!. The repeater or the box measures the signal it gets from the device. The device itself may show another value.
+
+A repeater has no signal strength here, because the topology sensor does not contain it.
+
+## 6. Acceptance for 1.0
+
+- Every requirement above has at least one automated test that names its ID, or accessibility.md says why it cannot be tested.
+- No accessibility or usability requirement is open without a reason in accessibility.md.
+- A new user gets from installation to a visible tree using only the README.
+- Feedback from at least three installations with a real FRITZ! mesh.
