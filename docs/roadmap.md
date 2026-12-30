@@ -15,6 +15,12 @@ Each version is usable on its own.
 - [x] Accessibility: every criterion of WCAG 2.2 A and AA checked
 - [x] README checked by following it in a fresh Home Assistant
 
+## 0.2 – Details
+
+- [x] Way to the FRITZ!Box as a list
+- [x] Link to the web page of a device
+- [x] The page behind a dialog does not scroll
+
 ## Default catalog
 
 - [x] First release, checked with `hacs/action` without exceptions

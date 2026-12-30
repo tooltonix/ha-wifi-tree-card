@@ -104,9 +104,11 @@ export function renderDetails(ctx: DetailsContext): TemplateResult {
   // The connection of something offline is only the last known one.
   const [link, ...others] = node.online === false ? [] : node.links;
   const loose = above.length === 0 && !box;
+  // Behind a repeater without a connection, the way ends before the box.
+  const reachesBox = above[0]?.kind === 'box';
   const facts: [string, string | TemplateResult | null, boolean?][] = [
     [t('status'), node.online === false ? t('offline') : loose ? t('loose') : null],
-    [t('way'), loose || box ? null : renderWay(above), true],
+    [t('way'), reachesBox ? renderWay(above) : null, true],
     [t('connection'), link ? describeLink(i18n, link) : null],
     [t('data_rate'), link ? formatRates(i18n, link.rates) : null],
     [

@@ -10,7 +10,7 @@ It is for everyone with a FRITZ!Box and at least one repeater who wants to know 
 
 **[Try the demo](https://tooltonix.github.io/ha-wifi-tree-card/)** (all devices in it are invented)
 
-> **Status:** early, version 0.x. It was tested with invented data in a real Home Assistant, **not yet with a real FRITZ!Box**. See the [roadmap](docs/roadmap.md).
+> **Status:** early, version 0.x. It is tested with invented data in a real Home Assistant. So far it runs with **one real FRITZ! mesh**. See the [roadmap](docs/roadmap.md).
 
 ## What it shows
 
@@ -181,6 +181,7 @@ The mesh shows which devices are connected, and so which people are probably at 
 
 - **Every user of your Home Assistant can read the topology sensor**, with all names, IP and MAC addresses. This comes from FRITZ! Mesh and is the same without this card. A dashboard that only some users can see does not change it.
 - The card makes no requests to third parties, has no telemetry and loads nothing from the internet. It does not look up manufacturers by MAC address.
+- If you tap the IP address of a device, your browser opens the web page of that device. The card sends it nothing.
 - The card stores nothing, neither in the browser nor in Home Assistant.
 - Do not post the attributes of the sensor or unedited screenshots publicly. The ID of the sensor can contain the IP address of your FRITZ!Box.
 
