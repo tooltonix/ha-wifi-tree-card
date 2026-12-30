@@ -25,7 +25,6 @@ export const node = (id: string, changes: Partial<MeshNode> = {}): MeshNode => (
   mac: null,
   model: null,
   firmware: null,
-  traffic: [null, null],
   entity: null,
   ...changes,
 });

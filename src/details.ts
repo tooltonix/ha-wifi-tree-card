@@ -162,12 +162,6 @@ export function renderDetails(ctx: DetailsContext): TemplateResult {
           ),
     ],
     [t('connected_devices'), ctx.connected === null ? null : plural('devices', ctx.connected)],
-    [
-      t('devices_rate'),
-      node.online !== false && node.traffic.some((rate) => rate !== null)
-        ? formatRates(i18n, node.traffic)
-        : null,
-    ],
     [t('ip'), box || node.online ? renderAddress(ctx, node.ip) : node.ip],
     [t('mac'), node.mac],
     [t('area'), info?.area ?? null],
