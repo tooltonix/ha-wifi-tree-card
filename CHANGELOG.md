@@ -2,6 +2,8 @@
 
 ## [0.4.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.3.0...v0.4.0) (2026-12-30)
 
+The details show the way to the FRITZ!Box as a small tree now, with the box at the top and the device at the bottom. The small number on the symbol of devices far down in the tree is gone, because it looked like a warning.
+
 
 ### Features
 
