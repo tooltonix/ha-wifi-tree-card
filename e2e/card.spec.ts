@@ -65,6 +65,17 @@ test('ROW-1 ROW-2: rows show connection, rate and signal', async ({ page }) => {
   await expect(studio).toContainText('3 devices');
 });
 
+test('VIEW-1: the chosen view survives a reload', async ({ page }) => {
+  const card = await openCard(page, 'viewer');
+  await expect(card.locator('.group')).toHaveCount(0);
+  await card.getByRole('button', { name: 'View', exact: true }).click();
+  await card.getByRole('button', { name: 'Group by connection' }).click();
+  await page.keyboard.press('Escape');
+  await expect(card.locator('.group').first()).toBeVisible();
+  await page.reload();
+  await expect(card.locator('.group').first()).toBeVisible();
+});
+
 test('SRC-5: without new data the last tree stays, with a message', async ({ page }) => {
   const card = await openCard(page, 'user');
   await ha.standIn('silent');

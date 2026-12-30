@@ -15,7 +15,36 @@ export interface PanelContext {
   show(): void;
 }
 
-/** The content of a panel. It stays rendered while the panel slides out. */
+/** The frame of a panel. It stays rendered while the panel slides out. */
+export function renderSurface(panel: {
+  name: string;
+  title: string;
+  closeLabel: string;
+  close: () => void;
+  note: string | null;
+  body: TemplateResult;
+  foot: TemplateResult;
+}): TemplateResult {
+  const { name, note } = panel;
+  return html`<div class="surface">
+    <div class="head">
+      <h2 class="heading" id="${name}-title" tabindex="-1">${panel.title}</h2>
+      <button
+        type="button"
+        class="close"
+        data-focus="${name}-close"
+        aria-label=${panel.closeLabel} @click=${panel.close}>
+        <ha-icon icon="mdi:close" aria-hidden="true"></ha-icon>
+      </button>
+    </div>
+    <div class="body">
+      ${note === null ? nothing : html`<p class="note">${note}</p>`} ${panel.body}
+    </div>
+    <div class="foot">${panel.foot}</div>
+  </div>`;
+}
+
+/** A panel whose choices leave some of the entries. */
 export function renderPanel(
   ctx: PanelContext,
   name: string,
@@ -25,22 +54,14 @@ export function renderPanel(
   body: TemplateResult,
 ): TemplateResult {
   const { labels } = ctx;
-  return html`<div class="surface">
-    <div class="head">
-      <h2 class="heading" id="${name}-title" tabindex="-1">${title}</h2>
-      <button
-        type="button"
-        class="close"
-        data-focus="${name}-close"
-        aria-label=${labels.close} @click=${ctx.close}>
-        <ha-icon icon="mdi:close" aria-hidden="true"></ha-icon>
-      </button>
-    </div>
-    <div class="body">
-      ${note === null ? nothing : html`<p class="note">${note}</p>`} ${body}
-    </div>
-    <div class="foot">
-      <div class="sr" role="status">${ctx.announcement}</div>
+  return renderSurface({
+    name,
+    title,
+    closeLabel: labels.close,
+    close: ctx.close,
+    note,
+    body,
+    foot: html`<div class="sr" role="status">${ctx.announcement}</div>
       <div class="result">${ctx.result}</div>
       <button type="button" class="reset" data-focus="${name}-clear" @click=${ctx.clear}>
         ${labels.clear}
@@ -53,9 +74,8 @@ export function renderPanel(
         @click=${() => ctx.left === 0 || ctx.show()}
       >
         <span>${labels.show}</span>
-      </button>
-    </div>
-  </div>`;
+      </button>`,
+  });
 }
 
 export const panelStyles = css`

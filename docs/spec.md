@@ -81,9 +81,15 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 | FIND-3 | Filters: LAN, Wi-Fi, each band that occurs, weak signal, not connected (offline, or without a known connection). The filters for the connection only look at devices that are connected right now. They apply at once and can be combined. Each number says what a tap leaves. With none left, the filter is disabled. Filters that exclude each other, such as two bands, replace each other. Matching devices stay visible together with their path. |
 | FIND-4 | A visible **Clear** button in the panel and in the bar at the bottom of the card resets selection, search and filters. Esc does the same while no panel or dialog is open. Closing the panel resets nothing. |
 | FIND-5 | Two dropdowns filter by area and by what a device is connected to. They offer only what occurs, with the number of devices that the other filters leave, and combine with them. |
-| FIND-6 | The header has up to two round buttons with an icon only: problems (only if there are any) and filter. Numbers show how many problems and how many active filters there are; a search counts as one. The buttons each open a panel that slides in from the right, on phones too. A panel closes with Esc, its close button or a tap next to it, and the focus returns to its button. |
+| FIND-6 | The header has up to three round buttons with an icon only: problems (only if there are any), view (VIEW-1) and filter. Numbers show how many problems and how many active filters there are; a search counts as one. The buttons each open a panel that slides in from the right, on phones too. A panel closes with Esc, its close button or a tap next to it, and the focus returns to its button. |
 | FIND-7 | Each panel says how many devices are left. Its button **Show** closes the panel and moves the focus to the current match, or to the first device that is left. |
 | FIND-8 | An open problem and the search with its filters replace each other: choosing one resets the other, and the panel says so beforehand. |
+
+### View
+
+| ID | Requirement |
+|---|---|
+| VIEW-1 | A panel of its own (FIND-6) changes the look of the list: group by connection (TREE-7), sort by IP address (TREE-8) and show the Wi-Fi standard (ROW-8). It applies at once and is no filter, so **Clear** does not change it. The configuration is the starting point. The browser remembers only what differs from it, for all cards of this type, and the panel says so. **Reset the view** goes back to the configuration. While the dashboard is edited, the card shows the configuration and has no button for the view. |
 
 ### Device details
 
@@ -113,7 +119,7 @@ Rules: every rule is a pure function with its own tests, without AI and without 
 |---|---|
 | SAFE-1 | The card only reads. It calls no Home Assistant action and changes nothing in Home Assistant or the FRITZ!Box. |
 | SAFE-2 | Device names are rendered as text, never as HTML. |
-| SAFE-3 | The card makes no requests to third parties and has no telemetry. It stores nothing in the browser. |
+| SAFE-3 | The card makes no requests to third parties and has no telemetry. In the browser it stores only the choices of VIEW-1, nothing about devices, and nothing at all as long as the view is not changed. |
 
 ### Accessibility
 
@@ -213,6 +219,7 @@ No option is required.
 | `thresholds.slow_uplink` | number | `150` | Data rate in Mbit/s below which the connection of a repeater is slow |
 
 - All options are editable in the dashboard's visual editor.
+- `show_wifi_standard`, `group_by_connection` and `sort_by` are the starting point. Everyone can change them for their own browser in the card (VIEW-1).
 - Invalid values (for example `weak` above `good`) raise a clear configuration error.
 - Offline repeaters are always shown, because they are a problem.
 

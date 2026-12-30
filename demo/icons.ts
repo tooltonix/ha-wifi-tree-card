@@ -20,6 +20,7 @@ const SHAPES: Record<string, string> = {
   'mdi:chevron-up': 'M5 16l7-8 7 8z',
   'mdi:alert': 'M12 3l10 18H2z',
   'mdi:alert-outline': 'M12 2L1 21h22zm0 4l7.5 13h-15zm-1 4h2v4h-2zm0 5h2v2h-2z',
+  'mdi:tune-variant': 'M3 6h9v2H3zM16 6h5v2h-5zM13 4h2v6h-2zM3 16h5v2H3zM12 16h9v2h-9zM9 14h2v6H9z',
   'mdi:filter-variant': 'M3 6h18v2H3zm3 5h12v2H6zm4 5h4v2h-4z',
   'mdi:checkbox-blank-outline': 'M3 3v18h18V3zm2 2h14v14H5z',
   'mdi:checkbox-marked': 'M3 3v18h18V3zm7 14l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8z',

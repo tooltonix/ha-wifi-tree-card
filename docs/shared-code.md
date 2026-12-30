@@ -10,7 +10,7 @@
 | `announcer.ts` | `src/zigbee-tree-card.ts` | The status messages for screen readers as a class of their own |
 | `focus.ts` | `src/zigbee-tree-card.ts` | Remembering and restoring the focus as a class of its own |
 | `toolbar.ts` | `src/zigbee-tree-card.ts` | One round button, with its number and description as arguments |
-| `panel.ts` | `src/panel.ts` | All texts are arguments. A disabled button keeps its focus outline, there since 0.5.3 too |
+| `panel.ts` | `src/panel.ts` | All texts are arguments. The frame can be used without the number of entries. A disabled button keeps its focus outline, there since 0.5.3 too |
 | `fields.ts` | `src/filter-panel.ts` | Dropdowns and check boxes for any choice. A disabled check box keeps its focus outline, there since 0.5.3 too |
 | `sheet.ts` | `src/details.ts` | Title, warnings, facts and buttons are arguments |
 | `scroll-lock.ts` | `src/scroll-lock.ts` | None |
