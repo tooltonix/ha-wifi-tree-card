@@ -31,7 +31,7 @@ import { sheetStyles } from './shared/sheet';
 import { renderTool } from './shared/toolbar';
 import { treeStyles } from './shared/tree-styles';
 import { createSource, type SourceState } from './sources/source';
-import { chooseView, readView, saveView, type View } from './view';
+import { chooseView, readView, saveView, type View, watchView } from './view';
 import { renderView } from './view-panel';
 
 type PanelName = 'filters' | 'problems' | 'view';
@@ -57,7 +57,8 @@ export class WifiTreeCard extends LitElement {
   declare revision: number;
 
   private config: CardConfig = parseConfig({});
-  private chosenView = readView();
+  private chosenView: Partial<View> = {};
+  private unwatchView = () => {};
   private i18n: Texts = localizer('en');
   private source = createSource(() => this.changed());
   private state: SourceState = { status: 'missing', mesh: null, since: null };
@@ -128,11 +129,18 @@ export class WifiTreeCard extends LitElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.changed();
+    const use = (view: Partial<View>) => {
+      this.chosenView = view;
+      this.changed();
+    };
+    this.unwatchView = watchView(use);
+    // Home Assistant can bring back a card from before the last choice.
+    use(readView());
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.unwatchView();
     // A dialog that leaves the page open comes back without its backdrop, in the middle of the card.
     this.detailsOpen = false;
     this.detailsDialog?.close();
@@ -449,12 +457,6 @@ export class WifiTreeCard extends LitElement {
     );
   }
 
-  private setView(view: Partial<View>): void {
-    this.chosenView = view;
-    saveView(view);
-    this.changed();
-  }
-
   private openPanel(name: PanelName): void {
     const panel = this.shadowRoot?.querySelector<HTMLDialogElement>(`dialog.${name}`);
     if (!panel || panel.open) return;
@@ -513,6 +515,8 @@ export class WifiTreeCard extends LitElement {
   }
 
   private openDetails(id: string): void {
+    // Not every browser focuses a button on click. The dialog returns the focus to the row.
+    this.rowOf(id)?.focus({ preventScroll: true });
     this.selected = id;
     this.detailsOpen = true;
     this.changed();
@@ -789,9 +793,9 @@ export class WifiTreeCard extends LitElement {
         view: this.view,
         changed: Object.keys(this.chosenView).length > 0,
         announcement: this.announcer.text,
-        choose: (key, value) => this.setView(chooseView(this.chosenView, this.config, key, value)),
+        choose: (key, value) => saveView(chooseView(this.chosenView, this.config, key, value)),
         reset: () => {
-          this.setView({});
+          saveView({});
           this.announcer.say(t('view_was_reset'));
         },
         close: () => this.closePanel(),

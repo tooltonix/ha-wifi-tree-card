@@ -258,6 +258,9 @@ describe('list', () => {
     expect(devices[0]).toBe('Television');
     expect(devices.slice(1, 4)).toEqual(['Door bell', 'Home server', 'Network printer']);
     expect(text(row('Door bell'))).toContain('IP address 192.0.2.9');
+    // Without a connection too, because the address explains the place in the list.
+    expect(text(row('Laptop grey'))).toContain('IP address 192.0.2.16');
+    expect(text(row('FRITZ!Box'))).toContain('IP address 192.0.2.17');
     card.setConfig({});
     await settle();
     expect(text(row('Door bell'))).not.toContain('192.0.2.9');
@@ -477,6 +480,15 @@ describe('details', () => {
     expect(action(dialog, 'More info')).toBeUndefined();
     await press('.details .close');
     expect(text(await openDetails('Garden repeater'))).toContain('Status Offline');
+  });
+
+  it('A11Y-9 leads back to the row, also if a click does not focus it, as in Safari', async () => {
+    await mount();
+    expect(focused()).toBeUndefined();
+    const dialog = await openDetails('Tablet blue');
+    dialog.close();
+    await settle();
+    expect(focusedRow()).toBe('Tablet blue');
   });
 
   it('A11Y-9 stays open if it was reopened right after closing', async () => {
@@ -798,6 +810,37 @@ describe('search and filters', () => {
     expect(all('.group-name')).toEqual([]);
     expect(text(query('.view [role="status"]'))).toBe('The view was reset.');
     expect(localStorage).toHaveLength(0);
+  });
+
+  it('VIEW-1 counts for all cards of this type, also in another tab', async () => {
+    await mount();
+    const first = card;
+    await mount();
+    const second = card;
+    const grouped = ({ shadowRoot }: WifiTreeCard) => !!shadowRoot?.querySelector('.group-name');
+    await press('[data-focus="f:group_by_connection"]');
+    await first.updateComplete;
+    expect([grouped(first), grouped(second)]).toEqual([true, true]);
+
+    // One choice does not undo the one made in the other card.
+    card = first;
+    await press('[data-focus="f:sort_by"]');
+    const saved = () => JSON.parse(localStorage.getItem('wifi-tree-card-view') ?? 'null');
+    expect(saved()).toEqual({ group_by_connection: true, sort_by: 'ip' });
+
+    // The browser only tells the other tabs.
+    localStorage.clear();
+    window.dispatchEvent(new StorageEvent('storage', { key: 'wifi-tree-card-view' }));
+    await settle();
+    expect(grouped(first)).toBe(false);
+
+    // Home Assistant keeps the cards of a dashboard view that is not on screen.
+    second.remove();
+    await press('[data-focus="f:group_by_connection"]');
+    document.body.append(second);
+    await second.updateComplete;
+    expect(grouped(second)).toBe(true);
+    second.remove();
   });
 
   it('VIEW-1 starts with the configuration, which also counts while editing', async () => {

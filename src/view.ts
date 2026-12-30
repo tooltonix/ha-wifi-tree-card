@@ -8,6 +8,9 @@ export type View = Pick<CardConfig, 'group_by_connection' | 'show_wifi_standard'
 /** One entry for all cards in this browser. It contains nothing about devices. */
 const KEY = 'wifi-tree-card-view';
 
+type Watcher = (view: Partial<View>) => void;
+const watchers = new Set<Watcher>();
+
 /** Whatever is damaged or from another version counts as not chosen. */
 export function readView(): Partial<View> {
   try {
@@ -27,6 +30,20 @@ export function readView(): Partial<View> {
   }
 }
 
+/** Tells about every choice, also one of another card or browser tab. Returns the end of it. */
+export function watchView(run: Watcher): () => void {
+  // Without a key, everything was deleted.
+  const onStorage = ({ key }: StorageEvent) => {
+    if (key === KEY || key === null) run(readView());
+  };
+  watchers.add(run);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    watchers.delete(run);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
 export function saveView(view: Partial<View>): void {
   try {
     if (Object.keys(view).length === 0) localStorage.removeItem(KEY);
@@ -34,6 +51,7 @@ export function saveView(view: Partial<View>): void {
   } catch {
     // The choice then lasts while the card is on screen.
   }
+  for (const run of watchers) run(view);
 }
 
 /** The choice with one more. What the configuration says anyway is no choice. */

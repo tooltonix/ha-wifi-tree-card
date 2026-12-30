@@ -1,3 +1,5 @@
+import { saveView } from '../src/view';
+
 /** The bar above the demo card. Its links only set URL parameters; `?bar=0` hides it. */
 const REPOSITORY = 'https://github.com/tooltonix/ha-wifi-tree-card';
 
@@ -49,6 +51,8 @@ function choice(name: string, key: string, current: string, options: [string, st
     next.set(key, value);
     const anchor = link(label, `?${next}`);
     if (value === current) anchor.setAttribute('aria-current', 'true');
+    // What was chosen in the card would override the link.
+    if (key === 'view') anchor.addEventListener('click', () => saveView({}));
     group.append(anchor);
   }
   return group;

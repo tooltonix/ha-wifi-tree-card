@@ -129,8 +129,10 @@ export function parseMesh(attributes: Record<string, unknown>): Mesh | null {
   const byUid = new Map<string, string>();
   const raws = records(attributes.mesh_nodes).flatMap((raw) => {
     const node = readNode(raw);
-    if (!node || nodes.has(node.id)) return [];
-    nodes.set(node.id, node);
+    if (!node) return [];
+    // An old entry can stay next to the current one. The devices of both belong to it.
+    const known = nodes.get(node.id);
+    if (!known || (known.kind !== 'box' && isBetter(node, known))) nodes.set(node.id, node);
     const uid = text(raw.uid);
     if (uid) byUid.set(uid, node.id);
     return [{ raw, node }];

@@ -145,6 +145,34 @@ describe('topology sensor of FRITZ! Mesh', () => {
     expect(mesh.nodes.map(({ kind }) => kind)).toEqual(['box', 'repeater']);
   });
 
+  it('TREE-4 TREE-6 keeps the devices of a repeater that is listed twice', () => {
+    const twin = { name: 'Repeater', role: 'slave', mac: '02:00:00:00:00:42', parent_uid: 'n-1' };
+    const old = {
+      ...{ ...twin, uid: 'n-2', parent_link_state: 'DISCONNECTED', parent_link_type: 'WLAN' },
+      clients: [client()],
+    };
+    const now = {
+      ...{ ...twin, uid: 'n-3', parent_link_state: 'CONNECTED', parent_link_type: 'WLAN' },
+      clients: [client({ name: 'Lamp', mac: '02:00:00:00:00:98' })],
+    };
+    for (const both of [
+      [old, now],
+      [now, old],
+    ]) {
+      const mesh = read(nodes(box(), ...both));
+      expect(mesh.nodes.map(({ name }) => name).sort()).toEqual([
+        'Box',
+        'Lamp',
+        'Phone',
+        'Repeater',
+      ]);
+      const repeater = byName(mesh, 'Repeater');
+      expect(repeater).toMatchObject({ online: true, parent: 'n-1' });
+      expect(byName(mesh, 'Phone').parent).toBe(repeater.id);
+      expect(byName(mesh, 'Lamp').parent).toBe(repeater.id);
+    }
+  });
+
   it('SRC-4 keeps devices without a MAC address apart', () => {
     const mesh = read(
       nodes(
