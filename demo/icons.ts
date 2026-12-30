@@ -24,6 +24,7 @@ const SHAPES: Record<string, string> = {
   'mdi:checkbox-marked': 'M3 3v18h18V3zm7 14l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8z',
   'mdi:close': 'M5 7l2-2 5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z',
   'mdi:cog': 'M10 3h4v3l3-1 2 3-2 2v4l2 2-2 3-3-1v3h-4v-3l-3 1-2-3 2-2v-4L5 8l2-3 3 1z',
+  'mdi:open-in-new': 'M4 4h7v2H6v12h12v-5h2v7H4zM13 4h7v7h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H13z',
   'mdi:information-outline': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-1 4h2v2h-2zm0 4h2v6h-2z',
 };
 

@@ -25,7 +25,6 @@ This card needs that integration and would not exist without it. The integration
 | Comes with the integration, nothing else to install | no, a second installation |
 | Works from Home Assistant 2024.12 | from 2026.11 |
 | Sorting by IP or MAC address, grouping by connection | not planned; search and filters instead |
-| Tapping an IP address opens the web page of the device | not planned |
 | Several ways to add up the data rates of a repeater | not planned |
 | Own colours and font size as options | no, the card follows the theme (THEME-1) |
 | Mark for the guest network | later, see the [roadmap](roadmap.md) |

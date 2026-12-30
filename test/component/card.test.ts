@@ -322,6 +322,17 @@ describe('details', () => {
     document.body.style.width = '';
   });
 
+  it('DET-4 links the IP address of a connected device to its web page', async () => {
+    await mount();
+    const link = (await openDetails('Robot mower')).querySelector('a');
+    expect(link?.href).toMatch(/^http:\/\/192\.0\.2\.\d+\/$/);
+    expect(link?.target).toBe('_blank');
+    expect(link?.rel).toBe('noopener noreferrer');
+    await press('.details .close');
+    // Offline, so nothing would answer.
+    expect((await openDetails('Garden repeater')).querySelector('a')).toBeNull();
+  });
+
   it('DET-1 USE-9 shows devices without a connection or an entity', async () => {
     await mount();
     const dialog = await openDetails('Old phone');

@@ -1,6 +1,6 @@
 import { html, LitElement, nothing, type PropertyValues } from 'lit';
 import { type CardConfig, pageLanguage, parseConfig } from './config';
-import { renderDetails, wayStyles } from './details';
+import { detailsStyles, renderDetails } from './details';
 import { configForm } from './editor';
 import { renderFilters } from './filter-panel';
 import { type DeviceInfo, readRegistry } from './ha/registry';
@@ -25,6 +25,7 @@ import { cardStyles } from './shared/card-styles';
 import { fieldStyles } from './shared/fields';
 import { FocusKeeper } from './shared/focus';
 import { type PanelContext, panelStyles } from './shared/panel';
+import { releasePage, showModal } from './shared/scroll-lock';
 import { type Choice, choices, search } from './shared/search';
 import { sheetStyles } from './shared/sheet';
 import { renderTool } from './shared/toolbar';
@@ -127,6 +128,7 @@ export class WifiTreeCard extends LitElement {
     this.detailsOpen = false;
     this.detailsDialog?.close();
     this.openedPanel?.close();
+    releasePage();
     clearTimeout(this.jump);
     clearTimeout(this.typing);
     this.announcer.stop();
@@ -315,9 +317,10 @@ export class WifiTreeCard extends LitElement {
   protected override updated(): void {
     const dialog = this.detailsDialog;
     if (dialog && dialog.open !== this.detailsOpen) {
-      if (this.detailsOpen) dialog.showModal();
+      if (this.detailsOpen) showModal(dialog);
       else dialog.close();
     }
+    releasePage();
     this.focusKeeper.restore();
   }
 
@@ -434,7 +437,7 @@ export class WifiTreeCard extends LitElement {
   private openPanel(name: PanelName): void {
     const panel = this.shadowRoot?.querySelector<HTMLDialogElement>(`dialog.${name}`);
     if (!panel || panel.open) return;
-    panel.showModal();
+    showModal(panel);
     // On a touch screen, the keyboard would cover the filters.
     const field = matchMedia('(pointer: coarse)').matches ? null : panel.querySelector('input');
     (field ?? panel.querySelector('h2'))?.focus();
@@ -845,7 +848,7 @@ export class WifiTreeCard extends LitElement {
     treeStyles,
     listStyles,
     sheetStyles,
-    wayStyles,
+    detailsStyles,
     panelStyles,
     fieldStyles,
     problemStyles,
