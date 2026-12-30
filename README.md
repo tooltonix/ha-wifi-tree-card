@@ -1,3 +1,5 @@
+<img src="docs/images/logo.png" width="96" alt="">
+
 # WiFi Tree Card
 
 Your FRITZ!Box mesh as a readable list for a Home Assistant dashboard: which device connects where, and how well.
