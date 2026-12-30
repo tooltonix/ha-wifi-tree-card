@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.3.0...v0.4.0) (2026-12-30)
+
+The details show the way to the FRITZ!Box as a small tree now, with the box at the top and the device at the bottom. The small number on the symbol of devices far down in the tree is gone, because it looked like a warning.
+
+
+### Features
+
+* show the way to the FRITZ!Box as a tree, from the box down to the device ([#17](https://github.com/tooltonix/ha-wifi-tree-card/issues/17)) ([9e34c91](https://github.com/tooltonix/ha-wifi-tree-card/commit/9e34c911cc1bc1a2dd4ad3805cceacb952cdafd4))
+
 ## [0.3.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.2.1...v0.3.0) (2026-12-30)
 
 Devices can now be grouped by connection (LAN, 2.4, 5 or 6 GHz), sorted by IP address, and shown with their Wi-Fi standard. Three new options turn this on, also in the visual editor: `group_by_connection`, `sort_by` and `show_wifi_standard`. Devices in the Wi-Fi guest network carry a mark, which was not yet checked with a real guest network. The details of a repeater show what its devices use together right now. The number of a deep level is easier to read in offline and faded rows.
