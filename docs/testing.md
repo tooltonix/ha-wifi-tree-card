@@ -86,6 +86,12 @@ Start with a fresh instance each time, because the setup creates the users. `HA_
 
 `npm run build:demo && node scripts/screenshots.mjs` writes the pictures to `docs/images/`, light and dark, from the demo with its invented devices. Set `CHROMIUM_PATH` to use an installed Chromium.
 
+## Installation
+
+The manual installation of the README was followed on 2026-12-30 with the file of release 0.1.0: a fresh Home Assistant 2026.12.4, FRITZ! Mesh 1.3.8 with invented raw mesh data (its debug option reads them from a file), the resource and the card added in the interface.
+
+Not checked: the installation from the Marketplace, because it needs a GitHub login, and a real FRITZ!Box.
+
 ## Fixtures
 
 - `test/fixtures/home.json`: an invented home in the format of the topology sensor. The demo and the end-to-end tests use it too

@@ -17,7 +17,7 @@ Each version is usable on its own.
 
 ## Default catalog
 
-- [ ] First release, checked with `hacs/action` without exceptions
+- [x] First release, checked with `hacs/action` without exceptions
 - [ ] Apply for the default catalog
 - [ ] After the card is accepted, shorten the installation in the README
 
