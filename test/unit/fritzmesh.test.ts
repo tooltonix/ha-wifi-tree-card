@@ -102,20 +102,6 @@ describe('topology sensor of FRITZ! Mesh', () => {
     expect(linkOf({ interface_name: 'AP_GUEST:5G:0' })?.band).toBe('5');
   });
 
-  it('DET-5 reads what the devices of a mesh node use together', () => {
-    const trafficOf = (rx: unknown, tx: unknown) =>
-      byName(
-        read(nodes({ ...box(), clients_cur_rx_kbps_total: rx, clients_cur_tx_kbps_total: tx })),
-        'Box',
-      ).traffic;
-    expect(trafficOf(1200, 340)).toEqual([1200, 340]);
-    expect(trafficOf(0, undefined)).toEqual([null, null]);
-    expect(trafficOf('1200', -1)).toEqual([null, null]);
-    expect(trafficOf(Number.NaN, 5)).toEqual([null, 5]);
-    const device = read(nodes(box([client({ clients_cur_rx_kbps_total: 9 })])));
-    expect(byName(device, 'Phone').traffic).toEqual([null, null]);
-  });
-
   it('falls back to the last known connection of an offline repeater', () => {
     expect(byName(home, 'Garden repeater')).toMatchObject({
       online: false,

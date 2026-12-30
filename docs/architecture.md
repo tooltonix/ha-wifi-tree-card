@@ -66,11 +66,11 @@ State: number of mesh nodes. The attributes matter: `mesh_nodes` with `clients`,
 | Connection of a node | `uplinks`, else `parent_*` | `uplinks` lists all active connections, best first |
 | Online | `parent_link_state`, `connection_state` | `CONNECTED`, `DISCONNECTED`, or `unknown` for unassigned devices |
 | Band | `wifi_band`, else the name of the interface | For example `AP:5G:0` |
-| Data rate | `max_*_kbps` | Negotiated. 0 means not reported |
-| Momentary rate | `cur_*_kbps` | Only in the details, because it drops on an idle connection |
+| Data rate | `max_*_kbps` | The most the connection can do. 0 means not reported |
+| Current speed | `cur_*_kbps` | Speed of the connection, not traffic, although FRITZ! Mesh calls it throughput: with a real FRITZ!Box, every cable reported exactly 1 Gbit/s and Wi-Fi only the fixed steps of its standards. Details only |
 | Signal | `signal_strength` | dBm, connected Wi-Fi devices only |
 | Guest network | `interface_name` | Wi-Fi only. True if the name contains `GUEST`. Cable devices on a guest port are not marked |
-| Rate of the devices | `clients_cur_rx_kbps_total`, `clients_cur_tx_kbps_total` | Box, repeaters and switches only. Both directions, not named. Details only, and not while the node is offline. 0 means not reported |
+| Not used | `clients_cur_*_kbps_total` | The sum of these speeds, which says nothing about traffic (DET-5) |
 | Wi-Fi standard | `wifi_standard` | Wi-Fi only. Shown as "up to" in the details and, with `show_wifi_standard`, in the row. Not in repeaters |
 
 A node or device is identified by its MAC address. Without one, by `uid`, else by name and IP address.

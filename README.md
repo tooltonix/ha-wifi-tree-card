@@ -21,7 +21,7 @@ It is for everyone with a FRITZ!Box and at least one repeater who wants to know 
 
 - The FRITZ!Box, its repeaters and switches, and the devices connected to them. Repeaters in the mesh have a symbol of their own. You can collapse and expand branches.
 - How each device is connected: LAN, or Wi-Fi with its band.
-- The negotiated data rate, and the signal strength of Wi-Fi devices as a number and as bars.
+- The data rate, and the signal strength of Wi-Fi devices as a number and as bars.
 - For each repeater and switch: its own connection, how fast it is, and how many devices use it.
 - Devices without a connection, under **No connection reported**.
 - Devices on the guest network have a suitcase icon and the text **Guest**.
@@ -142,9 +142,9 @@ thresholds:
 
 ## What the values mean
 
-- **Data rate:** the rate that both sides negotiated. The slower direction counts for problems and colours. The rate in use at the moment is only in the details, because it is low whenever a device is idle.
+- **Data rate:** the most the connection can do. The slower direction counts for problems and colours.
 - **Signal:** in dBm. Closer to 0 is better, so -50 is stronger than -80. FRITZ! Mesh has no signal for repeaters.
-- **Rate in use by its devices:** what all devices connected to a box, repeater or switch use together right now. The source does not say which direction is which.
+- **Current speed:** the speed the connection runs at right now. This is not how much data flows: a cable always shows its full speed, and idle Wi-Fi often drops to 1 Mbit/s. That is why it is only in the details. The source does not say which direction is which.
 - **Wi-Fi standard:** shown as "up to", because the source knows what both ends support, not what they use.
 - **Guest:** a device on the Wi-Fi guest network is marked by the name of the access point. A device connected by cable to a guest port is not marked. The guest mark is not yet checked with a real guest network.
 - **Age:** FRITZ! Mesh asks the FRITZ!Box every 60 seconds by default. The card shows what it reports.

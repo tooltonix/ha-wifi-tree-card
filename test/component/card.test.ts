@@ -390,22 +390,26 @@ describe('details', () => {
     expect(labels()).toContain('E-reader');
   });
 
-  it('DET-5 shows what the devices of a repeater use together', async () => {
+  it('DET-5 shows the current speed of a connection, and never a sum of speeds as traffic', async () => {
     const hass = fakeHass((home) => {
       const studio = meshNode(home, 'Studio repeater');
-      studio.clients_cur_rx_kbps_total = 334_000;
-      studio.clients_cur_tx_kbps_total = 12_000;
+      studio.uplinks = [
+        {
+          link_type: 'LAN',
+          interface_name: 'LAN:1',
+          max_rx_kbps: 1_000_000,
+          max_tx_kbps: 1_000_000,
+          cur_rx_kbps: 100_000,
+          cur_tx_kbps: 50_000,
+        },
+      ];
+      studio.clients_cur_rx_kbps_total = 5_365_000;
+      studio.clients_cur_tx_kbps_total = 5_371_000;
     });
     await mount(hass);
-    expect(text(await openDetails('Studio repeater'))).toContain(
-      'In use by its devices 334 Mbit/s / 12 Mbit/s',
-    );
-    await key(query('dialog.details'), 'Escape');
-    expect(text(row('Studio repeater'))).not.toContain('334');
-    // Nothing in use or nothing reported, and no repeater.
-    for (const name of ['Library repeater', 'Tablet blue']) {
-      expect(text(await openDetails(name))).not.toContain('In use by its devices');
-    }
+    const details = text(await openDetails('Studio repeater'));
+    expect(details).toContain('Current speed 100 Mbit/s / 50 Mbit/s');
+    expect(details).not.toMatch(/in use|5[.,]3/i);
   });
 
   it('DET-1 shows the way as a tree, from the box down to the device', async () => {
