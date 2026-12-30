@@ -8,7 +8,7 @@ status [live=polite]
 list
   listitem [level=1]
     button "Collapse FRITZ!Box" [expanded]
-    button "FRITZ!Box FRITZ!Box. 8 devices" [hasPopup=dialog]
+    button "FRITZ!Box FRITZ!Box. IP address 192.0.2.17 8 devices" [hasPopup=dialog]
     list
       listitem [level=2]
         button "Collapse Studio repeater" [expanded]
@@ -58,13 +58,13 @@ list
                 button "Speaker shelf Device. Connection Wi-Fi 5 GHz up to Wi-Fi 5 Data rate 433 Mbit/s IP address 192.0.2.22 Signal -61 dBm , good" [hasPopup=dialog]
       listitem [level=2]
         button "Collapse Garden repeater" [expanded]
-        button "Offline. Garden repeater Mesh repeater. Offline" [hasPopup=dialog]
+        button "Offline. Garden repeater Mesh repeater. Offline IP address 192.0.2.30" [hasPopup=dialog]
         list
           listitem [level=3]
             text "Offline"
             list
               listitem [level=4]
-                button "Pond pump Device. Offline" [hasPopup=dialog]
+                button "Pond pump Device. Offline IP address 192.0.2.29" [hasPopup=dialog]
       listitem [level=2]
         button "Collapse Workshop switch" [expanded]
         button "Workshop switch Switch. Connection LAN Data rate 1 Gbit/s IP address 192.0.2.33 2 devices" [hasPopup=dialog]
@@ -99,7 +99,7 @@ list
         text "Offline"
         list
           listitem [level=3]
-            button "Laptop grey Device. Offline" [hasPopup=dialog]
+            button "Laptop grey Device. Offline IP address 192.0.2.16" [hasPopup=dialog]
 heading "No connection reported" [level=3]
 paragraph
   text "The FRITZ!Box knows these devices but reports no connection for them. They are probably offline or asleep."

@@ -9,7 +9,7 @@ This page does not claim conformance. It says what was checked, how, and what is
 | | |
 |---|---|
 | Date | 2026-12-30 |
-| Checked | The card before its first release. The automatic checks again for 0.3 |
+| Checked | The card before its first release. The automatic checks again for 0.6.2 |
 | Browser | Chromium only |
 | States | The 27 states in `a11y/states.ts`: list, grouped, grouped with deep levels, collapsed, selected, search, filter, all three panels, no match, nothing passes the filters, three kinds of details, no new data, no sensor, sensor not ready, unknown sensor, no mesh, missing values, deep levels, details with deep levels, long names |
 | axe | Each state in light and dark, on phone and desktop, in English and German, and once in a custom theme |

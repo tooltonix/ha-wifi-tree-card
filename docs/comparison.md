@@ -1,6 +1,6 @@
 # Comparison with the card of FRITZ! Mesh
 
-Reference: the card that comes with [FRITZ! Mesh](https://github.com/werthdavid/homeassistant-fritzmesh) 1.3.8, source and README as read on 2026-12-30 (commit `b01c351`). It was read, not used with a real FRITZ!Box.
+Reference: the card that comes with [FRITZ! Mesh](https://github.com/werthdavid/homeassistant-fritzmesh) 1.3.8, source and README as read on 2026-12-30 (commit `b01c351`). The tables come from reading it. It has also been running with one real FRITZ!Box since 2026-12-30, but its features were not checked there one by one.
 
 This card needs that integration and would not exist without it. The integration does the difficult part: reading the FRITZ!Box and turning its answer into a clear structure. This comparison is only about the card. We take ideas from described behaviour, never code. FRITZ! Mesh has the Apache-2.0 licence, this card the MIT licence.
 

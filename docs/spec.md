@@ -54,9 +54,9 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 | TREE-3 | A node with children can be collapsed and expanded. Everything is expanded initially. The state lasts while the card is on screen. |
 | TREE-4 | Devices without a known connection appear under **No connection reported**, never silently dropped. A short text explains it. |
 | TREE-5 | Loops and references to unknown nodes never cause an endless loop or an error card. |
-| TREE-6 | A device that the source lists several times, for example with a stale connection to another repeater, appears once. A connected entry wins, then a cable, then the faster one. |
+| TREE-6 | A device that the source lists several times, for example with a stale connection to another repeater, appears once. A connected entry wins, then a cable, then the faster one. The same goes for a repeater or switch, which keeps the devices of all its entries. |
 | TREE-7 | Option `group_by_connection`. Below each repeater, switch or box, devices are grouped under a line with their kind of connection. The order of the groups is: LAN, Wi-Fi 2.4 GHz, Wi-Fi 5 GHz, Wi-Fi 6 GHz, Wi-Fi with unknown band, Not reported, Offline. Repeaters and switches stay first, without a group. Only groups that occur are shown. The name of the group replaces the connection in the rows of its devices, but screen readers still get it there. Devices under **No connection reported** are not grouped. A device moves to another group when its connection changes. Search and "next match" follow the same order. |
-| TREE-8 | Option `sort_by`: `name` (default) or `ip`. It sorts within each level and within each group. By IP is numeric, so .9 comes before .10. A device without an address comes last. With `ip`, the row also shows the IP address. |
+| TREE-8 | Option `sort_by`: `name` (default) or `ip`. It sorts within each level and within each group. By IP is numeric, so .9 comes before .10. A device without an address comes last. With `ip`, the row also shows the IP address, also for the box and for devices that are offline. |
 
 ### Device row
 
@@ -89,7 +89,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| VIEW-1 | A panel of its own (FIND-6) changes the look of the list: group by connection (TREE-7), sort by IP address (TREE-8) and show the Wi-Fi standard (ROW-8). It applies at once and is no filter, so **Clear** does not change it. The configuration is the starting point. The browser remembers only what differs from it, for all cards of this type, and the panel says so. **Reset the view** goes back to the configuration. While the dashboard is edited, the card shows the configuration and has no button for the view. |
+| VIEW-1 | A panel of its own (FIND-6) changes the look of the list: group by connection (TREE-7), sort by IP address (TREE-8) and show the Wi-Fi standard (ROW-8). It applies at once and is no filter, so **Clear** does not change it. The configuration is the starting point. The browser remembers only what differs from it, for all cards of this type, and the panel says so. A choice shows at once in other cards and tabs that are open. **Reset the view** goes back to the configuration. While the dashboard is edited, the card shows the configuration and has no button for the view. |
 
 ### Device details
 
