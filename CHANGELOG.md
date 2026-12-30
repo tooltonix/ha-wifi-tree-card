@@ -2,6 +2,8 @@
 
 ## [0.1.1](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.1.0...v0.1.1) (2026-12-30)
 
+The card is the same as in 0.1.0. This release follows the first complete check for the default catalog.
+
 
 ### Documentation
 
