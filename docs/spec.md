@@ -43,7 +43,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 | SRC-3 | Only `src/sources/` knows field names of an integration. A further source can be added without changing the model or the interface. |
 | SRC-4 | Unknown, missing or damaged fields never cause an error card. A value that cannot be read counts as missing. |
 | SRC-5 | If the sensor becomes unavailable, for example because the FRITZ!Box does not answer, the card keeps the last known mesh, says so and names the time. With nothing known yet, it says what is missing. |
-| SRC-6 | **Planned.** The action `fritz.get_mesh_info` of the built-in integration FRITZ!Box Tools as a second source. |
+| SRC-6 | **Planned.** The action `fritz.get_mesh_info` of the built-in integration FRITZ!Box Tools as a second source, which makes FRITZ! Mesh optional. Steps: [roadmap.md](roadmap.md#second-source). |
 
 ### Tree structure
 
