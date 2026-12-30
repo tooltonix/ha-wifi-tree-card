@@ -2,6 +2,8 @@
 
 ## [0.5.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.4.0...v0.5.0) (2026-12-30)
 
+A new round button opens the panel View. There you group the devices by connection, sort them by IP address and show the Wi-Fi standard, without the editor. The browser remembers your choice, so a phone can look different from a computer. The options of the card stay the starting point.
+
 
 ### Features
 
