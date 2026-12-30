@@ -44,7 +44,8 @@ const linkIcon = ({ links }: MeshNode): string =>
 export function nodeIcon(node: MeshNode): string {
   const { kind, online, links } = node;
   if (kind === 'box') return 'mdi:router-wireless';
-  if (kind === 'repeater') return 'mdi:access-point';
+  // Only what belongs to the mesh is a repeater here. Any other one arrives as a device.
+  if (kind === 'repeater') return 'mdi:access-point-network';
   if (kind === 'switch') return 'mdi:switch';
   if (online === null || !links[0]) return 'mdi:help-network-outline';
   if (online) return linkIcon(node);

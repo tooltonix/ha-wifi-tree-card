@@ -3,7 +3,7 @@
   "card_description": "Your FRITZ!Box mesh as a readable list. Needs the integration FRITZ! Mesh.",
   "connected": "{count} of {total} devices connected",
   "box": "FRITZ!Box",
-  "repeater": "Repeater",
+  "repeater": "Mesh repeater",
   "switch": "Switch",
   "device": "Device",
   "lan": "LAN",

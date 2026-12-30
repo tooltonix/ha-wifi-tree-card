@@ -695,7 +695,8 @@ export class WifiTreeCard extends LitElement {
       }
       ${renderTool({
         name: 'filters',
-        icon: 'mdi:filter-variant',
+        // A funnel, because the lines of filter-variant look like sorting, which is in the view.
+        icon: 'mdi:filter-outline',
         label: t('search_filter'),
         count: filters,
         description: filters > 0 ? plural('active', filters) : null,
