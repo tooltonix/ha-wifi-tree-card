@@ -11,7 +11,8 @@ export type Cause =
   | { rule: 'behind'; name: string }
   | { rule: 'power_or_cable' | 'power_or_range' | 'no_cable' }
   | { rule: 'cable' | 'distance' | 'slow_band'; rate: number }
-  | { rule: 'signal'; signal: number; name: string };
+  | { rule: 'signal'; signal: number; name: string }
+  | { rule: 'signal_alone'; signal: number };
 
 export interface Finding {
   node: MeshNode;
@@ -53,7 +54,11 @@ function find(
     return ['slow', { rule: link.band === '2.4' ? 'slow_band' : 'distance', rate }];
   }
   if (link.signal !== null && signalLevel(link.signal, thresholds) === 'poor') {
-    return ['signal', { rule: 'signal', signal: link.signal, name: above.at(-1)?.name ?? '' }];
+    const { signal } = link;
+    const name = above.at(-1)?.name;
+    // Without a reported connection, nobody knows what the device is too far from.
+    if (name === undefined) return ['signal', { rule: 'signal_alone', signal }];
+    return ['signal', { rule: 'signal', signal, name }];
   }
   if (wifiRepeaters && node.kind === 'repeater' && link.medium === 'wifi') {
     return ['wifi', { rule: 'no_cable' }];

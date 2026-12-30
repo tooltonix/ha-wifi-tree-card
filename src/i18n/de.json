@@ -42,6 +42,7 @@
   "cause_distance": "Die Verbindung schafft nur {rate}. Wahrscheinlich ist der Abstand zu groß. Stelle das Gerät näher heran oder schließe es per Kabel an.",
   "cause_slow_band": "Die Verbindung nutzt nur 2,4 GHz und schafft {rate}. Wahrscheinlich ist der Abstand für 5 GHz zu groß. Stelle das Gerät näher heran oder schließe es per Kabel an.",
   "cause_signal": "Das Signal ist schlecht ({signal}). Wahrscheinlich ist das Gerät zu weit weg von {name}. Stelle eines davon um oder ergänze einen Repeater.",
+  "cause_signal_alone": "Das Signal ist schlecht ({signal}). Wahrscheinlich ist das Gerät zu weit weg. Stelle es näher heran oder ergänze einen Repeater.",
   "status": "Status",
   "way": "Weg zur FRITZ!Box",
   "connection": "Verbindung",

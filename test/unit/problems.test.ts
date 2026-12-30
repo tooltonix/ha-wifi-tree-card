@@ -64,6 +64,10 @@ describe('problems', () => {
     expect(problems([repeater('r'), node('d', { parent: 'r', links: [poor] })])).toEqual([
       ['signal', 'd', { rule: 'signal', signal: -80, name: 'r' }],
     ]);
+    // Nothing is known to be too far from.
+    expect(problems([node('d', { parent: null, online: null, links: [poor] })])).toEqual([
+      ['signal', 'd', { rule: 'signal_alone', signal: -80 }],
+    ]);
   });
 
   it('INS-5 reports repeaters on Wi-Fi unless this is turned off', () => {

@@ -322,6 +322,32 @@ describe('details', () => {
     document.body.style.width = '';
   });
 
+  it('DET-1 shows no way to the box behind a repeater without a connection', async () => {
+    await mount(
+      fakeHass((home) => {
+        meshNode(home, 'Studio repeater').parent_uid = null;
+      }),
+    );
+    expect(text(await openDetails('Robot mower'))).not.toContain('Way to');
+  });
+
+  it('A11Y-4 lets the page scroll again if the card leaves it with an open dialog', async () => {
+    const { style } = document.documentElement;
+    style.overflow = 'clip';
+    await mount();
+    await openDetails('Old phone');
+    expect(style.overflow).toBe('hidden');
+    card.remove();
+    expect(style.overflow).toBe('clip');
+    document.body.append(card);
+    await settle();
+    await press('.open-filters');
+    expect(style.overflow).toBe('hidden');
+    card.remove();
+    expect(style.overflow).toBe('clip');
+    style.overflow = '';
+  });
+
   it('DET-4 links the IP address of a connected device to its web page', async () => {
     await mount();
     const link = (await openDetails('Robot mower')).querySelector('a');

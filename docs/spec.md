@@ -1,6 +1,6 @@
 # Specification
 
-Status: 2026-12-30. Requirements marked **Planned** are not part of version 0.1. The order of the work is in the [roadmap](roadmap.md). Requirement IDs are stable; tests refer to them. The IDs A11Y-*, USE-*, THEME-*, I18N-* mean the same as in [ha-zigbee-tree-card](https://github.com/tooltonix/ha-zigbee-tree-card), the sister project of this card.
+Status: 2026-12-30. Requirements marked **Planned** are not built yet. The order of the work is in the [roadmap](roadmap.md). Requirement IDs are stable; tests refer to them. The IDs A11Y-*, USE-*, THEME-*, I18N-* mean the same as in [ha-zigbee-tree-card](https://github.com/tooltonix/ha-zigbee-tree-card), the sister project of this card.
 
 ## 1. Problem
 
@@ -85,7 +85,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| DET-1 | Details show the status, the way to the FRITZ!Box as a list with one stop per line, connection, data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
+| DET-1 | Details show the status, the way to the FRITZ!Box as a list with one stop per line (left out if it is not known up to the box), connection, data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
 | DET-2 | A repeater shows all its active connections if it has more than one, and its firmware. |
 | DET-3 | The Wi-Fi standard is shown as "up to", because the source knows what both ends support, not what they use. |
 | DET-4 | The IP address of a connected device links to its web page (`http://`), in a new tab. Only a plain IPv4 address becomes a link, and the page learns nothing about Home Assistant (no referrer). Without a connection it stays text. |
@@ -121,7 +121,7 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA for the whole c
 | A11Y-1 | done | All functions work by keyboard with a visible focus. Expand buttons expose `aria-expanded` and name the device. |
 | A11Y-2 | done | Touch targets are at least 44 × 44 px (2.5.5, AAA). Automated checks find no WCAG 2.2 AA violations in light and dark themes. |
 | A11Y-3 | done | Animations, such as the sliding panel, respect `prefers-reduced-motion`. |
-| A11Y-4 | done | Dialogs are native modal dialogs with a name. The page behind them cannot be reached by keyboard. A dialog never opens again by itself, and closes if the card leaves the page. |
+| A11Y-4 | done | Dialogs are native modal dialogs with a name. The page behind them cannot be reached by keyboard and does not scroll. A dialog never opens again by itself, and closes if the card leaves the page. |
 | A11Y-5 | done | Every WCAG 2.2 criterion of level A and AA is met, or accessibility.md names the gap and its reason. "The automated check finds nothing" is not proof on its own. The automated check covers every state of the card, not only the list. |
 | A11Y-6 | done | The focus follows the visual order, top to bottom (2.4.3), and Tab leaves the card again (2.1.2). If a focused control disappears, the focus moves to a control that is still there, never to the start of the page. |
 | A11Y-7 | done | The focused control is never covered by other content, such as the bar at the bottom of the card (2.4.11). *Own rule:* it is fully visible, not only in part. |

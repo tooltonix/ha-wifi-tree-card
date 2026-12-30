@@ -40,6 +40,8 @@ describe('values', () => {
     [500, '0.5 Mbit/s'],
     [6_500, '6.5 Mbit/s'],
     [866_700, '867 Mbit/s'],
+    [999_499, '999 Mbit/s'],
+    [999_600, '1 Gbit/s'],
     [1_000_000, '1 Gbit/s'],
     [2_401_900, '2.4 Gbit/s'],
   ])('ROW-3 writes %s kbit/s as %s', (kbps, text) => {

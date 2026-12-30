@@ -13,7 +13,8 @@ export const localizer = (wanted: string, timeFormat?: string): Texts =>
 export function formatRate({ number }: Texts, kbps: number | null): string {
   if (kbps === null) return '–';
   const mbps = kbps / 1000;
-  if (mbps >= 1000) return `${number(mbps / 1000, 1)} Gbit/s`;
+  // Also what would be rounded to 1,000 Mbit/s.
+  if (mbps >= 999.5) return `${number(mbps / 1000, 1)} Gbit/s`;
   return `${number(mbps, mbps < 10 ? 1 : 0)} Mbit/s`;
 }
 

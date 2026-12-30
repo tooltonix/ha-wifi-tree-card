@@ -42,6 +42,7 @@
   "cause_distance": "The connection only reaches {rate}. The distance is probably too large. Move it closer, or connect it by cable.",
   "cause_slow_band": "The connection only uses 2.4 GHz and reaches {rate}. The distance is probably too large for 5 GHz. Move it closer, or connect it by cable.",
   "cause_signal": "The signal is poor ({signal}). The device is probably too far from {name}. Move one of them, or add a repeater.",
+  "cause_signal_alone": "The signal is poor ({signal}). The device is probably too far away. Move it closer, or add a repeater.",
   "status": "Status",
   "way": "Way to the FRITZ!Box",
   "connection": "Connection",
