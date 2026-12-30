@@ -32,7 +32,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| LAY-1 | An indented list with one row per device. Names use up to two lines. After four levels the indent stops and a number shows the level. |
+| LAY-1 | An indented list with one row per device. Names use up to two lines. After four levels the indent stops. The details then show how deep a device is (DET-1), and screen readers hear the level in its row. |
 
 ### Data sources
 
@@ -89,7 +89,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| DET-1 | Details show the status, the way to the FRITZ!Box as a list with one stop per line (left out if it is not known up to the box), connection, the network if it is the guest network (ROW-9), data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, the rate used by the devices of a box, repeater or switch (DET-5), signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
+| DET-1 | Details show the status, the way to the FRITZ!Box as a small tree with one stop per line, from the box at the top down to the device (after four steps the indent stops; left out if it is not known up to the box), connection, the network if it is the guest network (ROW-9), data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, the rate used by the devices of a box, repeater or switch (DET-5), signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
 | DET-2 | A repeater shows all its active connections if it has more than one, and its firmware. |
 | DET-3 | The Wi-Fi standard is shown as "up to", because the source knows what both ends support, not what they use. With `show_wifi_standard`, the row shows it too (ROW-8). |
 | DET-4 | The IP address of a connected device links to its web page (`http://`), in a new tab. Only a plain IPv4 address becomes a link, and the page learns nothing about Home Assistant (no referrer). Without a connection it stays text. |
@@ -170,7 +170,7 @@ Every theme for Home Assistant sets the same variables. The card supports themes
 |---|---|---|
 | THEME-1 | done | Every colour comes from a theme variable or is mixed from them. Fixed colours are only fallbacks and the shade behind dialogs. |
 | THEME-2 | done | If the colours of a theme have enough contrast to each other, so have those of the card: 4.5:1 for text, 3:1 for graphics. Checked in the default light and dark theme, in a theme with its own colours and in one with translucent cards. |
-| THEME-3 | done | With translucent cards, as in "glass" themes, nothing shines through panels, dialogs, the selection bar, badges and level numbers. The card itself stays translucent, as the theme intends. This also holds if the page colour is transparent. |
+| THEME-3 | done | With translucent cards, as in "glass" themes, nothing shines through panels, dialogs, the selection bar and badges. The card itself stays translucent, as the theme intends. This also holds if the page colour is transparent. |
 | THEME-4 | done | Panels and dialogs use `--ha-dialog-surface-background` if the theme sets it, otherwise the card colour, like the dialogs of Home Assistant. |
 | THEME-5 | done | All text uses the font of the theme. Text sizes, and the round corners of buttons, panels and dialogs, are fixed on purpose: they belong to the layout that A11Y-13 to A11Y-15 check. |
 

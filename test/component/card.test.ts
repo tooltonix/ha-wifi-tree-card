@@ -302,9 +302,10 @@ describe('list', () => {
       expect(element.querySelector('.label')?.getBoundingClientRect().width).toBeGreaterThan(60);
       expect(element.getBoundingClientRect().right).toBeLessThanOrEqual(320);
     }
-    expect(all('.row').map((element) => text(element.querySelector('.level')))).toEqual([
-      ...['', '', '', '', ''],
-      ...['5', '6', '7', '8'],
+    // The indent stops after four levels. Screen readers hear how deep it is.
+    expect(all('.row').map((element) => /Level \d/.exec(text(element))?.[0])).toEqual([
+      ...Array(5).fill(undefined),
+      ...['Level 5', 'Level 6', 'Level 7', 'Level 8'],
     ]);
     expect(card.scrollWidth).toBeLessThanOrEqual(320);
   });
@@ -400,13 +401,19 @@ describe('details', () => {
     }
   });
 
-  it('DET-1 lists the way to the box with one stop per line', async () => {
+  it('DET-1 shows the way as a tree, from the box down to the device', async () => {
     document.body.style.width = '320px';
     await mount();
     const dialog = await openDetails('Robot mower');
     const stops = [...dialog.querySelectorAll('.way li')];
-    expect(stops.map((stop) => stop.textContent?.trim())).toEqual(['Studio repeater', 'FRITZ!Box']);
+    expect(stops.map((stop) => stop.textContent?.trim())).toEqual([
+      'FRITZ!Box',
+      'Studio repeater',
+      'Robot mower',
+    ]);
     const [first, second] = stops.map((stop) => stop.getBoundingClientRect());
+    const left = stops.map((stop) => stop.querySelector('ha-icon')?.getBoundingClientRect().left);
+    expect(left.map((x) => (x ?? 0) - (left[0] ?? 0))).toEqual([0, 24, 48]);
     expect(second?.top).toBeGreaterThanOrEqual(first?.bottom ?? Number.NaN);
     // Below its name and not beside it, so that long names have room.
     const name = dialog.querySelector('.wide dt')?.getBoundingClientRect();

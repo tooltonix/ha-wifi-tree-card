@@ -11,7 +11,7 @@ This page does not claim conformance. It says what was checked, how, and what is
 | Date | 2026-12-30 |
 | Checked | The card before its first release. The automatic checks again for 0.3 |
 | Browser | Chromium only |
-| States | The 25 states in `a11y/states.ts`: list, grouped, grouped with deep levels, collapsed, selected, search, filter, both panels, no match, nothing passes the filters, three kinds of details, no new data, no sensor, sensor not ready, unknown sensor, no mesh, missing values, deep levels, long names |
+| States | The 26 states in `a11y/states.ts`: list, grouped, grouped with deep levels, collapsed, selected, search, filter, both panels, no match, nothing passes the filters, three kinds of details, no new data, no sensor, sensor not ready, unknown sensor, no mesh, missing values, deep levels, details with deep levels, long names |
 | axe | Each state in light and dark, on phone and desktop, in English and German, and once in a custom theme |
 | Contrast of text and graphics | Each state in light, dark, a custom theme and one with translucent cards |
 | Cut off or overlapping text | Each state at five sizes and text settings, in German, whose texts are longer |
@@ -115,5 +115,5 @@ A11Y-21 (forced colours) was simulated in Chromium and looked at, but not checke
 - **Visual editor, 1.4.3:** in the default dark theme, the labels inside the text fields of Home Assistant have a contrast of 4.34:1 instead of 4.5:1. This was measured with the sister project [ha-zigbee-tree-card](https://github.com/tooltonix/ha-zigbee-tree-card), whose editor has the same fields. They and their colours belong to Home Assistant. axe checks the editor in the light theme only, so that nothing has to be ignored.
 - **Themes, 1.4.3 and 1.4.11:** the card uses the colours of the theme. If they are too weak against each other, so is the card. With translucent cards, the contrast of the list also depends on the wallpaper behind the card.
 - **Truncated names:** a long name ends with "…" after two lines. The details show it in full.
-- **Decoration below 3:1:** the vertical guide lines and the unlit bars. The indent, the level for screen readers and the number say the same.
+- **Decoration below 3:1:** the vertical guide lines and the unlit bars. The indent and the level for screen readers say the same. Below the fourth level, where the indent stops, the way in the details shows it.
 - **Close button:** it is at the top right of panels and dialogs. Home Assistant puts it at the top left.

@@ -50,6 +50,25 @@ const openProblem = async ({ card, text }: Context) => {
 };
 const unavailable = { state: 'unavailable', attributes: {} };
 
+/** Nine levels, one below the other. */
+const deepLevels = (card: Locator) =>
+  setMesh(card, {
+    unassigned_clients: [],
+    mesh_nodes: Array.from({ length: 9 }, (_, n) => ({
+      uid: `n-${n}`,
+      name: n ? `Extension repeater number ${n}` : 'FRITZ!Box',
+      mac: `02:00:00:00:01:0${n}`,
+      role: n ? 'slave' : 'master',
+      parent_uid: n ? `n-${n - 1}` : null,
+      parent_link_type: 'WLAN',
+      parent_link_state: 'CONNECTED',
+      parent_interface_name: 'UPLINK:5G:0',
+      parent_max_rx_kbps: 866_700,
+      parent_max_tx_kbps: 866_700,
+      clients: [],
+    })),
+  });
+
 export const STATES = {
   list: {},
   grouped: {
@@ -163,24 +182,12 @@ export const STATES = {
         }
       }),
   },
-  'deep levels': {
-    run: ({ card }: Context) =>
-      setMesh(card, {
-        unassigned_clients: [],
-        mesh_nodes: Array.from({ length: 9 }, (_, n) => ({
-          uid: `n-${n}`,
-          name: n ? `Extension repeater number ${n}` : 'FRITZ!Box',
-          mac: `02:00:00:00:01:0${n}`,
-          role: n ? 'slave' : 'master',
-          parent_uid: n ? `n-${n - 1}` : null,
-          parent_link_type: 'WLAN',
-          parent_link_state: 'CONNECTED',
-          parent_interface_name: 'UPLINK:5G:0',
-          parent_max_rx_kbps: 866_700,
-          parent_max_tx_kbps: 866_700,
-          clients: [],
-        })),
-      }),
+  'deep levels': { run: ({ card }: Context) => deepLevels(card) },
+  'details, deep levels': {
+    run: async ({ card }: Context) => {
+      await deepLevels(card);
+      await card.locator('button.main').last().click();
+    },
   },
   'long names': {
     run: async ({ page, card }: Context) => {
