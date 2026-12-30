@@ -1,6 +1,7 @@
 sectionheader
   heading "Wi-Fi mesh" [level=2]
   button "Problems" [hasPopup=dialog] (5 problems)
+  button "View" [hasPopup=dialog] (View)
   button "Search and filter" [hasPopup=dialog] (Search and filter)
 status [live=polite]
   text "No new data since Jan 15, 01:30 PM. The FRITZ!Box probably does not answer. This is the last known state."

@@ -2,6 +2,7 @@ sectionheader
   heading "Wi-Fi mesh" [level=2]
   text "8 of 8 devices connected"
   button "Problems" [hasPopup=dialog] (8 problems)
+  button "View" [hasPopup=dialog] (View)
   button "Search and filter" [hasPopup=dialog] (Search and filter)
 status [live=polite]
 list

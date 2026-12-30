@@ -14,11 +14,13 @@ import {
 export const TEXT = {
   en: {
     filter: /^Search and filter/,
+    view: /^View/,
     problems: /^Problems/,
     collapse: 'Collapse Studio repeater',
   },
   de: {
     filter: /^Suchen und filtern/,
+    view: /^Ansicht/,
     problems: /^Probleme/,
     collapse: 'Studio repeater zuklappen',
   },
@@ -113,6 +115,12 @@ export const STATES = {
       await press(card, text.filter);
       await card.locator('select').last().selectOption('Library');
       await card.locator('[data-focus="f:wifi"]').click();
+    },
+  },
+  'view panel': {
+    run: async ({ card, text }: Context) => {
+      await press(card, text.view);
+      await card.locator('[data-focus="f:group_by_connection"]').click();
     },
   },
   'no match in the panel': { run: (context: Context) => search(context, 'nothing') },

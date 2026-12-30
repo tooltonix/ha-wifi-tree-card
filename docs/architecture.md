@@ -23,6 +23,8 @@ src/
   details.ts            Device details
   filter-panel.ts       Panel with search and filters
   problem-panel.ts      Panel with problems and likely causes
+  view-panel.ts         Panel for the look of the list
+  view.ts               What the user chose for the look, kept in the browser
   editor.ts             Form schema for the visual editor
   config.ts             Defaults and validation
   model/                Pure functions, no Lit, no Home Assistant

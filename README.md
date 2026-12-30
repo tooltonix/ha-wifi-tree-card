@@ -16,7 +16,7 @@ It is for everyone with a FRITZ!Box and at least one repeater who wants to know 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/list-dark.png">
-  <img src="docs/images/list-light.png" width="560" alt="The card: an indented list with the FRITZ!Box, its repeaters, a switch and their devices. Each row has the kind of connection, the data rate and, on Wi-Fi, the signal strength with bars. Round buttons for problems and filters are at the top.">
+  <img src="docs/images/list-light.png" width="560" alt="The card: an indented list with the FRITZ!Box, its repeaters, a switch and their devices. Each row has the kind of connection, the data rate and, on Wi-Fi, the signal strength with bars. Round buttons for problems, view and filters are at the top.">
 </picture>
 
 - The FRITZ!Box, its repeaters and switches, and the devices connected to them. You can collapse and expand branches.
@@ -25,7 +25,7 @@ It is for everyone with a FRITZ!Box and at least one repeater who wants to know 
 - For each repeater and switch: its own connection, how fast it is, and how many devices use it.
 - Devices without a connection, under **No connection reported**.
 - Devices on the guest network have a suitcase icon and the text **Guest**.
-- Optional: group the devices by connection (`group_by_connection`), sort them by name or IP address (`sort_by`), and show the Wi-Fi standard of Wi-Fi devices (`show_wifi_standard`).
+- Optional: group the devices by connection, sort them by IP address, and show the Wi-Fi standard. The round button **View** changes this in the card. The browser remembers it, so a phone can look different from a computer.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/grouped-dark.png">
@@ -113,7 +113,7 @@ You need nothing else. The card finds the topology sensor of FRITZ! Mesh by itse
 
 ## Options
 
-No option is required. You can also set these in the visual editor.
+No option is required. You can also set these in the visual editor. `show_wifi_standard`, `group_by_connection` and `sort_by` are the starting point: everyone can change them for their own browser under **View** in the card.
 
 | Option | Default | Description |
 |---|---|---|
@@ -196,7 +196,7 @@ The mesh shows which devices are connected, and so which people are probably at 
 - **Every user of your Home Assistant can read the topology sensor**, with all names, IP and MAC addresses. This comes from FRITZ! Mesh and is the same without this card. A dashboard that only some users can see does not change it.
 - The card makes no requests to third parties, has no telemetry and loads nothing from the internet. It does not look up manufacturers by MAC address.
 - If you tap the IP address of a device, your browser opens the web page of that device. The card sends it nothing.
-- The card stores nothing, neither in the browser nor in Home Assistant.
+- The card stores nothing in Home Assistant. In the browser it stores only what you change under **View**, and nothing about devices.
 - Do not post the attributes of the sensor or unedited screenshots publicly. The ID of the sensor can contain the IP address of your FRITZ!Box.
 
 ## Documentation

@@ -112,6 +112,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   card.remove();
+  localStorage.clear();
   document.body.style.width = '';
   vi.useRealTimers();
 });
@@ -663,7 +664,7 @@ describe('search and filters', () => {
     await mount();
     await press('.open-filters');
     // Library repeater uses 2.4 and 5 GHz at the same time and counts for both.
-    expect(all('.filter').map(text)).toEqual([
+    expect(all('.filters .filter').map(text)).toEqual([
       ...['6 on LAN', '13 on Wi-Fi', '8 on 2.4 GHz', '5 on 5 GHz', '1 on 6 GHz'],
       ...['5 weak or poor signals', '5 not connected'],
     ]);
@@ -756,11 +757,59 @@ describe('search and filters', () => {
     expect(panel().open).toBe(true);
   });
 
-  it('FIND-6 has round buttons for problems and filters in this order', async () => {
+  it('VIEW-1 changes the look of the list in a panel of its own and remembers it', async () => {
+    await mount();
+    await press('.open-view');
+    expect(panel('view').open).toBe(true);
+    expect(all('.view .filter').map(text)).toEqual([
+      'Group by connection',
+      'Sort by IP address',
+      'Show the Wi-Fi standard',
+    ]);
+    const reset = query('[data-focus="view-reset"]');
+    expect(reset?.getAttribute('aria-disabled')).toBe('true');
+    for (const id of ['group_by_connection', 'sort_by', 'show_wifi_standard']) {
+      await press(`[data-focus="f:${id}"]`);
+      expect(query(`[data-focus="f:${id}"]`)?.getAttribute('aria-pressed')).toBe('true');
+    }
+    expect(all('.group-name').length).toBeGreaterThan(0);
+    expect(text(row('Tablet blue'))).toContain('up to Wi-Fi 6');
+    expect(text(row('Tablet blue'))).toContain('192.0.2.13');
+    // The panel stays open, and the filters are something else.
+    expect(panel('view').open).toBe(true);
+    expect(query('.open-filters ~ .badge')).toBeNull();
+
+    // A new card in the same browser, for example after the page was reloaded.
+    card.remove();
+    await mount();
+    expect(all('.group-name').length).toBeGreaterThan(0);
+    await press('.open-view');
+    await press('[data-focus="view-reset"]');
+    expect(all('.group-name')).toEqual([]);
+    expect(text(query('.view [role="status"]'))).toBe('The view was reset.');
+    expect(localStorage).toHaveLength(0);
+  });
+
+  it('VIEW-1 starts with the configuration, which also counts while editing', async () => {
+    await mount(fakeHass(), { group_by_connection: true });
+    expect(all('.group-name').length).toBeGreaterThan(0);
+    await press('.open-view');
+    await press('[data-focus="f:group_by_connection"]');
+    expect(all('.group-name')).toEqual([]);
+    await press('.view .close');
+    expect(focused()).toBe('open-view');
+    card.preview = true;
+    await settle();
+    expect(all('.group-name').length).toBeGreaterThan(0);
+    expect(query('.open-view')).toBeNull();
+  });
+
+  it('FIND-6 has round buttons for problems, view and filters in this order', async () => {
     await mount();
     const buttons = all('.tools button');
     expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
       'Problems',
+      'View',
       'Search and filter',
     ]);
     const [left, right] = buttons.map((button) => button.getBoundingClientRect()) as [

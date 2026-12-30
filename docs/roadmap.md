@@ -36,7 +36,7 @@ Each version is usable on its own.
 
 ## 0.5 – View
 
-- [ ] Change grouping, sorting and the Wi-Fi standard in the card, in a panel of its own
+- [x] Change grouping, sorting and the Wi-Fi standard in the card, in a panel of its own
 
 ## Default catalog
 

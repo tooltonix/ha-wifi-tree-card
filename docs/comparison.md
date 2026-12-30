@@ -43,6 +43,7 @@ This card needs that integration and would not exist without it. The integration
 | Highlights the way to the FRITZ!Box | FIND-2 |
 | Details of each device, with area and device page | DET-1 |
 | Opens the web page of a device from its IP address | DET-4 |
+| Changing grouping, sorting and the Wi-Fi standard in the card, without the editor | VIEW-1 |
 | Collapsing branches | TREE-3 |
 | One entry for a device with a stale second connection | TREE-6, compare [issue 26](https://github.com/werthdavid/homeassistant-fritzmesh/issues/26) |
 | German texts in the card | I18N-1 |

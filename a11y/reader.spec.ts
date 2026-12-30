@@ -12,6 +12,7 @@ const SNAPSHOTS: [StateName, Language][] = [
   ['grouped', 'en'],
   ['search', 'en'],
   ['filter panel', 'en'],
+  ['view panel', 'en'],
   ['problem panel', 'en'],
   ['details of a problem', 'en'],
   ['no sensor', 'en'],
