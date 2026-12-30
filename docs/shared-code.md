@@ -14,7 +14,7 @@
 | `fields.ts` | `src/filter-panel.ts` | Dropdowns and check boxes for any choice. A disabled check box keeps its focus outline, there since 0.5.3 too |
 | `sheet.ts` | `src/details.ts` | Title, warnings, facts and buttons are arguments |
 | `scroll-lock.ts` | `src/scroll-lock.ts` | None |
-| `tree-styles.ts` | `src/list.ts` | Styles of rows, branches and bars, without those for batteries |
+| `tree-styles.ts` | `src/list.ts` | Styles of rows, branches and bars, without those for batteries. In faded and dimmed rows only the icon is paler, not the number of the level |
 | `card-styles.ts` | `src/zigbee-tree-card.ts` | Styles of the header, messages and the bar at the bottom, without those for the scan |
 
 The prefix of the internal style variables is `--tc-` instead of `--ztc-`.
