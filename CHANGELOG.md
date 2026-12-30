@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.6.1...v0.6.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* keep the chosen view in step between cards, and four smaller corrections ([#26](https://github.com/tooltonix/ha-wifi-tree-card/issues/26)) ([4feb0c2](https://github.com/tooltonix/ha-wifi-tree-card/commit/4feb0c27591875a3fca6662117f3440b631ef0c3))
+
 ## [0.6.1](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.6.0...v0.6.1) (2026-12-30)
 
 Correction: the value called "In use right now" is the speed a connection runs at, not its traffic. It is called "Current speed" now. The sum for all devices of a repeater is gone, because adding up speeds says nothing about traffic.
