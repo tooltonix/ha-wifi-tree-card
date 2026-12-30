@@ -1,4 +1,5 @@
 import { type Key, localizer } from './i18n';
+import { SORT_KEYS } from './model/build-tree';
 
 /** Schema for the built-in form of the visual editor. */
 export function configForm(language: string) {
@@ -15,6 +16,18 @@ export function configForm(language: string) {
         selector: { entity: { filter: { integration: 'fritzmesh', domain: 'sensor' } } },
       },
       { name: 'show_offline', default: true, selector: { boolean: {} } },
+      { name: 'show_wifi_standard', default: false, selector: { boolean: {} } },
+      { name: 'group_by_connection', default: false, selector: { boolean: {} } },
+      {
+        name: 'sort_by',
+        default: 'name',
+        selector: {
+          select: {
+            mode: 'dropdown',
+            options: SORT_KEYS.map((value) => ({ value, label: t(`sort_${value}`) })),
+          },
+        },
+      },
       { name: 'report_wifi_repeaters', default: true, selector: { boolean: {} } },
       {
         // Not `expandable`: an open one refers to an element that does not exist (aria-controls).

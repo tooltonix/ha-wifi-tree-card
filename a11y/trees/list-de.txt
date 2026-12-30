@@ -60,7 +60,7 @@ list
       listitem [level=2]
         button "Network printer Gerät. Verbindung LAN Datenrate 100 Mbit/s" [hasPopup=dialog]
       listitem [level=2]
-        button "Phone green Gerät. Verbindung WLAN 5 GHz Datenrate 780 Mbit/s Signal -58 dBm , gut" [hasPopup=dialog]
+        button "Phone green Gerät. Verbindung WLAN 5 GHz Datenrate 780 Mbit/s Gast Signal -58 dBm , gut" [hasPopup=dialog]
       listitem [level=2]
         button "Tablet blue Gerät. Verbindung WLAN 5 GHz Datenrate 961 Mbit/s Signal -48 dBm , gut" [hasPopup=dialog]
 heading "Keine Verbindung gemeldet" [level=3]

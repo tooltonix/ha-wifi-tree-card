@@ -21,6 +21,14 @@ Each version is usable on its own.
 - [x] Link to the web page of a device
 - [x] The page behind a dialog does not scroll
 
+## 0.3 – Grouping, sorting, guest network
+
+- [x] Devices grouped by kind of connection (TREE-7)
+- [x] Sorting by name or IP address (TREE-8)
+- [x] Wi-Fi standard in the row, optional (ROW-8)
+- [x] Mark for devices in the guest network (ROW-9)
+- [x] Rate in use by the devices of a box, repeater or switch, in the details (DET-5)
+
 ## Default catalog
 
 - [x] First release, checked with `hacs/action` without exceptions
@@ -35,7 +43,6 @@ The next milestones have no version number yet.
 
 ## Later
 
-- Mark for devices in the guest network
 - Several FRITZ!Box meshes in one card
 - Changes since yesterday: new devices, devices that moved to another repeater
 - Suggestions where a repeater would help
@@ -44,6 +51,7 @@ The next milestones have no version number yet.
 
 - [ ] No open accessibility or usability requirement without a documented reason
 - [ ] Feedback from at least three installations with a real FRITZ! mesh
+- [ ] Check the guest mark (ROW-9) with a real guest network
 
 ## Definition of done
 

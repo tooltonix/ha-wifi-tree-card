@@ -54,8 +54,12 @@ function link(raw: Raw, type: unknown, interfaceName: unknown, prefix = ''): Lin
     rates: rates(raw, `${prefix}max`),
     current: rates(raw, `${prefix}cur`),
     signal: wifi ? signal(raw.signal_strength) : null,
+    guest: wifi && isGuest(interfaceName),
   };
 }
+
+/** For example "AP_GUEST:5G:0". Devices by cable in the guest network have no such mark. */
+const isGuest = (interfaceName: unknown): boolean => upper(interfaceName).includes('GUEST');
 
 const present = <T>(items: (T | null)[]): T[] => items.filter((item) => item !== null);
 
@@ -86,6 +90,7 @@ function readNode(raw: Raw): MeshNode | null {
     links: kind === 'box' ? [] : uplinks.length > 0 ? uplinks : present([last]),
     model: text(raw.model),
     firmware: text(raw.firmware),
+    traffic: [rate(raw.clients_cur_rx_kbps_total), rate(raw.clients_cur_tx_kbps_total)],
     entity: null,
   };
 }
@@ -101,6 +106,7 @@ function readClient(raw: Raw, parent: string | null): MeshNode | null {
     links: present([link(raw, raw.connection_type, raw.interface_name)]),
     model: null,
     firmware: null,
+    traffic: [null, null],
     entity: text(raw.ha_entity_connected_id) ?? text(raw.ha_entity_id),
   };
 }

@@ -50,11 +50,13 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 | ID | Requirement |
 |---|---|
 | TREE-1 | The FRITZ!Box is the root. Repeaters and switches are nested below what they are connected to, devices below theirs. A repeater behind a repeater is nested too. |
-| TREE-2 | Within a level, repeaters come first, then switches, then devices. Each group is sorted by name using the user's locale. The order does not depend on live values, so rows do not jump. |
+| TREE-2 | Within a level, repeaters come first, then switches, then devices. Each group is sorted by name using the user's locale, or by IP address with `sort_by: ip` (TREE-8). The order does not depend on live values such as signal or data rate, so rows do not jump. With grouping (TREE-7), a device moves to another group when its connection changes. |
 | TREE-3 | A node with children can be collapsed and expanded. Everything is expanded initially. The state lasts while the card is on screen. |
 | TREE-4 | Devices without a known connection appear under **No connection reported**, never silently dropped. A short text explains it. |
 | TREE-5 | Loops and references to unknown nodes never cause an endless loop or an error card. |
 | TREE-6 | A device that the source lists several times, for example with a stale connection to another repeater, appears once. A connected entry wins, then a cable, then the faster one. |
+| TREE-7 | Option `group_by_connection`. Below each repeater, switch or box, devices are grouped under a line with their kind of connection. The order of the groups is: LAN, Wi-Fi 2.4 GHz, Wi-Fi 5 GHz, Wi-Fi 6 GHz, Wi-Fi with unknown band, Not reported, Offline. Repeaters and switches stay first, without a group. Only groups that occur are shown. The name of the group replaces the connection in the rows of its devices, but screen readers still get it there. Devices under **No connection reported** are not grouped. A device moves to another group when its connection changes. Search and "next match" follow the same order. |
+| TREE-8 | Option `sort_by`: `name` (default) or `ip`. It sorts within each level and within each group. By IP is numeric, so .9 comes before .10. A device without an address comes last. With `ip`, the row also shows the IP address. |
 
 ### Device row
 
@@ -67,6 +69,8 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 | ROW-5 | Tapping a device selects it and opens its details (DET-1). |
 | ROW-6 | Connector lines use the colour of the connection below them. Colour is never the only signal. |
 | ROW-7 | The data rate is the negotiated one of the slower direction. The momentary rate drops to almost nothing on an idle connection and would look like a problem. |
+| ROW-8 | Option `show_wifi_standard`, default `false`. A device on Wi-Fi shows "up to" with its Wi-Fi standard, for example "up to Wi-Fi 6". Repeaters do not show it, because the sensor does not contain it. |
+| ROW-9 | A device connected to the Wi-Fi guest network always shows a suitcase icon and the text "Guest" in its row. Its details show "Network: Guest network". The mark uses the interface name of the access point, which contains GUEST. A device connected by cable to a guest LAN port cannot be recognised. **Not yet checked with a real guest network.** |
 
 ### Find and follow
 
@@ -85,10 +89,11 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| DET-1 | Details show the status, the way to the FRITZ!Box as a list with one stop per line (left out if it is not known up to the box), connection, data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
+| DET-1 | Details show the status, the way to the FRITZ!Box as a list with one stop per line (left out if it is not known up to the box), connection, the network if it is the guest network (ROW-9), data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, the rate used by the devices of a box, repeater or switch (DET-5), signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
 | DET-2 | A repeater shows all its active connections if it has more than one, and its firmware. |
-| DET-3 | The Wi-Fi standard is shown as "up to", because the source knows what both ends support, not what they use. |
+| DET-3 | The Wi-Fi standard is shown as "up to", because the source knows what both ends support, not what they use. With `show_wifi_standard`, the row shows it too (ROW-8). |
 | DET-4 | The IP address of a connected device links to its web page (`http://`), in a new tab. Only a plain IPv4 address becomes a link, and the page learns nothing about Home Assistant (no referrer). Without a connection it stays text. |
+| DET-5 | A box, repeater or switch shows "In use by its devices": what all devices connected to it use together right now. Both values are shown without saying which direction is which, because the source does not know it. It is left out if the sensor reports nothing or 0 for both, and while the node is offline. It is only in the details, never in the row (ROW-7). |
 
 ### Problems
 
@@ -135,7 +140,7 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA for the whole c
 | A11Y-15 | done | With the text spacing of 1.4.12, nothing overlaps or gets cut off. The exception for names in A11Y-13 applies. |
 | A11Y-16 | done | Screen readers learn about results without a change of focus (4.1.3): the sensor becomes unavailable or comes back, number of devices left by search and filters, no match, and the position among the matches. |
 | A11Y-17 | done | Changes of live values, such as signal strength or data rate, are never announced. |
-| A11Y-18 | done | The structure is available without seeing it (1.3.1, 1.3.2): the title and groups are headings, devices are nested lists whose depth matches the tree, and reading order matches the visual order. |
+| A11Y-18 | done | The structure is available without seeing it (1.3.1, 1.3.2): the title and groups are headings, devices are nested lists whose depth matches the tree, and reading order matches the visual order. With grouping (TREE-7), each group is a nested list below its name. |
 | A11Y-19 | done | Every control has a role and a name that contains its visible text (2.5.3, 4.1.2). States that are visible are also exposed: expanded, selected, search match, filter on, warning. |
 | A11Y-20 | done | Every input field has a visible label that does not disappear while typing (3.3.2). A placeholder is not a label. |
 | A11Y-21 | done | With forced colours, such as the Windows contrast themes, bars, connector lines, states, focus and the edges of buttons and dialogs stay visible. *Own rule.* |
@@ -199,6 +204,9 @@ No option is required.
 | `title` | string | "Wi-Fi mesh" (translated) | Card title |
 | `language` | string | from Home Assistant | Override the language |
 | `show_offline` | boolean | `true` | Show devices that are offline or have no known connection |
+| `show_wifi_standard` | boolean | `false` | Show "up to" with the Wi-Fi standard in the row of each Wi-Fi device (ROW-8) |
+| `group_by_connection` | boolean | `false` | Group devices under a line with their kind of connection (TREE-7) |
+| `sort_by` | string | `name` | `name` or `ip`: order within each level and group (TREE-8). `ip` also shows the IP address in the row |
 | `report_wifi_repeaters` | boolean | `true` | List repeaters that are connected by Wi-Fi as a problem |
 | `thresholds.good` | number | `-65` | Signal strength in dBm from which a signal is good |
 | `thresholds.weak` | number | `-75` | Signal strength in dBm from which a signal is weak; below is poor |

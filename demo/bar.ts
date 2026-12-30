@@ -8,6 +8,9 @@ const TEXT = {
     light: 'Light',
     dark: 'Dark',
     language: 'Language',
+    view: 'List',
+    simple: 'Simple',
+    grouped: 'By connection',
     source: 'Source on GitHub',
   },
   de: {
@@ -16,6 +19,9 @@ const TEXT = {
     light: 'Hell',
     dark: 'Dunkel',
     language: 'Sprache',
+    view: 'Liste',
+    simple: 'Einfach',
+    grouped: 'Nach Verbindung',
     source: 'Quellcode auf GitHub',
   },
 };
@@ -23,6 +29,7 @@ const TEXT = {
 const params = new URLSearchParams(location.search);
 const language = params.get('lang') === 'de' ? 'de' : 'en';
 const theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+const view = params.get('view') === 'grouped' ? 'grouped' : 'simple';
 const text = TEXT[language];
 
 function link(label: string, href: string): HTMLAnchorElement {
@@ -62,6 +69,10 @@ if (params.get('bar') === '0') {
     choice(text.language, 'lang', language, [
       ['en', 'English'],
       ['de', 'Deutsch'],
+    ]),
+    choice(text.view, 'view', view, [
+      ['simple', text.simple],
+      ['grouped', text.grouped],
     ]),
     link(text.source, REPOSITORY),
   );

@@ -119,6 +119,7 @@ export function renderDetails(ctx: DetailsContext): TemplateResult {
       t('signal'),
       node.kind === 'device' && link?.medium === 'wifi' ? signalText(ctx, link.signal) : null,
     ],
+    [t('network'), link?.guest ? t('guest_network') : null],
     [t('standard'), link?.standard ? t('up_to', { name: link.standard }) : null],
     [
       t('more_connections'),
@@ -131,6 +132,12 @@ export function renderDetails(ctx: DetailsContext): TemplateResult {
           ),
     ],
     [t('connected_devices'), ctx.connected === null ? null : plural('devices', ctx.connected)],
+    [
+      t('devices_rate'),
+      node.online !== false && node.traffic.some((rate) => rate !== null)
+        ? formatRates(i18n, node.traffic)
+        : null,
+    ],
     [t('ip'), box || node.online ? renderAddress(ctx, node.ip) : node.ip],
     [t('mac'), node.mac],
     [t('area'), info?.area ?? null],

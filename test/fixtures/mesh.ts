@@ -8,6 +8,7 @@ export const link = (changes: Partial<Link> = {}): Link => ({
   rates: [866_000, 866_000],
   current: [null, null],
   signal: -50,
+  guest: false,
   ...changes,
 });
 
@@ -24,6 +25,7 @@ export const node = (id: string, changes: Partial<MeshNode> = {}): MeshNode => (
   mac: null,
   model: null,
   firmware: null,
+  traffic: [null, null],
   entity: null,
   ...changes,
 });

@@ -7,6 +7,9 @@ const FIELDS = {
     'Title',
     'Topology sensor',
     'Show devices that are not connected',
+    'Show the Wi-Fi standard',
+    'Group devices by connection',
+    'Sort by',
     'Report repeaters on Wi-Fi',
     'Good signal from (dBm)',
     'Weak signal from (dBm)',
@@ -17,6 +20,9 @@ const FIELDS = {
     'Titel',
     'Topologie-Sensor',
     'Nicht verbundene Geräte anzeigen',
+    'WLAN-Standard anzeigen',
+    'Geräte nach Verbindung gruppieren',
+    'Sortieren nach',
     'Repeater per WLAN melden',
     'Gutes Signal ab (dBm)',
     'Schwaches Signal ab (dBm)',
@@ -92,7 +98,7 @@ for (const language of ['en', 'de'] as const) {
 
   test(`A11Y-1 I18N-1: a wrong value is explained while typing (${language})`, async ({ page }) => {
     const form = await openEditor(page, language);
-    const [good = '', weak = ''] = FIELDS[language].slice(4);
+    const [good = '', weak = ''] = FIELDS[language].slice(7);
     await form.getByRole('spinbutton', { name: good }).focus();
     await page.keyboard.type('-80');
     await page.keyboard.press('Tab');

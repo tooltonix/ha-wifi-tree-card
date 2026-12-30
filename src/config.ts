@@ -1,12 +1,16 @@
 import { type Key, localizer } from './i18n';
+import { SORT_KEYS, type SortKey } from './model/build-tree';
 import { DEFAULT_THRESHOLDS, type Thresholds } from './model/quality';
-import { flag, isMapping, numberWithin, text } from './shared/config';
+import { flag, isMapping, numberWithin, oneOf, text } from './shared/config';
 
 export interface CardConfig {
   entity?: string;
   title?: string;
   language?: string;
   show_offline: boolean;
+  show_wifi_standard: boolean;
+  group_by_connection: boolean;
+  sort_by: SortKey;
   report_wifi_repeaters: boolean;
   thresholds: Thresholds;
 }
@@ -44,11 +48,16 @@ export function parseConfig(input: unknown): CardConfig {
   };
   if (thresholds.weak >= thresholds.good) fail('config_order');
 
-  const option = (key: 'show_offline' | 'report_wifi_repeaters'): boolean =>
-    flag(raw[key], true, () => fail('config_boolean', key));
+  const option = (
+    key: 'show_offline' | 'show_wifi_standard' | 'group_by_connection' | 'report_wifi_repeaters',
+    fallback: boolean,
+  ): boolean => flag(raw[key], fallback, () => fail('config_boolean', key));
   const config: CardConfig = {
-    show_offline: option('show_offline'),
-    report_wifi_repeaters: option('report_wifi_repeaters'),
+    show_offline: option('show_offline', true),
+    show_wifi_standard: option('show_wifi_standard', false),
+    group_by_connection: option('group_by_connection', false),
+    sort_by: oneOf(raw.sort_by, SORT_KEYS, 'name', () => fail('config_sort', 'sort_by')),
+    report_wifi_repeaters: option('report_wifi_repeaters', true),
     thresholds,
   };
   for (const key of ['entity', 'title', 'language'] as const) {

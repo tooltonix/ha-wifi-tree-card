@@ -10,13 +10,17 @@ This card needs that integration and would not exist without it. The integration
 |---|---|---|
 | Which device is connected where, repeaters behind repeaters, switches | yes | TREE-1 |
 | LAN or Wi-Fi, band | yes, optional | ROW-1 |
-| Wi-Fi standard | yes, optional | DET-3, in the details |
+| Wi-Fi standard | yes, optional | ROW-8, optional, and DET-3 in the details |
 | Data rate | yes: on Wi-Fi the momentary one, else the negotiated one; on LAN the other way round | ROW-7: negotiated, momentary in the details |
+| Data rate of the devices of a repeater | yes | DET-5, one way, in the details |
 | Colours for the speed of a connection | yes, optional | ROW-6 |
 | Hide offline devices | yes | `show_offline` |
 | Device opens more-info | yes | DET-1 |
 | Visual editor | yes | yes |
 | No loss of the list on an update | yes, since 1.3.2 | PERF-4 |
+| Grouping by connection | yes | TREE-7, `group_by_connection` |
+| Sorting | yes | TREE-8, `sort_by`, by name or IP address |
+| Mark for the guest network | yes | ROW-9 |
 
 ## Only the FRITZ! Mesh card
 
@@ -24,10 +28,9 @@ This card needs that integration and would not exist without it. The integration
 |---|---|
 | Comes with the integration, nothing else to install | no, a second installation |
 | Works from Home Assistant 2024.12 | from 2026.11 |
-| Sorting by IP or MAC address, grouping by connection | not planned; search and filters instead |
+| Sorting by MAC address | not planned |
 | Several ways to add up the data rates of a repeater | not planned |
 | Own colours and font size as options | no, the card follows the theme (THEME-1) |
-| Mark for the guest network | later, see the [roadmap](roadmap.md) |
 
 ## Only here
 

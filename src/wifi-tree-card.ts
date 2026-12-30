@@ -202,7 +202,7 @@ export class WifiTreeCard extends LitElement {
     this.registry = readRegistry(hass);
   }
 
-  /** The tree only depends on the mesh, the sort locale and one option. */
+  /** The tree only depends on the mesh, the sort locale and the options. */
   private updateTree(mesh: Mesh | null): void {
     const { locale } = this.i18n;
     const key = [mesh, locale];
@@ -216,7 +216,8 @@ export class WifiTreeCard extends LitElement {
     const shown = this.config.show_offline
       ? mesh.nodes
       : mesh.nodes.filter(({ kind, online }) => kind !== 'device' || online === true);
-    this.tree = buildTree({ nodes: shown }, locale);
+    const { sort_by: sortBy, group_by_connection: grouped } = this.config;
+    this.tree = buildTree({ nodes: shown }, { locale, sortBy, grouped });
     this.nodes = allEntries(this.tree)
       .map(({ node }) => node)
       .filter(({ kind }) => kind !== 'box');
@@ -787,6 +788,9 @@ export class WifiTreeCard extends LitElement {
         {
           i18n,
           thresholds: this.config.thresholds,
+          standard: this.config.show_wifi_standard,
+          addresses: this.config.sort_by === 'ip',
+          grouped: this.config.group_by_connection,
           collapsed: this.collapsed,
           selected: selected?.id ?? null,
           matches: new Set(this.found),

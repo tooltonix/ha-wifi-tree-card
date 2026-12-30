@@ -13,7 +13,7 @@ const browser = await chromium.launch({
 });
 
 /** Opens the demo without its bar. A fixed time keeps the pictures the same from run to run. */
-async function open(theme, viewport) {
+async function open(theme, viewport, view = 'simple') {
   const page = await browser.newPage({
     viewport,
     deviceScaleFactor: 2,
@@ -22,7 +22,7 @@ async function open(theme, viewport) {
     reducedMotion: 'reduce',
   });
   await page.clock.setFixedTime(new Date('2026-01-15T14:00:00Z'));
-  await page.goto(`${server.resolvedUrls.local[0]}?bar=0&theme=${theme}`);
+  await page.goto(`${server.resolvedUrls.local[0]}?bar=0&theme=${theme}&view=${view}`);
   const card = page.locator('wifi-tree-card');
   await card.locator('button.main').first().waitFor();
   return { page, card };
@@ -34,6 +34,10 @@ try {
     const list = await open(theme, { width: 576, height: 844 });
     await list.card.screenshot({ path: `${OUT}/list-${theme}.png` });
     await list.page.close();
+
+    const grouped = await open(theme, { width: 576, height: 844 }, 'grouped');
+    await grouped.card.screenshot({ path: `${OUT}/grouped-${theme}.png` });
+    await grouped.page.close();
 
     // The panels as on a phone.
     const { page, card } = await open(theme, { width: 390, height: 740 });

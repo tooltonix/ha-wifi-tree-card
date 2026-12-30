@@ -1,6 +1,7 @@
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { describeLink, formatRate, formatSignal, type Texts } from './i18n';
+import { type Group, groupOf } from './model/build-tree';
 import { isLost } from './model/problems';
 import {
   isInfrastructure,
@@ -15,6 +16,12 @@ import type { MeshNode, MeshTree, TreeNode } from './model/types';
 export interface ListContext {
   i18n: Texts;
   thresholds: Thresholds;
+  /** Show the Wi-Fi standard of each device. */
+  standard: boolean;
+  /** Show the IP address, because the list is sorted by it. */
+  addresses: boolean;
+  /** Put a line above the devices with the same kind of connection. */
+  grouped: boolean;
   collapsed: ReadonlySet<string>;
   selected: string | null;
   /** The selected device and its way to the box. Null: nothing is selected. */
@@ -48,7 +55,7 @@ export const countConnected = ({ children }: TreeNode): number =>
   children.filter(({ node }) => node.online === true).length;
 
 /** Connection, data rate and number of devices. */
-function facts({ i18n }: ListContext, entry: TreeNode) {
+function facts({ i18n, standard, addresses, grouped }: ListContext, entry: TreeNode) {
   const { t, plural } = i18n;
   const { node, children } = entry;
   const link = node.links[0];
@@ -59,14 +66,33 @@ function facts({ i18n }: ListContext, entry: TreeNode) {
       : nothing;
   if (node.kind === 'box') return html`<span aria-hidden="true">${t('box')}</span>${count}`;
   if (node.online === false) return html`<span class="state">${t('offline')}</span>`;
-  return html`<span class="connection">
+  // The name of its group says it already.
+  const known = grouped && node.kind === 'device' && entry.level > 0;
+  return html`<span class=${known ? 'sr' : 'connection'}>
       ${mesh && link ? html`<ha-icon .icon=${linkIcon(node)} aria-hidden="true"></ha-icon>` : nothing}
       <span class="sr">${t('connection')} </span>${describeLink(i18n, link)}
     </span>
     ${
+      standard && link?.standard
+        ? html`<span class="standard">${t('up_to', { name: link.standard })}</span>`
+        : nothing
+    }
+    ${
       link
         ? html`<span class="rate">
             <span class="sr">${t('data_rate')} </span>${formatRate(i18n, slower(link.rates))}
+          </span>`
+        : nothing
+    }
+    ${
+      addresses && node.ip
+        ? html`<span class="ip"><span class="sr">${t('ip')} </span>${node.ip}</span>`
+        : nothing
+    }
+    ${
+      link?.guest
+        ? html`<span class="guest">
+            <ha-icon icon="mdi:bag-suitcase" aria-hidden="true"></ha-icon>${t('guest')}
           </span>`
         : nothing
     }
@@ -162,7 +188,7 @@ function branch(ctx: ListContext, entry: TreeNode): TemplateResult {
     ${
       children.length > 0 && !ctx.collapsed.has(node.id)
         ? html`<ul role="list" class=${entry.level >= DEEP ? 'deep' : ''}>
-            ${branches(ctx, children)}
+            ${ctx.grouped ? groups(ctx, children) : branches(ctx, children)}
           </ul>`
         : nothing
     }
@@ -175,6 +201,34 @@ const branches = (ctx: ListContext, entries: TreeNode[]) =>
     ({ node }) => node.id,
     (entry) => branch(ctx, entry),
   );
+
+function groupName({ t, number }: Texts, group: Group): string {
+  if (group === 'lan' || group === 'wifi' || group === 'not_reported' || group === 'offline') {
+    return t(group);
+  }
+  return t('wifi_band', { band: number(Number(group)) });
+}
+
+/** The tree is sorted by group already, so the order here is also the one of the search. */
+function groups(ctx: ListContext, entries: TreeNode[]) {
+  const devices = new Map<Group, TreeNode[]>();
+  for (const entry of entries) {
+    if (entry.node.kind !== 'device') continue;
+    const group = groupOf(entry.node);
+    devices.set(group, [...(devices.get(group) ?? []), entry]);
+  }
+  return html`${branches(
+    ctx,
+    entries.filter(({ node }) => node.kind !== 'device'),
+  )}${repeat(
+    devices,
+    ([group]) => group,
+    ([group, members]) => html`<li class="group">
+      <div class="group-name">${groupName(ctx.i18n, group)}</div>
+      <ul role="list">${branches(ctx, members)}</ul>
+    </li>`,
+  )}`;
+}
 
 /** Safari does not treat a list without markers as a list, unless its role is explicit. */
 export function renderList(ctx: ListContext, { root, loose }: MeshTree): TemplateResult {
@@ -201,5 +255,47 @@ export function renderList(ctx: ListContext, { root, loose }: MeshTree): Templat
 export const listStyles = css`
   .signal {
     white-space: nowrap;
+  }
+  .group-name {
+    position: relative;
+    padding: 8px 8px 2px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.34;
+    color: var(--secondary-text-color, #5f6368);
+  }
+  /* The devices of a group stay where they would be without it. */
+  ul ul > .group > ul {
+    margin-left: calc(-1 * var(--indent));
+  }
+  /* The line of the tree next to the whole group. As ::before it lies below the coloured lines. */
+  ul ul > .group::before {
+    bottom: 0;
+    width: 0;
+    height: auto;
+    border-color: var(--divider-color, #c7c7c7);
+    border-width: 0 0 0 2px;
+    border-radius: 0;
+  }
+  ul ul > .group:last-child::before,
+  ul ul > .group::after {
+    display: none;
+  }
+  /* The line of the tree next to the name of the last group. */
+  .group:last-child > .group-name::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid var(--divider-color, #c7c7c7);
+  }
+  ul ul.deep > .group > ul {
+    --indent: 0px;
+  }
+  .deep .group-name::before,
+  .deep .group > ul > li::before,
+  .deep .group > ul > li::after {
+    display: none;
   }
 `;
