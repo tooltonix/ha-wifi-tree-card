@@ -11,8 +11,7 @@ This card needs that integration and would not exist without it. The integration
 | Which device is connected where, repeaters behind repeaters, switches | yes | TREE-1 |
 | LAN or Wi-Fi, band | yes, optional | ROW-1 |
 | Wi-Fi standard | yes, optional | ROW-8, optional, and DET-3 in the details |
-| Data rate | yes: on Wi-Fi the momentary one, else the negotiated one; on LAN the other way round | ROW-7: negotiated, momentary in the details |
-| Data rate of the devices of a repeater | yes | DET-5, one way, in the details |
+| Data rate | yes: on Wi-Fi the current speed, else the highest; on LAN the other way round | ROW-7: the highest, the current speed in the details |
 | Colours for the speed of a connection | yes, optional | ROW-6 |
 | Hide offline devices | yes | `show_offline` |
 | Device opens more-info | yes | DET-1 |
@@ -29,7 +28,7 @@ This card needs that integration and would not exist without it. The integration
 | Comes with the integration, nothing else to install | no, a second installation |
 | Works from Home Assistant 2024.12 | from 2026.11 |
 | Sorting by MAC address | not planned |
-| Several ways to add up the data rates of a repeater | not planned |
+| Data rates of the devices of a repeater added up, in several ways | no, they are speeds of connections, not traffic (DET-5) |
 | Own colours and font size as options | no, the card follows the theme (THEME-1) |
 
 ## Only here

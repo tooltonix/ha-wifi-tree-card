@@ -27,7 +27,7 @@ Each version is usable on its own.
 - [x] Sorting by name or IP address (TREE-8)
 - [x] Wi-Fi standard in the row, optional (ROW-8)
 - [x] Mark for devices in the guest network (ROW-9)
-- [x] Rate in use by the devices of a box, repeater or switch, in the details (DET-5)
+- [x] Rate in use by the devices of a box, repeater or switch, in the details (removed in 0.6.1)
 
 ## 0.4 – Way as a tree
 
@@ -42,6 +42,10 @@ Each version is usable on its own.
 
 - [x] Repeaters in the mesh have a symbol of their own and are called mesh repeater
 - [x] A funnel for the filter button, because its lines looked like sorting next to the button for the view
+
+## 0.6.1 – Current speed
+
+- [x] The current speed of a connection is no longer called usage, and the sum for the devices of a repeater is gone (DET-5)
 
 ## Default catalog
 

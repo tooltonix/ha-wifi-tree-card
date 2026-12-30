@@ -68,7 +68,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 | ROW-4 | An offline device is dimmed and says **Offline**. This is no warning, because phones leave the house. An offline repeater carries a warning icon with text for screen readers. |
 | ROW-5 | Tapping a device selects it and opens its details (DET-1). |
 | ROW-6 | Connector lines use the colour of the connection below them. Colour is never the only signal. |
-| ROW-7 | The data rate is the negotiated one of the slower direction. The momentary rate drops to almost nothing on an idle connection and would look like a problem. |
+| ROW-7 | The data rate is the most the connection can do, in the slower direction. The current speed often drops to 1 Mbit/s on idle Wi-Fi and would look like a problem. |
 | ROW-8 | Option `show_wifi_standard`, default `false`. A device on Wi-Fi shows "up to" with its Wi-Fi standard, for example "up to Wi-Fi 6". Repeaters do not show it, because the sensor does not contain it. |
 | ROW-9 | A device connected to the Wi-Fi guest network always shows a suitcase icon and the text "Guest" in its row. Its details show "Network: Guest network". The mark uses the interface name of the access point, which contains GUEST. A device connected by cable to a guest LAN port cannot be recognised. **Not yet checked with a real guest network.** |
 
@@ -95,11 +95,11 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| DET-1 | Details show the status, the way to the FRITZ!Box as a small tree with one stop per line, from the box at the top down to the device (after four steps the indent stops; left out if it is not known up to the box), connection, the network if it is the guest network (ROW-9), data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, the rate used by the devices of a box, repeater or switch (DET-5), signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
+| DET-1 | Details show the status, the way to the FRITZ!Box as a small tree with one stop per line, from the box at the top down to the device (after four steps the indent stops; left out if it is not known up to the box), connection, the network if it is the guest network (ROW-9), data rate in both directions (without saying which is which, because the source does not know it for every connection), the current speed (DET-5), signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
 | DET-2 | A repeater shows all its active connections if it has more than one, and its firmware. |
 | DET-3 | The Wi-Fi standard is shown as "up to", because the source knows what both ends support, not what they use. With `show_wifi_standard`, the row shows it too (ROW-8). |
 | DET-4 | The IP address of a connected device links to its web page (`http://`), in a new tab. Only a plain IPv4 address becomes a link, and the page learns nothing about Home Assistant (no referrer). Without a connection it stays text. |
-| DET-5 | A box, repeater or switch shows "In use by its devices": what all devices connected to it use together right now. Both values are shown without saying which direction is which, because the source does not know it. It is left out if the sensor reports nothing or 0 for both, and while the node is offline. It is only in the details, never in the row (ROW-7). |
+| DET-5 | "Current speed" is the speed a connection runs at right now, in both directions without saying which is which. It is not traffic, and no text may call it that: a cable always reports its full speed, and Wi-Fi moves between fixed steps. Speeds of several devices are never added up, because the sum means nothing. |
 
 ### Problems
 

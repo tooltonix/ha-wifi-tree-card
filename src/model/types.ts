@@ -11,9 +11,9 @@ export interface Link {
   band: Band | null;
   /** The best Wi-Fi standard both ends support, for example "Wi-Fi 6". */
   standard: string | null;
-  /** Negotiated: what the connection can do. */
+  /** The most the connection can do. */
   rates: Rates;
-  /** What it carried when the source looked. Almost nothing on an idle connection. */
+  /** The speed the connection runs at, not its traffic. Often 1 Mbit/s on idle Wi-Fi. */
   current: Rates;
   /** dBm. */
   signal: number | null;
@@ -36,8 +36,6 @@ export interface MeshNode {
   mac: string | null;
   model: string | null;
   firmware: string | null;
-  /** What everything connected to it carried together when the source looked. */
-  traffic: Rates;
   /** An entity of the source for this device. */
   entity: string | null;
 }
