@@ -6,14 +6,14 @@ Each version is usable on its own.
 
 - [x] Project setup, CI, demo
 - [x] Specification, decisions, comparison
-- [ ] Topology sensor of FRITZ! Mesh as the first source
-- [ ] Tree of the box, repeaters, switches and devices
-- [ ] Rows with connection, data rate and signal strength
-- [ ] Details, search, filters, problems
-- [ ] English and German, visual editor
-- [ ] End-to-end tests in Home Assistant
-- [ ] Accessibility: every criterion of WCAG 2.2 A and AA checked
-- [ ] README checked by following it in a fresh Home Assistant
+- [x] Topology sensor of FRITZ! Mesh as the first source
+- [x] Tree of the box, repeaters, switches and devices
+- [x] Rows with connection, data rate and signal strength
+- [x] Details, search, filters, problems
+- [x] English and German, visual editor
+- [x] End-to-end tests in Home Assistant
+- [x] Accessibility: every criterion of WCAG 2.2 A and AA checked
+- [x] README checked by following it in a fresh Home Assistant
 
 ## Default catalog
 

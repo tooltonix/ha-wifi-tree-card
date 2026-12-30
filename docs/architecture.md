@@ -55,7 +55,7 @@ A source says which entity it reads and turns its state into a `Mesh`: a flat li
 
 ### Topology sensor
 
-State: number of mesh nodes. The attributes matter: `mesh_nodes` with `clients`, and `unassigned_clients`. The structure was read from the source of FRITZ! Mesh 1.3.8.
+State: number of mesh nodes. The attributes matter: `mesh_nodes` with `clients`, and `unassigned_clients`. The structure was read from the source of FRITZ! Mesh 1.3.8. The invented home in `test/fixtures/home.json` was compared with what version 1.3.8 makes of the same home as raw mesh data, in a real Home Assistant.
 
 | Value | Field | Notes |
 |---|---|---|
@@ -66,7 +66,7 @@ State: number of mesh nodes. The attributes matter: `mesh_nodes` with `clients`,
 | Band | `wifi_band`, else the name of the interface | For example `AP:5G:0` |
 | Data rate | `max_*_kbps` | Negotiated. 0 means not reported |
 | Momentary rate | `cur_*_kbps` | Only in the details, because it drops on an idle connection |
-| Signal | `signal_strength` | dBm, Wi-Fi devices only |
+| Signal | `signal_strength` | dBm, connected Wi-Fi devices only |
 
 A node or device is identified by its MAC address. Without one, by `uid`, else by name and IP address.
 
