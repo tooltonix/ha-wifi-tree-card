@@ -1,6 +1,6 @@
 import { html, LitElement, nothing, type PropertyValues } from 'lit';
 import { type CardConfig, pageLanguage, parseConfig } from './config';
-import { renderDetails } from './details';
+import { renderDetails, wayStyles } from './details';
 import { configForm } from './editor';
 import { renderFilters } from './filter-panel';
 import { type DeviceInfo, readRegistry } from './ha/registry';
@@ -845,6 +845,7 @@ export class WifiTreeCard extends LitElement {
     treeStyles,
     listStyles,
     sheetStyles,
+    wayStyles,
     panelStyles,
     fieldStyles,
     problemStyles,

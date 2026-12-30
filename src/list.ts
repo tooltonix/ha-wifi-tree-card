@@ -34,7 +34,7 @@ const DEEP = 4;
 const linkIcon = ({ links }: MeshNode): string =>
   links[0]?.medium === 'lan' ? 'mdi:ethernet' : 'mdi:wifi';
 
-function nodeIcon(node: MeshNode): string {
+export function nodeIcon(node: MeshNode): string {
   const { kind, online, links } = node;
   if (kind === 'box') return 'mdi:router-wireless';
   if (kind === 'repeater') return 'mdi:access-point';

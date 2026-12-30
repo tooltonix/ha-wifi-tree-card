@@ -1,6 +1,7 @@
-import type { TemplateResult } from 'lit';
+import { css, html, type TemplateResult } from 'lit';
 import type { DeviceInfo } from './ha/registry';
 import { describeLink, formatRates, formatSignal, type Texts } from './i18n';
+import { nodeIcon } from './list';
 import { signalLevel, type Thresholds } from './model/quality';
 import type { MeshNode } from './model/types';
 import { renderSheet, type SheetAction } from './shared/sheet';
@@ -30,6 +31,47 @@ function signalText({ i18n, thresholds }: DetailsContext, signal: number | null)
   return `${formatSignal(i18n, signal)} (${i18n.t(`level_${signalLevel(signal, thresholds)}`)})`;
 }
 
+/** The stops from the device to the box, one below the other. Its own name is already the title. */
+const renderWay = (above: MeshNode[]): TemplateResult =>
+  html`<ol class="way">
+    ${[...above].reverse().map(
+      (stop) => html`<li>
+        <ha-icon .icon=${nodeIcon(stop)} aria-hidden="true"></ha-icon><span>${stop.name}</span>
+      </li>`,
+    )}
+  </ol>`;
+
+export const wayStyles = css`
+  .way {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    --mdc-icon-size: 20px;
+  }
+  .way li {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding: 4px 0;
+  }
+  .way ha-icon {
+    flex: none;
+    color: var(--secondary-text-color, #5f6368);
+  }
+  .way span {
+    min-width: 0;
+  }
+  /* The line from one stop to the next, as in the tree. */
+  .way li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 26px;
+    bottom: -2px;
+    left: 9px;
+    border-left: 2px solid var(--divider-color, #c7c7c7);
+  }
+`;
+
 export function renderDetails(ctx: DetailsContext): TemplateResult {
   const { i18n, node, info, above } = ctx;
   const { t, plural } = i18n;
@@ -37,12 +79,9 @@ export function renderDetails(ctx: DetailsContext): TemplateResult {
   // The connection of something offline is only the last known one.
   const [link, ...others] = node.online === false ? [] : node.links;
   const loose = above.length === 0 && !box;
-  const facts: [string, string | null][] = [
+  const facts: [string, string | TemplateResult | null][] = [
     [t('status'), node.online === false ? t('offline') : loose ? t('loose') : null],
-    [
-      t('way'),
-      loose || box ? null : [node, ...[...above].reverse()].map(({ name }) => name).join(' → '),
-    ],
+    [t('way'), loose || box ? null : renderWay(above)],
     [t('connection'), link ? describeLink(i18n, link) : null],
     [t('data_rate'), link ? formatRates(i18n, link.rates) : null],
     [
