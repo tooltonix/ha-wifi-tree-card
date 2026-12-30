@@ -1,0 +1,44 @@
+# Roadmap
+
+Each version is usable on its own.
+
+## 0.1 – List, problems, filters
+
+- [x] Project setup, CI, demo
+- [x] Specification, decisions, comparison
+- [ ] Topology sensor of FRITZ! Mesh as the first source
+- [ ] Tree of the box, repeaters, switches and devices
+- [ ] Rows with connection, data rate and signal strength
+- [ ] Details, search, filters, problems
+- [ ] English and German, visual editor
+- [ ] End-to-end tests in Home Assistant
+- [ ] Accessibility: every criterion of WCAG 2.2 A and AA checked
+- [ ] README checked by following it in a fresh Home Assistant
+
+## Default catalog
+
+- [ ] First release, checked with `hacs/action` without exceptions
+- [ ] Apply for the default catalog
+- [ ] After the card is accepted, shorten the installation in the README
+
+The next milestones have no version number yet.
+
+## Second source
+
+- [ ] `fritz.get_mesh_info` of the built-in FRITZ!Box Tools (SRC-6), once a stable release contains it
+
+## Later
+
+- Mark for devices in the guest network
+- Several FRITZ!Box meshes in one card
+- Changes since yesterday: new devices, devices that moved to another repeater
+- Suggestions where a repeater would help
+
+## 1.0
+
+- [ ] No open accessibility or usability requirement without a documented reason
+- [ ] Feedback from at least three installations with a real FRITZ! mesh
+
+## Definition of done
+
+A change is done when its tests name the requirement, CI is green, the documentation is updated and both languages are complete. A change to the interface also passes the accessibility checks, was looked at in a browser in the states it touches, and leaves [accessibility.md](accessibility.md) correct.
