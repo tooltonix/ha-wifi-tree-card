@@ -2,13 +2,13 @@
 
 ## 0.1.0 (2026-12-30)
 
+First release. The card needs the integration [FRITZ! Mesh](https://github.com/werthdavid/homeassistant-fritzmesh). It was tested in Home Assistant with invented data, not yet with a real FRITZ!Box.
+
 
 ### Features
 
-* read the mesh and build the tree ([#2](https://github.com/tooltonix/ha-wifi-tree-card/issues/2)) ([09ab5dc](https://github.com/tooltonix/ha-wifi-tree-card/commit/09ab5dc6efea4f81c8f425c585bc57953f6c88e5))
-* show the mesh as a list ([#3](https://github.com/tooltonix/ha-wifi-tree-card/issues/3)) ([33ae23c](https://github.com/tooltonix/ha-wifi-tree-card/commit/33ae23cd43b85916456918dcaa7b08f0044b26a6))
-
-
-### Bug Fixes
-
-* README and corrections before the first release ([#7](https://github.com/tooltonix/ha-wifi-tree-card/issues/7)) ([ba33380](https://github.com/tooltonix/ha-wifi-tree-card/commit/ba3338011ec2be4dc21ef20959fdfe1db970dbea))
+* show the FRITZ!Box, repeaters, switches and devices as an indented list with connection, data rate and signal strength ([#2](https://github.com/tooltonix/ha-wifi-tree-card/issues/2), [#3](https://github.com/tooltonix/ha-wifi-tree-card/issues/3))
+* list problems with a likely cause and a next step ([#3](https://github.com/tooltonix/ha-wifi-tree-card/issues/3))
+* search by name, IP or MAC address, and filter by repeater, area, connection, band and state ([#3](https://github.com/tooltonix/ha-wifi-tree-card/issues/3))
+* show details of a device with its way to the FRITZ!Box ([#3](https://github.com/tooltonix/ha-wifi-tree-card/issues/3))
+* English and German, visual editor ([#3](https://github.com/tooltonix/ha-wifi-tree-card/issues/3))
