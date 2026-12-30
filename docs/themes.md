@@ -6,9 +6,9 @@ The card follows the active theme of Home Assistant, with no option to set. The 
 
 | Theme | Result |
 |---|---|
-| Default, light and dark | Not checked yet |
-| Own colours, opaque cards | Not checked yet |
-| Translucent cards ("glass") | Not checked yet. The list is as readable as the wallpaper behind the card allows |
+| Default, light and dark | Contrast measured in every state, tests A11Y-10 and A11Y-11 |
+| Own colours, opaque cards | Contrast measured in every state with an invented theme |
+| Translucent cards ("glass") | Measured with an invented theme: nothing shines through panels and dialogs, test THEME-3. The list is as readable as the wallpaper behind the card allows |
 | Weak contrast | The card strengthens the accent and warning colours a little. Everything else is as weak as in the theme |
 | Own corners and text sizes | The frame of the card and the font follow the theme. Text sizes and the corners of buttons, panels and dialogs do not |
 
@@ -31,6 +31,6 @@ The frame around the card is `ha-card` of Home Assistant, which has variables of
 
 ## Translucent colours
 
-What lies on top of something else has three layers: the card or dialog colour of the theme, the page colour, and `Canvas`, the opaque background of the browser. With an opaque theme only the first one is visible. New elements of this kind use `--tc-surface` or `--tc-dialog`, see `src/shared/styles.ts`.
+What lies on top of something else has three layers: the card or dialog colour of the theme, the page colour, and `Canvas`, the opaque background of the browser. With an opaque theme only the first one is visible. New elements of this kind use `--tc-surface` or `--tc-dialog`, see `src/shared/card-styles.ts`.
 
 The dialog and card colours have to be colours. If a theme sets a gradient or an image there, panels and dialogs show `Canvas`.

@@ -166,7 +166,8 @@ describe('topology sensor of FRITZ! Mesh', () => {
     });
     expect(mesh.nodes.map(({ name, kind, parent }) => [name, kind, parent])).toEqual([
       ['Box', 'box', null],
-      ['New', 'device', null],
+      // It is part of the mesh, whatever it is.
+      ['New', 'repeater', null],
       ['Self', 'repeater', null],
     ]);
     expect(parseMesh({ mesh_nodes: 'x' })).toBeNull();
