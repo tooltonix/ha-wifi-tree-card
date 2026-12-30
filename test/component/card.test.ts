@@ -319,6 +319,23 @@ describe('details', () => {
     expect(text(await openDetails('Garden repeater'))).toContain('StatusOffline');
   });
 
+  it('A11Y-9 stays open if it was reopened right after closing', async () => {
+    await mount();
+    const main = row('Home server').querySelector<HTMLElement>('button.main');
+    await press(main);
+    const dialog = query<HTMLDialogElement>('.details') as HTMLDialogElement;
+    // The browser reports the closing later.
+    const closed = new Promise((resolve) =>
+      dialog.addEventListener('close', resolve, { once: true }),
+    );
+    dialog.close();
+    main?.click();
+    await card.updateComplete;
+    await closed;
+    await settle();
+    expect(dialog.open).toBe(true);
+  });
+
   it('DET-1 A11Y-4 closes if the card leaves the page or the device is gone', async () => {
     await mount();
     const dialog = await openDetails('Old phone');
