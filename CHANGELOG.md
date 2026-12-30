@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.1](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.6.0...v0.6.1) (2026-12-30)
+
+Correction: the value called "In use right now" is the speed a connection runs at, not its traffic. It is called "Current speed" now. The sum for all devices of a repeater is gone, because adding up speeds says nothing about traffic.
+
+
+### Bug Fixes
+
+* call the current speed of a connection what it is, and drop the sum for repeaters ([#23](https://github.com/tooltonix/ha-wifi-tree-card/issues/23)) ([18d3b42](https://github.com/tooltonix/ha-wifi-tree-card/commit/18d3b4214738776e820061a6c859a81e89f55ec6))
+
 ## [0.6.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.5.0...v0.6.0) (2026-12-30)
 
 Repeaters that belong to the mesh have a symbol of their own now, and the details call them mesh repeater. The button for search and filters shows a funnel, so it is easier to tell from the button for the view.
