@@ -2,6 +2,8 @@
 
 ## [0.2.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.1.1...v0.2.0) (2026-12-30)
 
+New: tap the IP address in the details to open the web page of a device. The way to the FRITZ!Box is now a list that is easy to read on a phone, and the page behind an open dialog no longer scrolls.
+
 
 ### Features
 
