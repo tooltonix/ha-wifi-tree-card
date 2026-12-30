@@ -46,7 +46,7 @@ card.setConfig({ type: 'custom:wifi-tree-card' });
 card.hass = {
   states,
   devices,
-  entities: {},
+  entities: { [SENSOR]: { entity_id: SENSOR, platform: 'fritzmesh' } },
   areas: Object.fromEntries(Object.keys(AREAS).map((name) => [name, { name }])),
   user: { is_admin: true },
   locale: { language },

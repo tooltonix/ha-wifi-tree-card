@@ -1,0 +1,73 @@
+sectionheader
+  heading "WLAN-Mesh" [level=2]
+  text "19 von 24 Geräten verbunden"
+  button "Probleme" [hasPopup=dialog] (5 Probleme)
+  button "Suchen und filtern" [hasPopup=dialog] (Suchen und filtern)
+status [live=polite]
+list
+  listitem [level=1]
+    button "FRITZ!Box zuklappen" [expanded]
+    button "FRITZ!Box FRITZ!Box. 8 Geräte" [hasPopup=dialog]
+    list
+      listitem [level=2]
+        button "Garden repeater zuklappen" [expanded]
+        button "Offline. Garden repeater Repeater. Offline" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Pond pump Gerät. Offline" [hasPopup=dialog]
+      listitem [level=2]
+        button "Library repeater zuklappen" [expanded]
+        button "Library repeater Repeater. Verbindung WLAN 5 GHz Datenrate 867 Mbit/s 4 Geräte" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Attic repeater zuklappen" [expanded]
+            button "Attic repeater Repeater. Verbindung WLAN 2,4 GHz Datenrate 117 Mbit/s 2 Geräte" [hasPopup=dialog]
+            list
+              listitem [level=4]
+                button "Attic camera Gerät. Verbindung WLAN 2,4 GHz Datenrate 13 Mbit/s Signal -79 dBm , schlecht" [hasPopup=dialog]
+              listitem [level=4]
+                button "Weather station Gerät. Verbindung WLAN 2,4 GHz Datenrate 39 Mbit/s Signal -74 dBm , schwach" [hasPopup=dialog]
+          listitem [level=3]
+            button "E-reader Gerät. Verbindung WLAN 2,4 GHz Datenrate 65 Mbit/s Signal -68 dBm , schwach" [hasPopup=dialog]
+          listitem [level=3]
+            button "Reading lamp Gerät. Verbindung WLAN 2,4 GHz Datenrate 72 Mbit/s Signal -63 dBm , gut" [hasPopup=dialog]
+          listitem [level=3]
+            button "Speaker shelf Gerät. Verbindung WLAN 5 GHz Datenrate 433 Mbit/s Signal -61 dBm , gut" [hasPopup=dialog]
+      listitem [level=2]
+        button "Studio repeater zuklappen" [expanded]
+        button "Studio repeater Repeater. Verbindung LAN Datenrate 1 Gbit/s 3 Geräte" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Laptop red Gerät. Verbindung WLAN 6 GHz Datenrate 2,4 Gbit/s Signal -46 dBm , gut" [hasPopup=dialog]
+          listitem [level=3]
+            button "Robot mower Gerät. Verbindung WLAN 2,4 GHz Datenrate 14 Mbit/s Signal -82 dBm , schlecht" [hasPopup=dialog]
+          listitem [level=3]
+            button "Studio display Gerät. Verbindung WLAN 5 GHz Datenrate 867 Mbit/s Signal -52 dBm , gut" [hasPopup=dialog]
+      listitem [level=2]
+        button "Workshop switch zuklappen" [expanded]
+        button "Workshop switch Switch. Verbindung LAN Datenrate 1 Gbit/s 2 Geräte" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Game console Gerät. Verbindung LAN Datenrate 1 Gbit/s" [hasPopup=dialog]
+          listitem [level=3]
+            button "Television Gerät. Verbindung LAN Datenrate 100 Mbit/s" [hasPopup=dialog]
+      listitem [level=2]
+        button "Door bell Gerät. Verbindung WLAN 2,4 GHz Datenrate 65 Mbit/s Signal -71 dBm , schwach" [hasPopup=dialog]
+      listitem [level=2]
+        button "Home server Gerät. Verbindung LAN Datenrate 1 Gbit/s" [hasPopup=dialog]
+      listitem [level=2]
+        button "Laptop grey Gerät. Offline" [hasPopup=dialog]
+      listitem [level=2]
+        button "Network printer Gerät. Verbindung LAN Datenrate 100 Mbit/s" [hasPopup=dialog]
+      listitem [level=2]
+        button "Phone green Gerät. Verbindung WLAN 5 GHz Datenrate 780 Mbit/s Signal -58 dBm , gut" [hasPopup=dialog]
+      listitem [level=2]
+        button "Tablet blue Gerät. Verbindung WLAN 5 GHz Datenrate 961 Mbit/s Signal -48 dBm , gut" [hasPopup=dialog]
+heading "Keine Verbindung gemeldet" [level=3]
+paragraph
+  text "Die FRITZ!Box kennt diese Geräte, meldet aber keine Verbindung. Wahrscheinlich sind sie offline oder im Ruhezustand."
+list
+  listitem [level=1]
+    button "Guest tablet Gerät. Verbindung –" [hasPopup=dialog]
+  listitem [level=1]
+    button "Old phone Gerät. Verbindung –" [hasPopup=dialog]

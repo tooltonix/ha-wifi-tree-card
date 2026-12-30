@@ -1,0 +1,42 @@
+dialog "Search and filter" [modal]
+  heading "Search and filter" [level=2]
+  button "Close"
+  search
+    LabelText
+      text "Search"
+    searchbox "Search"
+    heading "Connected to" [level=3]
+    combobox "Connected to" [hasPopup=menu]
+      option "Everything"
+      option "Attic repeater (0)" [disabled]
+      option "FRITZ!Box (1)"
+      option "Garden repeater (0)" [disabled]
+      option "Library repeater (3)"
+      option "Studio repeater (0)" [disabled]
+      option "Workshop switch (0)" [disabled]
+      option "No connection reported (0)" [disabled]
+    heading "Areas" [level=3]
+    combobox "Areas" [hasPopup=menu]
+      option "All areas"
+      option "Attic (3)"
+      option "Garden (1)"
+      option "Library (4)"
+      option "Studio (2)"
+      option "Workshop (0)" [disabled]
+      option "No area (3)"
+    heading "Connection" [level=3]
+    group "Connection"
+      button "0 on LAN" [disabled]
+      button "4 on Wi-Fi" [pressed=true]
+      button "3 on 2.4 GHz"
+      button "2 on 5 GHz"
+      button "0 on 6 GHz" [disabled]
+    heading "State" [level=3]
+    group "State"
+      button "1 weak or poor signal"
+      button "0 not connected" [disabled]
+  status [live=polite]
+    text "4 of 24 devices"
+  text "4 of 24 devices"
+  button "Clear"
+  button "Show 4 devices"

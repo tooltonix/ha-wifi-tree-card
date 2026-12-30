@@ -52,7 +52,7 @@ export function renderPanel(
         aria-disabled=${ctx.left === 0 ? 'true' : nothing}
         @click=${() => ctx.left === 0 || ctx.show()}
       >
-        ${labels.show}
+        <span>${labels.show}</span>
       </button>
     </div>
   </div>`;
@@ -166,8 +166,11 @@ export const panelStyles = css`
     background: color-mix(in srgb, var(--primary-color, #03a9f4) 16%, transparent);
   }
   .show[aria-disabled='true'] {
-    opacity: 0.5;
     cursor: default;
+  }
+  /* Not the button itself: its focus outline has to stay visible. */
+  .show[aria-disabled='true'] span {
+    opacity: 0.5;
   }
   @media (forced-colors: active) {
     .panel,
