@@ -73,6 +73,11 @@ export class HomeAssistant {
     return this.request(`/api/states/${entityId}`);
   }
 
+  /** Tells the stand-in for FRITZ! Mesh how to behave. */
+  async standIn(mode: 'normal' | 'moved' | 'silent'): Promise<void> {
+    await this.callService('fritzmesh', 'stand_in', { mode });
+  }
+
   async ready(): Promise<boolean> {
     try {
       const { state } = await this.request<{ state: string }>('/api/config');

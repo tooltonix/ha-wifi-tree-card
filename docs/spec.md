@@ -121,7 +121,7 @@ The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA for the whole c
 | A11Y-2 | done | Touch targets are at least 44 × 44 px (2.5.5, AAA). Automated checks find no WCAG 2.2 AA violations in light and dark themes. |
 | A11Y-3 | done | Animations, such as the sliding panel, respect `prefers-reduced-motion`. |
 | A11Y-4 | done | Dialogs are native modal dialogs with a name. The page behind them cannot be reached by keyboard. A dialog never opens again by itself, and closes if the card leaves the page. |
-| A11Y-5 | open | Every WCAG 2.2 criterion of level A and AA is met, or accessibility.md names the gap and its reason. "The automated check finds nothing" is not proof on its own. The automated check covers every state of the card, not only the list. |
+| A11Y-5 | done | Every WCAG 2.2 criterion of level A and AA is met, or accessibility.md names the gap and its reason. "The automated check finds nothing" is not proof on its own. The automated check covers every state of the card, not only the list. |
 | A11Y-6 | done | The focus follows the visual order, top to bottom (2.4.3), and Tab leaves the card again (2.1.2). If a focused control disappears, the focus moves to a control that is still there, never to the start of the page. |
 | A11Y-7 | done | The focused control is never covered by other content, such as the bar at the bottom of the card (2.4.11). *Own rule:* it is fully visible, not only in part. |
 | A11Y-8 | done | The focus indicator is at least 2 px thick and has a contrast of at least 3:1 to what is next to it (1.4.11). |
