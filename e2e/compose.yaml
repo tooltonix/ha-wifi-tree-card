@@ -1,0 +1,12 @@
+# Throwaway Home Assistant. All data is gone after "down -v".
+name: wifi-tree-card-e2e
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:${HA_VERSION:-2026.12}
+    ports: ["127.0.0.1:${E2E_PORT:-18123}:8123"]
+    volumes:
+      - data:/config
+      - ./config/configuration.yaml:/config/configuration.yaml:ro
+      - ../dist:/config/www/card:ro
+volumes:
+  data:

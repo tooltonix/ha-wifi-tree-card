@@ -1,0 +1,58 @@
+name: Bug report
+description: The card does not work as described.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do **not** post the attributes of your topology sensor, device names, IP or MAC addresses, tokens or screenshots of your own network. They show which devices, and so which people, are at home. Replace names with placeholders such as `Phone 1`.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Card version
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.3"
+    validations:
+      required: true
+  - type: input
+    id: fritzmesh
+    attributes:
+      label: Version of the FRITZ! Mesh integration
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser or app, and device
+      placeholder: "Companion app on Android"
+  - type: textarea
+    id: config
+    attributes:
+      label: Card configuration
+      render: yaml
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed personal data from this report.
+          required: true
+        - label: I searched the existing issues.
+          required: true
