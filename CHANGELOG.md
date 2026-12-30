@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.5.0...v0.6.0) (2026-12-30)
+
+Repeaters that belong to the mesh have a symbol of their own now, and the details call them mesh repeater. The button for search and filters shows a funnel, so it is easier to tell from the button for the view.
+
+
+### Features
+
+* show repeaters in the mesh with a symbol of their own, and a funnel for the filter ([#21](https://github.com/tooltonix/ha-wifi-tree-card/issues/21)) ([deff786](https://github.com/tooltonix/ha-wifi-tree-card/commit/deff786d2859f63f9e6192ba750d7d5de2576513))
+
 ## [0.5.0](https://github.com/tooltonix/ha-wifi-tree-card/compare/v0.4.0...v0.5.0) (2026-12-30)
 
 A new round button opens the panel View. There you group the devices by connection, sort them by IP address and show the Wi-Fi standard, without the editor. The browser remembers your choice, so a phone can look different from a computer. The options of the card stay the starting point.
