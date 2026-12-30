@@ -10,9 +10,11 @@ dialog "Robot mower" [modal]
     definition
       list
         listitem [level=1]
+          text "FRITZ!Box"
+        listitem [level=1]
           text "Studio repeater"
         listitem [level=1]
-          text "FRITZ!Box"
+          text "Robot mower"
     term
       text "Connection"
     definition

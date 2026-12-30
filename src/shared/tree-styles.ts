@@ -113,7 +113,6 @@ export const treeStyles = css`
     text-align: left;
   }
   .icon {
-    position: relative;
     flex: 0 0 32px;
     height: 32px;
     margin-top: 8px;
@@ -123,22 +122,6 @@ export const treeStyles = css`
     justify-content: center;
     background: color-mix(in srgb, var(--primary-color, #03a9f4) 16%, transparent);
     --mdc-icon-size: 18px;
-  }
-  .level {
-    position: absolute;
-    right: -4px;
-    bottom: -4px;
-    min-width: 16px;
-    box-sizing: border-box;
-    padding: 0 3px;
-    border-radius: 8px;
-    font-size: 11px;
-    line-height: 1.45;
-    text-align: center;
-    color: var(--primary-text-color, #212121);
-    background-color: Canvas;
-    background-image: var(--tc-surface);
-    border: 1px solid var(--divider-color, #c7c7c7);
   }
   .text {
     padding: 6px 0;
@@ -186,13 +169,8 @@ export const treeStyles = css`
   .dim .label {
     color: var(--secondary-text-color, #5f6368);
   }
-  /* Not the whole circle, because the number of the level has to stay readable. */
   .faded .icon,
   .dim .icon {
-    background: color-mix(in srgb, var(--primary-color, #03a9f4) 10%, transparent);
-  }
-  .faded .icon ha-icon,
-  .dim .icon ha-icon {
     opacity: 0.6;
   }
   .link {
