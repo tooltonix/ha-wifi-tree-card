@@ -30,7 +30,14 @@ export default defineConfig({
     ],
     coverage: {
       provider: 'v8',
-      include: ['src/i18n/**/*.ts'],
+      include: [
+        'src/model/**/*.ts',
+        'src/sources/**/*.ts',
+        'src/i18n/**/*.ts',
+        'src/ha/registry.ts',
+        'src/config.ts',
+        'src/shared/{config,localizer,search}.ts',
+      ],
       thresholds: { branches: 95 },
     },
   },
