@@ -60,6 +60,18 @@ test('prepare Home Assistant', async ({ baseURL }) => {
     }
   });
 
+  await test.step('add the stand-in for FRITZ! Mesh', async () => {
+    const step = await ha.request<{ type: string }>('/api/config/config_entries/flow', {
+      handler: 'fritzmesh',
+    });
+    expect(step.type).toBe('create_entry');
+    await expect
+      .poll(
+        async () => (await ha.command<unknown[]>({ type: 'config/device_registry/list' })).length,
+      )
+      .toBeGreaterThanOrEqual(20);
+  });
+
   await test.step('add the card and the dashboards', async () => {
     await ha.command({
       type: 'lovelace/resources/create',
@@ -67,7 +79,10 @@ test('prepare Home Assistant', async ({ baseURL }) => {
       url: '/local/card/wifi-tree-card.js',
     });
     const card = { type: 'custom:wifi-tree-card' };
-    for (const [url_path, cards] of [['wifi-mesh', [card]]] as const) {
+    for (const [url_path, cards] of [
+      ['wifi-mesh', [card]],
+      ['mesh-editor', []],
+    ] as const) {
       await ha.command({
         type: 'lovelace/dashboards/create',
         url_path,
