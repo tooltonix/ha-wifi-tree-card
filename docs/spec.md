@@ -62,7 +62,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 |---|---|
 | ROW-1 | A device shows a symbol, its name, **LAN** or **Wi-Fi** with the band, its data rate, and for Wi-Fi the signal strength in dBm plus bars. Symbol and text both tell LAN from Wi-Fi. |
 | ROW-2 | A repeater or switch shows how it is connected (LAN or Wi-Fi with the band), the data rate of that connection and the number of devices that are connected to it right now. |
-| ROW-3 | A missing value is shown as "–", never as 0. Values that make no sense, such as the signal of a cable, are left out. |
+| ROW-3 | A missing value is shown as "–", never as 0. Values that do not exist, such as the signal of a cable or of a repeater, are left out. |
 | ROW-4 | An offline device is dimmed and says **Offline**. This is no warning, because phones leave the house. An offline repeater carries a warning icon with text for screen readers. |
 | ROW-5 | Tapping a device selects it and opens its details (DET-1). |
 | ROW-6 | Connector lines use the colour of the connection below them. Colour is never the only signal. |
@@ -72,9 +72,9 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| FIND-1 | Search by name, IP address, MAC address, area and model, ignoring case, accents and the separators of a MAC address. It marks the matches and scrolls to the first. Enter or **Show** in the panel closes it and leads to the match. The bar at the bottom of the card then shows the position among the matches, and a button moves to the next. |
+| FIND-1 | Search by name (also the one in Home Assistant), IP address, MAC address, area and model, ignoring case and accents. A MAC address is found with colons, with hyphens and without. It marks the matches and scrolls to the first. Enter or **Show** in the panel closes it and leads to the match. The bar at the bottom of the card then shows the position among the matches, and a button moves to the next. |
 | FIND-2 | Selecting a device fades everything but the device and its path to the FRITZ!Box, and shows its name in bold. The background of a row never changes. The text of faded rows stays readable. |
-| FIND-3 | Filters: LAN, Wi-Fi, each band that occurs, weak signal, offline. They apply at once and can be combined. Each number says what a tap leaves. With none left, the filter is disabled. Filters that exclude each other, such as two bands, replace each other. Matching devices stay visible together with their path. |
+| FIND-3 | Filters: LAN, Wi-Fi, each band that occurs, weak signal, not connected (offline, or without a known connection). The filters for the connection only look at devices that are connected right now. They apply at once and can be combined. Each number says what a tap leaves. With none left, the filter is disabled. Filters that exclude each other, such as two bands, replace each other. Matching devices stay visible together with their path. |
 | FIND-4 | A visible **Clear** button in the panel and in the bar at the bottom of the card resets selection, search and filters. Esc does the same while no panel or dialog is open. Closing the panel resets nothing. |
 | FIND-5 | Two dropdowns filter by area and by what a device is connected to. They offer only what occurs, with the number of devices that the other filters leave, and combine with them. |
 | FIND-6 | The header has up to two round buttons with an icon only: problems (only if there are any) and filter. Numbers show how many problems and how many active filters there are; a search counts as one. The buttons each open a panel that slides in from the right, on phones too. A panel closes with Esc, its close button or a tap next to it, and the focus returns to its button. |
@@ -85,7 +85,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| DET-1 | Details show the status, the way to the FRITZ!Box, connection, data rate in both directions, signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
+| DET-1 | Details show the status, the way to the FRITZ!Box, connection, data rate in both directions (without saying which is which, because the source does not know it for every connection), the rate in use right now, signal strength, IP and MAC address, area and model, with buttons for more-info, the device page (administrators) and collapsing the branch. On phones they open as a bottom sheet. |
 | DET-2 | A repeater shows all its active connections if it has more than one, and its firmware. |
 | DET-3 | The Wi-Fi standard is shown as "up to", because the source knows what both ends support, not what they use. |
 
@@ -93,7 +93,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| INS-1 | A panel (FIND-6) lists the problems: offline repeaters, slow connections of repeaters, poor signal, repeaters on Wi-Fi. Tapping an entry lists its devices and filters the tree to them, and tapping a device closes the panel and leads to its row. With no problems, there is no button for them. |
+| INS-1 | A panel (FIND-6) lists the problems: offline repeaters, slow connections of repeaters, poor signal, repeaters on Wi-Fi. Each device counts once, with its most urgent problem. Tapping an entry lists its devices and filters the tree to them, and tapping a device closes the panel and leads to its row. With no problems, there is no button for them. |
 | INS-2 | Each device in an entry has at least one likely cause and a next step. |
 | INS-3 | If a repeater is offline behind another offline repeater, the card names the first one as the likely cause. |
 | INS-4 | No problem on their own: the 2.4 GHz band, an offline device, a weak but usable signal, an unknown value. |

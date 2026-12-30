@@ -1,6 +1,7 @@
 import { css, html, LitElement, nothing } from 'lit';
+import { pageLanguage, parseConfig } from './config';
 import type { HomeAssistant } from './ha/types';
-import { languageOf, translate } from './i18n';
+import { localizer } from './i18n';
 
 /** Only a frame so far. The content follows in the next versions. */
 export class WifiTreeCard extends LitElement {
@@ -9,9 +10,7 @@ export class WifiTreeCard extends LitElement {
   declare hass: HomeAssistant | undefined;
 
   setConfig(config: unknown): void {
-    if (typeof config !== 'object' || config === null) {
-      throw new Error('wifi-tree-card: The configuration must be a mapping.');
-    }
+    parseConfig(config);
   }
 
   getCardSize(): number {
@@ -20,10 +19,10 @@ export class WifiTreeCard extends LitElement {
 
   protected override render() {
     if (!this.hass) return nothing;
-    const language = this.hass.locale?.language ?? this.hass.language ?? 'en';
-    return html`<ha-card lang=${languageOf(language)}>
-      <h2>${translate(language, 'title')}</h2>
-      <p>${translate(language, 'under_construction')}</p>
+    const { language, t } = localizer(this.hass.locale?.language ?? this.hass.language ?? 'en');
+    return html`<ha-card lang=${language}>
+      <h2>${t('title')}</h2>
+      <p>${t('no_sensor')}</p>
     </ha-card>`;
   }
 
@@ -54,7 +53,7 @@ if (!customElements.get('wifi-tree-card')) {
     name: 'WiFi Tree Card',
     // Read when the picker opens. The page has its language by then.
     get description() {
-      return translate(document.documentElement.lang || 'en', 'card_description');
+      return localizer(pageLanguage()).t('card_description');
     },
   });
 }

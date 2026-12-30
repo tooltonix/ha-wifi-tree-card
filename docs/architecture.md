@@ -28,7 +28,7 @@ src/
   model/                Pure functions, no Lit, no Home Assistant
     types.ts            Mesh, MeshNode, Link, TreeNode
     build-tree.ts       Nodes with parents → tree
-    signal.ts           Levels and bars
+    quality.ts          Levels of signal and rate, bars
     filters.ts          Search texts, filters, numbers on them
     problems.ts         Problems and likely causes
   sources/
@@ -44,14 +44,14 @@ e2e/                    Tests in a real Home Assistant
 
 Rules:
 
-- `model/` imports neither Lit nor Home Assistant code.
+- `model/` is pure: it imports neither Lit nor Home Assistant code.
 - Only `sources/` knows field names of an integration.
 - `shared/` knows nothing about Wi-Fi or FRITZ! and imports nothing from outside its folder except Lit ([ADR 5](adr/0005-shared-code.md)).
 - Lit is the only runtime dependency.
 
 ## Sources
 
-A source says which entity it reads and turns its state into a `Mesh`: a flat list of nodes, each with its connection to its parent. The model builds the tree. A source that has to ask for its data, such as an action, starts in `connect` and reports new data through a callback. Adding one means a new file and a line in the list of sources.
+A source says which entity it reads and turns its state into a `Mesh`: a flat list of nodes, each with its connection to its parent. The model builds the tree. A source that has to ask for its data, such as an action, gets a callback when it is created and calls it when new data has arrived. Adding one means a new file and a line in the list of sources.
 
 ### Topology sensor
 
