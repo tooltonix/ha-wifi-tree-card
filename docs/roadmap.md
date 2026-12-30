@@ -57,7 +57,22 @@ The next milestones have no version number yet.
 
 ## Second source
 
-- [ ] `fritz.get_mesh_info` of the built-in FRITZ!Box Tools (SRC-6), once a stable release contains it
+The action `fritz.get_mesh_info` of the built-in FRITZ!Box Tools (SRC-6) returns the raw mesh data and the list of hosts. It was merged into the development branch of Home Assistant on 2026-12-07 ([core#172798](https://github.com/home-assistant/core/pull/172798)) and is not in 2026.12.4. We expect it in 2027.1, which is not confirmed. With it, FRITZ! Mesh becomes optional: it stays as the source for older versions of Home Assistant.
+
+- [ ] Check that a stable release contains the action, and test it with a real FRITZ!Box
+- [ ] Build the tree from the raw data: repeaters behind repeaters, switches, stale connections
+- [ ] Ask again regularly while the card is visible, because an action does not report changes by itself
+- [ ] Say what to do if the user may not read the data: only administrators may, unless an option of FRITZ!Box Tools allows it for everyone (compare SRC-2)
+- [ ] Choose the source automatically, with an option to set it
+- [ ] README: FRITZ!Box Tools is enough, FRITZ! Mesh only for older versions
+
+Values that only the raw data has:
+
+- [ ] Signal strength of repeaters, also for the problems
+- [ ] Channel, how busy it is, and the distance between signal and noise
+- [ ] When a device was last connected
+- [ ] A reliable mark for the guest network, also for devices by cable (ROW-9)
+- [ ] Blocked internet access and available updates
 
 ## Later
 
