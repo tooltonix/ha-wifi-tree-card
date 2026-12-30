@@ -1,16 +1,60 @@
 import type { Mesh, MeshNode, MeshTree, NodeKind, TreeNode } from './types';
 
+/** Devices with the same kind of connection, in the order of the list. */
+export const GROUPS = ['lan', '2.4', '5', '6', 'wifi', 'not_reported', 'offline'] as const;
+export type Group = (typeof GROUPS)[number];
+export const SORT_KEYS = ['name', 'ip'] as const;
+export type SortKey = (typeof SORT_KEYS)[number];
+
+export interface TreeOptions {
+  locale?: string;
+  sortBy?: SortKey;
+  /** Sort devices by their kind of connection first. */
+  grouped?: boolean;
+}
+
 const RANK: Record<NodeKind, number> = { box: 0, repeater: 1, switch: 2, device: 3 };
 
 /** Code unit order: the same on every device, unlike a locale-aware comparison. */
 const byId = (a: MeshNode, b: MeshNode): number => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
-export function buildTree({ nodes }: Mesh, locale?: string): MeshTree {
+/** The connection of something offline is a memory, so it has a group of its own. */
+export function groupOf({ online, links }: MeshNode): Group {
+  if (online === false) return 'offline';
+  const link = links[0];
+  if (!link?.medium) return 'not_reported';
+  return link.medium === 'lan' ? 'lan' : (link.band ?? 'wifi');
+}
+
+/** Sorts 192.0.2.9 before 192.0.2.10, and what has no address last. */
+const ipKey = ({ ip }: MeshNode): string =>
+  ip === null
+    ? '~'
+    : ip
+        .split('.')
+        .map((part) => part.padStart(3, '0'))
+        .join('.');
+const byIp = (a: MeshNode, b: MeshNode): number => {
+  const [first, second] = [ipKey(a), ipKey(b)];
+  return first < second ? -1 : first > second ? 1 : 0;
+};
+
+export function buildTree({ nodes }: Mesh, options: TreeOptions = {}): MeshTree {
+  const { locale, sortBy = 'name', grouped = false } = options;
   const collator = new Intl.Collator(locale, { numeric: true, sensitivity: 'base' });
-  const sorted = [...nodes].sort(
-    (a, b) => RANK[a.kind] - RANK[b.kind] || collator.compare(a.name, b.name) || byId(a, b),
-  );
   const known = new Set(nodes.map(({ id }) => id));
+  const hasParent = ({ parent }: MeshNode): boolean => parent !== null && known.has(parent);
+  // Only below something: the list of what has no connection has no groups.
+  const groupRank = (node: MeshNode): number =>
+    grouped && node.kind === 'device' && hasParent(node) ? GROUPS.indexOf(groupOf(node)) : 0;
+  const sorted = [...nodes].sort(
+    (a, b) =>
+      RANK[a.kind] - RANK[b.kind] ||
+      groupRank(a) - groupRank(b) ||
+      (sortBy === 'ip' ? byIp(a, b) : 0) ||
+      collator.compare(a.name, b.name) ||
+      byId(a, b),
+  );
   const top = nodes.find(({ kind }) => kind === 'box');
   const childrenOf = new Map<string, MeshNode[]>();
   for (const node of sorted) {
@@ -33,7 +77,6 @@ export function buildTree({ nodes }: Mesh, locale?: string): MeshTree {
 
   const root = top ? place(top, 0) : null;
   const loose: TreeNode[] = [];
-  const hasParent = ({ parent }: MeshNode): boolean => parent !== null && known.has(parent);
   // First those without a parent, then what is left: loops.
   for (const first of [true, false]) {
     for (const node of sorted) {

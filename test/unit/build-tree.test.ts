@@ -1,10 +1,17 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { allEntries, buildTree, pathTo, withPaths } from '../../src/model/build-tree';
+import {
+  allEntries,
+  buildTree,
+  groupOf,
+  pathTo,
+  type TreeOptions,
+  withPaths,
+} from '../../src/model/build-tree';
 import type { MeshNode, TreeNode } from '../../src/model/types';
 import { parseMesh } from '../../src/sources/fritzmesh';
 import { topology } from '../fixtures/home';
-import { BOX, node, repeater } from '../fixtures/mesh';
+import { BOX, LAN, link, node, repeater } from '../fixtures/mesh';
 
 /** The tree as indented text. */
 const draw = (entries: TreeNode[]): string[] =>
@@ -12,12 +19,12 @@ const draw = (entries: TreeNode[]): string[] =>
     `${'  '.repeat(level)}${name}`,
     ...draw(children),
   ]);
-const build = (...nodes: MeshNode[]) => buildTree({ nodes }, 'en');
+const build = (...nodes: MeshNode[]) => buildTree({ nodes }, { locale: 'en' });
 
 describe('tree', () => {
   it('TREE-1 nests devices, switches and repeaters behind repeaters', () => {
     const mesh = parseMesh({ ...topology() });
-    const { root, loose } = buildTree(mesh as NonNullable<typeof mesh>, 'en');
+    const { root, loose } = buildTree(mesh as NonNullable<typeof mesh>, { locale: 'en' });
     expect(draw(root ? [root] : [])).toMatchInlineSnapshot(`
       [
         "FRITZ!Box",
@@ -63,6 +70,97 @@ describe('tree', () => {
       'Switch',
       'Device 2',
       'Device 10',
+    ]);
+  });
+
+  const namesWith = (options: TreeOptions, ...nodes: MeshNode[]) =>
+    buildTree({ nodes: [BOX, ...nodes] }, options).root?.children.map((child) => child.node.name);
+  const mixed = () => [
+    node('a offline', { online: false }),
+    node('b silent', { links: [] }),
+    node('c wifi', { links: [link({ band: null })] }),
+    node('d six', { links: [link({ band: '6' })] }),
+    node('e five', { links: [link({ band: '5' })] }),
+    node('f two', { links: [link({ band: '2.4' })] }),
+    node('g cable', { links: [LAN] }),
+    node('h switch', { kind: 'switch', links: [LAN] }),
+    node('i repeater', { kind: 'repeater', online: false }),
+  ];
+
+  it('TREE-7 tells the kind of connection', () => {
+    expect(mixed().slice(0, 7).map(groupOf)).toEqual([
+      'offline',
+      'not_reported',
+      'wifi',
+      '6',
+      '5',
+      '2.4',
+      'lan',
+    ]);
+    expect(groupOf(node('gone', { online: false, links: [LAN] }))).toBe('offline');
+    expect(groupOf(node('unknown', { online: null, links: [LAN] }))).toBe('lan');
+    expect(groupOf(node('odd', { links: [link({ medium: null })] }))).toBe('not_reported');
+  });
+
+  it('TREE-7 groups devices by connection, not repeaters and switches', () => {
+    expect(namesWith({ grouped: true }, ...mixed())).toEqual([
+      'i repeater',
+      'h switch',
+      'g cable',
+      'f two',
+      'e five',
+      'd six',
+      'c wifi',
+      'b silent',
+      'a offline',
+    ]);
+  });
+
+  it('TREE-7 keeps the order by name without options', () => {
+    expect(namesWith({}, ...mixed())).toEqual([
+      'i repeater',
+      'h switch',
+      'a offline',
+      'b silent',
+      'c wifi',
+      'd six',
+      'e five',
+      'f two',
+      'g cable',
+    ]);
+  });
+
+  it('TREE-8 sorts by IP address as numbers, without address last by name', () => {
+    const devices = [
+      node('none b'),
+      node('ten', { ip: '192.0.2.10' }),
+      node('none a'),
+      node('nine', { ip: '192.0.2.9' }),
+      node('same b', { ip: '192.0.2.100' }),
+      node('same a', { ip: '192.0.2.100' }),
+      repeater('rep', { ip: '192.0.2.200' }),
+    ];
+    expect(namesWith({ sortBy: 'ip' }, ...devices)).toEqual([
+      'rep',
+      'nine',
+      'ten',
+      'same a',
+      'same b',
+      'none a',
+      'none b',
+    ]);
+  });
+
+  it('TREE-8 sorts by IP address within a group', () => {
+    const devices = [
+      node('wifi low', { ip: '192.0.2.1' }),
+      node('cable high', { ip: '192.0.2.30', links: [LAN] }),
+      node('cable low', { ip: '192.0.2.4', links: [LAN] }),
+    ];
+    expect(namesWith({ sortBy: 'ip', grouped: true }, ...devices)).toEqual([
+      'cable low',
+      'cable high',
+      'wifi low',
     ]);
   });
 

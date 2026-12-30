@@ -11,6 +11,7 @@ const SHAPES: Record<string, string> = {
     'M12 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 11a9 9 0 0 1 6 2.3l-2 2.2a6 6 0 0 0-8 0l-2-2.2A9 9 0 0 1 12 11zM12 5a15 15 0 0 1 10 3.9l-2 2.2a12 12 0 0 0-16 0L2 8.9A15 15 0 0 1 12 5z',
   'mdi:wifi-off':
     'M12 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 5a15 15 0 0 1 10 3.9l-2 2.2a12 12 0 0 0-16 0L2 8.9A15 15 0 0 1 12 5zM3 3l18 18-1.5 1.5L1.5 4.5z',
+  'mdi:bag-suitcase': 'M8 4h8v3h4v13H4V7h4zM10 6v1h4V6z',
   'mdi:lan-disconnect': 'M4 5h16v8H4zM3 17l2-2 3 3-2 2zM16 15l2 2-3 3-2-2z',
   'mdi:help-network-outline':
     'M12 3a5 5 0 0 1 2 9.6V15h-3v-4.5h1a2.5 2.5 0 1 0-2.5-2.5H7A5 5 0 0 1 12 3zM11 17h3v3h-3z',

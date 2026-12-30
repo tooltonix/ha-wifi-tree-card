@@ -182,6 +182,80 @@ describe('list', () => {
     expect(text(row('Garden repeater').querySelector('.name'))).toBe('Offline. Garden repeater');
   });
 
+  it('ROW-8 shows the Wi-Fi standard of devices if wanted', async () => {
+    await mount(fakeHass(), { show_wifi_standard: true });
+    expect(text(row('Tablet blue'))).toContain('Wi-Fi 5 GHz up to Wi-Fi 6 Data rate 961 Mbit/s');
+    // Not known for a cable, a repeater or something offline.
+    for (const name of ['Home server', 'Library repeater', 'Laptop grey']) {
+      expect(text(row(name))).not.toContain('up to');
+    }
+    card.setConfig({});
+    await settle();
+    expect(text(row('Tablet blue'))).not.toContain('up to');
+  });
+
+  it('ROW-9 A11Y-12 marks a device in the guest network with an icon and a word', async () => {
+    await mount();
+    expect(all('.guest').map(text)).toEqual(['Guest']);
+    expect(text(row('Phone green'))).toContain('Guest');
+    expect(query('.guest ha-icon')?.getAttribute('aria-hidden')).toBe('true');
+    expect(text(await openDetails('Phone green'))).toContain('Network Guest network');
+    await update((home) => {
+      client(home, 'Phone green').connection_state = 'DISCONNECTED';
+    });
+    expect(all('.guest')).toEqual([]);
+  });
+
+  it('TREE-7 A11Y-18 groups devices by connection in nested lists', async () => {
+    const root = await mount(fakeHass(), { group_by_connection: true });
+    const names = (selector: string) => all(selector).map((element) => text(element));
+    const top = '.tree > li > ul > ';
+    expect(names(`${top}.group > .group-name`)).toEqual([
+      'LAN',
+      'Wi-Fi 2.4 GHz',
+      'Wi-Fi 5 GHz',
+      'Offline',
+    ]);
+    expect(names(`${top}.group > ul > li .label`)).toEqual([
+      'Home server',
+      'Network printer',
+      'Door bell',
+      'Phone green',
+      'Tablet blue',
+      'Laptop grey',
+    ]);
+    // Repeaters and switches stay first, and nothing without a connection is grouped.
+    expect(text(root.querySelector(`${top}li .label`))).toBe('Garden repeater');
+    expect(all('section .group')).toEqual([]);
+    expect(labels()).toHaveLength(25);
+    // The name of the group replaces the connection, but not for screen readers.
+    const connection = row('Door bell').querySelector('.meta > .sr:not(:first-child)');
+    expect(text(connection)).toBe('Connection Wi-Fi 2.4 GHz');
+  });
+
+  it('TREE-7 FIND-3 shows only the groups that the filters leave', async () => {
+    await mount(fakeHass(), { group_by_connection: true });
+    await press('[data-focus="f:band_6"]');
+    expect(all('.group-name').map(text)).toEqual(['Wi-Fi 6 GHz']);
+    expect(labels()).toEqual(['FRITZ!Box', 'Studio repeater', 'Laptop red']);
+  });
+
+  it('TREE-8 sorts by IP address and shows it', async () => {
+    await mount(
+      fakeHass((home) => {
+        client(home, 'Door bell').ip = '192.0.2.9';
+      }),
+      { sort_by: 'ip' },
+    );
+    const devices = labels().slice(-9, -2);
+    expect(devices[0]).toBe('Television');
+    expect(devices.slice(1, 4)).toEqual(['Door bell', 'Home server', 'Network printer']);
+    expect(text(row('Door bell'))).toContain('IP address 192.0.2.9');
+    card.setConfig({});
+    await settle();
+    expect(text(row('Door bell'))).not.toContain('192.0.2.9');
+  });
+
   it('ROW-6 colours the bars by the signal', async () => {
     await mount();
     const colours = ['Attic camera', 'Door bell', 'Tablet blue'].map((name) => {
@@ -306,6 +380,24 @@ describe('details', () => {
     expect(labels()).not.toContain('E-reader');
     await press(action(await openDetails('Library repeater'), 'Expand branch'));
     expect(labels()).toContain('E-reader');
+  });
+
+  it('DET-5 shows what the devices of a repeater use together', async () => {
+    const hass = fakeHass((home) => {
+      const studio = meshNode(home, 'Studio repeater');
+      studio.clients_cur_rx_kbps_total = 334_000;
+      studio.clients_cur_tx_kbps_total = 12_000;
+    });
+    await mount(hass);
+    expect(text(await openDetails('Studio repeater'))).toContain(
+      'In use by its devices 334 Mbit/s / 12 Mbit/s',
+    );
+    await key(query('dialog.details'), 'Escape');
+    expect(text(row('Studio repeater'))).not.toContain('334');
+    // Nothing in use or nothing reported, and no repeater.
+    for (const name of ['Library repeater', 'Tablet blue']) {
+      expect(text(await openDetails(name))).not.toContain('In use by its devices');
+    }
   });
 
   it('DET-1 lists the way to the box with one stop per line', async () => {

@@ -52,6 +52,23 @@ const unavailable = { state: 'unavailable', attributes: {} };
 
 export const STATES = {
   list: {},
+  grouped: {
+    run: ({ card }: Context) =>
+      change(card, (element) =>
+        element.setConfig({ group_by_connection: true, show_wifi_standard: true, sort_by: 'ip' }),
+      ),
+  },
+  'grouped, deep levels': {
+    run: async ({ card }: Context) => {
+      await changeMesh(card, (home) => {
+        // One behind the other, the last ones without an indent.
+        for (const [n, node] of home.mesh_nodes.entries()) {
+          node.parent_uid = n ? home.mesh_nodes[n - 1]?.uid : null;
+        }
+      });
+      await change(card, (element) => element.setConfig({ group_by_connection: true }));
+    },
+  },
   collapsed: { run: ({ card, text }: Context) => press(card, text.collapse) },
   selected: {
     run: async ({ page, card }: Context) => {
