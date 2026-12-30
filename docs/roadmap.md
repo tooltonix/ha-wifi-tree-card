@@ -47,6 +47,10 @@ Each version is usable on its own.
 
 - [x] The current speed of a connection is no longer called usage, and the sum for the devices of a repeater is gone (DET-5)
 
+## 0.6.2 – Review
+
+- [x] Review of the whole card before it goes to the default catalog, with corrections only
+
 ## Default catalog
 
 - [x] First release, checked with `hacs/action` without exceptions

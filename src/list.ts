@@ -65,8 +65,14 @@ function facts({ i18n, standard, addresses, grouped }: ListContext, entry: TreeN
     mesh && children.length > 0
       ? html`<span>${plural('devices', countConnected(entry))}</span>`
       : nothing;
-  if (node.kind === 'box') return html`<span aria-hidden="true">${t('box')}</span>${count}`;
-  if (node.online === false) return html`<span class="state">${t('offline')}</span>`;
+  const address =
+    addresses && node.ip
+      ? html`<span class="ip"><span class="sr">${t('ip')} </span>${node.ip}</span>`
+      : nothing;
+  if (node.kind === 'box') {
+    return html`<span aria-hidden="true">${t('box')}</span>${address}${count}`;
+  }
+  if (node.online === false) return html`<span class="state">${t('offline')}</span>${address}`;
   // The name of its group says it already.
   const known = grouped && node.kind === 'device' && entry.level > 0;
   return html`<span class=${known ? 'sr' : 'connection'}>
@@ -85,11 +91,7 @@ function facts({ i18n, standard, addresses, grouped }: ListContext, entry: TreeN
           </span>`
         : nothing
     }
-    ${
-      addresses && node.ip
-        ? html`<span class="ip"><span class="sr">${t('ip')} </span>${node.ip}</span>`
-        : nothing
-    }
+    ${address}
     ${
       link?.guest
         ? html`<span class="guest">

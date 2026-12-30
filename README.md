@@ -52,7 +52,7 @@ The causes are likely ones, not certain ones. 2.4 GHz alone does not count as a 
 
 ### Details
 
-Tap a device to see its way to the FRITZ!Box, its connection, addresses, area and model, and the likely cause of a problem. For the box, a repeater or a switch, it also shows the rate that its devices use together at the moment. The IP address of a connected device opens its web page, if it has one. From there you can open its entity or, as an administrator, its device page. The card is available in English and German.
+Tap a device to see its way to the FRITZ!Box, its connection, addresses, area and model, and the likely cause of a problem. The IP address of a connected device opens its web page, if it has one. From there you can open its entity or, as an administrator, its device page. The card is available in English and German.
 
 **The card only reads.** It restarts, blocks and changes nothing.
 
@@ -122,7 +122,7 @@ No option is required. You can also set these in the visual editor. `show_wifi_s
 | `show_offline` | `true` | Show devices that are not connected. Repeaters and switches always stay visible. |
 | `show_wifi_standard` | `false` | Show "up to" with the Wi-Fi standard in the row of each device on Wi-Fi |
 | `group_by_connection` | `false` | Group the devices under the box, each repeater and each switch by their kind of connection: LAN, Wi-Fi bands, not reported, offline |
-| `sort_by` | `name` | `name` or `ip`. With `ip`, the rows also show the IP address. Numbers are compared as numbers, so `.9` comes before `.10`. |
+| `sort_by` | `name` | `name` or `ip`. With `ip`, the rows also show the IP address, if it is known. Numbers are compared as numbers, so `.9` comes before `.10`. |
 | `report_wifi_repeaters` | `true` | List repeaters on Wi-Fi under **Problems**, as a hint |
 | `thresholds.good` | `-65` | Signal in dBm from which it is good |
 | `thresholds.weak` | `-75` | Signal in dBm from which it is weak. Below it is poor. Must be lower than `good`. |
