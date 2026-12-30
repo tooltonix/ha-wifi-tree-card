@@ -41,7 +41,32 @@ const renderWay = (above: MeshNode[]): TemplateResult =>
     )}
   </ol>`;
 
-export const wayStyles = css`
+/** Leads to the web page of the device. Only for a plain address, because the source is not trusted. */
+function renderAddress(
+  { i18n }: DetailsContext,
+  ip: string | null,
+): string | TemplateResult | null {
+  if (!ip || !/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)) return ip;
+  return html`<a
+    class="address"
+    href="http://${ip}/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label=${i18n.t('open_address', { name: ip })}
+    >${ip}<ha-icon icon="mdi:open-in-new" aria-hidden="true"></ha-icon
+  ></a>`;
+}
+
+export const detailsStyles = css`
+  .address {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+    margin: -2px 0;
+    color: inherit;
+    --mdc-icon-size: 16px;
+  }
   .way {
     margin: 0;
     padding: 0;
@@ -79,9 +104,9 @@ export function renderDetails(ctx: DetailsContext): TemplateResult {
   // The connection of something offline is only the last known one.
   const [link, ...others] = node.online === false ? [] : node.links;
   const loose = above.length === 0 && !box;
-  const facts: [string, string | TemplateResult | null][] = [
+  const facts: [string, string | TemplateResult | null, boolean?][] = [
     [t('status'), node.online === false ? t('offline') : loose ? t('loose') : null],
-    [t('way'), loose || box ? null : renderWay(above)],
+    [t('way'), loose || box ? null : renderWay(above), true],
     [t('connection'), link ? describeLink(i18n, link) : null],
     [t('data_rate'), link ? formatRates(i18n, link.rates) : null],
     [
@@ -104,7 +129,7 @@ export function renderDetails(ctx: DetailsContext): TemplateResult {
           ),
     ],
     [t('connected_devices'), ctx.connected === null ? null : plural('devices', ctx.connected)],
-    [t('ip'), node.ip],
+    [t('ip'), box || node.online ? renderAddress(ctx, node.ip) : node.ip],
     [t('mac'), node.mac],
     [t('area'), info?.area ?? null],
     [t('model'), node.model ?? info?.model ?? null],

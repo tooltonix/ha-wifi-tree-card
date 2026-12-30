@@ -51,6 +51,7 @@
   "current_rate": "In use right now",
   "connected_devices": "Connected to it",
   "ip": "IP address",
+  "open_address": "{name}, opens the web page of the device in a new tab",
   "mac": "MAC address",
   "area": "Area",
   "model": "Model",

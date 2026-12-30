@@ -13,8 +13,8 @@ export function renderSheet(sheet: {
   closeLabel: string;
   close: () => void;
   warnings: string[];
-  /** Name and value. Without a value, the line is left out. A template gets the full width. */
-  facts: [string, string | TemplateResult | null][];
+  /** Name and value. Without a value, the line is left out. `wide` puts the value below the name. */
+  facts: [name: string, value: string | TemplateResult | null, wide?: boolean][];
   actions: SheetAction[];
 }): TemplateResult {
   return html`<div class="sheet">
@@ -33,10 +33,10 @@ export function renderSheet(sheet: {
       </p>`,
     )}
     <dl>
-      ${sheet.facts.map(([name, value]) =>
+      ${sheet.facts.map(([name, value, wide]) =>
         value === null
           ? nothing
-          : html`<div class=${typeof value === 'string' ? nothing : 'wide'}>
+          : html`<div class=${wide ? 'wide' : nothing}>
               <dt>${name}</dt>
               <dd>${value}</dd>
             </div>`,
@@ -61,6 +61,7 @@ export const sheetStyles = css`
     border: 0;
     border-radius: 16px;
     overflow: auto;
+    overscroll-behavior: contain;
     color: var(--primary-text-color, #212121);
     background-color: Canvas;
     background-image: var(--tc-dialog);
