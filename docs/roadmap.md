@@ -41,6 +41,7 @@ Each version is usable on its own.
 ## 0.6 – Mesh symbol
 
 - [x] Repeaters in the mesh have a symbol of their own and are called mesh repeater
+- [x] A funnel for the filter button, because its lines looked like sorting next to the button for the view
 
 ## Default catalog
 
