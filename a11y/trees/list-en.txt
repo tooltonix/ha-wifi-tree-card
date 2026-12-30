@@ -1,0 +1,73 @@
+sectionheader
+  heading "Wi-Fi mesh" [level=2]
+  text "19 of 24 devices connected"
+  button "Problems" [hasPopup=dialog] (5 problems)
+  button "Search and filter" [hasPopup=dialog] (Search and filter)
+status [live=polite]
+list
+  listitem [level=1]
+    button "Collapse FRITZ!Box" [expanded]
+    button "FRITZ!Box FRITZ!Box. 8 devices" [hasPopup=dialog]
+    list
+      listitem [level=2]
+        button "Collapse Garden repeater" [expanded]
+        button "Offline. Garden repeater Repeater. Offline" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Pond pump Device. Offline" [hasPopup=dialog]
+      listitem [level=2]
+        button "Collapse Library repeater" [expanded]
+        button "Library repeater Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 4 devices" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Collapse Attic repeater" [expanded]
+            button "Attic repeater Repeater. Connection Wi-Fi 2.4 GHz Data rate 117 Mbit/s 2 devices" [hasPopup=dialog]
+            list
+              listitem [level=4]
+                button "Attic camera Device. Connection Wi-Fi 2.4 GHz Data rate 13 Mbit/s Signal -79 dBm , poor" [hasPopup=dialog]
+              listitem [level=4]
+                button "Weather station Device. Connection Wi-Fi 2.4 GHz Data rate 39 Mbit/s Signal -74 dBm , weak" [hasPopup=dialog]
+          listitem [level=3]
+            button "E-reader Device. Connection Wi-Fi 2.4 GHz Data rate 65 Mbit/s Signal -68 dBm , weak" [hasPopup=dialog]
+          listitem [level=3]
+            button "Reading lamp Device. Connection Wi-Fi 2.4 GHz Data rate 72 Mbit/s Signal -63 dBm , good" [hasPopup=dialog]
+          listitem [level=3]
+            button "Speaker shelf Device. Connection Wi-Fi 5 GHz Data rate 433 Mbit/s Signal -61 dBm , good" [hasPopup=dialog]
+      listitem [level=2]
+        button "Collapse Studio repeater" [expanded]
+        button "Studio repeater Repeater. Connection LAN Data rate 1 Gbit/s 3 devices" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Laptop red Device. Connection Wi-Fi 6 GHz Data rate 2.4 Gbit/s Signal -46 dBm , good" [hasPopup=dialog]
+          listitem [level=3]
+            button "Robot mower Device. Connection Wi-Fi 2.4 GHz Data rate 14 Mbit/s Signal -82 dBm , poor" [hasPopup=dialog]
+          listitem [level=3]
+            button "Studio display Device. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s Signal -52 dBm , good" [hasPopup=dialog]
+      listitem [level=2]
+        button "Collapse Workshop switch" [expanded]
+        button "Workshop switch Switch. Connection LAN Data rate 1 Gbit/s 2 devices" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Game console Device. Connection LAN Data rate 1 Gbit/s" [hasPopup=dialog]
+          listitem [level=3]
+            button "Television Device. Connection LAN Data rate 100 Mbit/s" [hasPopup=dialog]
+      listitem [level=2]
+        button "Door bell Device. Connection Wi-Fi 2.4 GHz Data rate 65 Mbit/s Signal -71 dBm , weak" [hasPopup=dialog]
+      listitem [level=2]
+        button "Home server Device. Connection LAN Data rate 1 Gbit/s" [hasPopup=dialog]
+      listitem [level=2]
+        button "Laptop grey Device. Offline" [hasPopup=dialog]
+      listitem [level=2]
+        button "Network printer Device. Connection LAN Data rate 100 Mbit/s" [hasPopup=dialog]
+      listitem [level=2]
+        button "Phone green Device. Connection Wi-Fi 5 GHz Data rate 780 Mbit/s Signal -58 dBm , good" [hasPopup=dialog]
+      listitem [level=2]
+        button "Tablet blue Device. Connection Wi-Fi 5 GHz Data rate 961 Mbit/s Signal -48 dBm , good" [hasPopup=dialog]
+heading "No connection reported" [level=3]
+paragraph
+  text "The FRITZ!Box knows these devices but reports no connection for them. They are probably offline or asleep."
+list
+  listitem [level=1]
+    button "Guest tablet Device. Connection –" [hasPopup=dialog]
+  listitem [level=1]
+    button "Old phone Device. Connection –" [hasPopup=dialog]

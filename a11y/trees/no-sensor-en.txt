@@ -1,0 +1,8 @@
+sectionheader
+  heading "Wi-Fi mesh" [level=2]
+status [live=polite]
+paragraph
+  strong
+    text "No mesh found."
+paragraph
+  text "This card needs the integration FRITZ! Mesh. An administrator can install it, then the mesh appears here."

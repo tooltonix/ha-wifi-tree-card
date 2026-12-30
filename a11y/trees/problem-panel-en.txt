@@ -1,0 +1,17 @@
+dialog "Problems" [modal]
+  heading "Problems" [level=2]
+  button "Close"
+  button "1 repeater/switch offline" [expanded]
+  list
+    listitem [level=1]
+      button "Garden repeater"
+      paragraph
+        text "It probably has no power, or it is too far away. Check the socket first."
+  button "1 slow repeater link"
+  button "2 poor signals"
+  button "1 repeater on Wi-Fi"
+  status [live=polite]
+    text "1 of 24 devices"
+  text "1 of 24 devices"
+  button "Clear"
+  button "Show 1 device"

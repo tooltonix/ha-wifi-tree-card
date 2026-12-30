@@ -1,0 +1,41 @@
+dialog "Robot mower" [modal]
+  status [live=polite]
+  heading "Robot mower" [level=2]
+  text "Device"
+  button "Close"
+  text "The signal is poor (-82 dBm). The device is probably too far from Studio repeater. Move one of them, or add a repeater."
+  DescriptionList
+    term
+      text "Way to the FRITZ!Box"
+    definition
+      text "Robot mower → Studio repeater → FRITZ!Box"
+    term
+      text "Connection"
+    definition
+      text "Wi-Fi 2.4 GHz"
+    term
+      text "Data rate"
+    definition
+      text "29 Mbit/s / 14 Mbit/s"
+    term
+      text "Signal"
+    definition
+      text "-82 dBm (poor)"
+    term
+      text "Wi-Fi standard"
+    definition
+      text "up to Wi-Fi 4"
+    term
+      text "IP address"
+    definition
+      text "192.0.2.20"
+    term
+      text "MAC address"
+    definition
+      text "02:00:00:00:00:0A"
+    term
+      text "Area"
+    definition
+      text "Garden"
+  button "More info"
+  button "Device page"

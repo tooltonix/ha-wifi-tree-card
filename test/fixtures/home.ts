@@ -1,6 +1,6 @@
 /** An invented home in the format of the topology sensor of FRITZ! Mesh 1.3.8. */
 import type { HassEntity } from '../../src/ha/types';
-import home from './home.json';
+import home from './home.json' with { type: 'json' };
 
 export const SENSOR = 'sensor.fritz_box_mesh_192_0_2_1_topology';
 

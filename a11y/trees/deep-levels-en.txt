@@ -1,0 +1,41 @@
+sectionheader
+  heading "Wi-Fi mesh" [level=2]
+  text "8 of 8 devices connected"
+  button "Problems" [hasPopup=dialog] (8 problems)
+  button "Search and filter" [hasPopup=dialog] (Search and filter)
+status [live=polite]
+list
+  listitem [level=1]
+    button "Collapse FRITZ!Box" [expanded]
+    button "FRITZ!Box FRITZ!Box. 1 device" [hasPopup=dialog]
+    list
+      listitem [level=2]
+        button "Collapse Extension repeater number 1" [expanded]
+        button "Extension repeater number 1 Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+        list
+          listitem [level=3]
+            button "Collapse Extension repeater number 2" [expanded]
+            button "Extension repeater number 2 Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+            list
+              listitem [level=4]
+                button "Collapse Extension repeater number 3" [expanded]
+                button "Extension repeater number 3 Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                list
+                  listitem [level=5]
+                    button "Collapse Extension repeater number 4" [expanded]
+                    button "Extension repeater number 4 Repeater. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                    list
+                      listitem [level=6]
+                        button "Collapse Extension repeater number 5" [expanded]
+                        button "Extension repeater number 5 Repeater. Level 5. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                        list
+                          listitem [level=7]
+                            button "Collapse Extension repeater number 6" [expanded]
+                            button "Extension repeater number 6 Repeater. Level 6. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                            list
+                              listitem [level=8]
+                                button "Collapse Extension repeater number 7" [expanded]
+                                button "Extension repeater number 7 Repeater. Level 7. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s 1 device" [hasPopup=dialog]
+                                list
+                                  listitem [level=9]
+                                    button "Extension repeater number 8 Repeater. Level 8. Connection Wi-Fi 5 GHz Data rate 867 Mbit/s" [hasPopup=dialog]
