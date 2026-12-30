@@ -90,7 +90,7 @@ Start with a fresh instance each time, because the setup creates the users. `HA_
 
 The manual installation of the README was followed on 2026-12-30 with the file of release 0.1.0: a fresh Home Assistant 2026.12.4, FRITZ! Mesh 1.3.8 with invented raw mesh data (its debug option reads them from a file), the resource and the card added in the interface.
 
-Not checked: the installation from the Marketplace, because it needs a GitHub login, and a real FRITZ!Box.
+Not checked: the installation from the Marketplace, because it needs a GitHub login. A real FRITZ! mesh is no part of the automatic checks. The card has been running with one since 2026-12-30.
 
 ## Fixtures
 

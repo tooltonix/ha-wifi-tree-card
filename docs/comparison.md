@@ -39,6 +39,7 @@ This card needs that integration and would not exist without it. The integration
 | Signal strength in the list | ROW-1. In FRITZ! Mesh, the sensor has it, the card does not show it |
 | Highlights the way to the FRITZ!Box | FIND-2 |
 | Details of each device, with area and device page | DET-1 |
+| Opens the web page of a device from its IP address | DET-4 |
 | Collapsing branches | TREE-3 |
 | One entry for a device with a stale second connection | TREE-6, compare [issue 26](https://github.com/werthdavid/homeassistant-fritzmesh/issues/26) |
 | German texts in the card | I18N-1 |

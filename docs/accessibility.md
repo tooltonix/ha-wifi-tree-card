@@ -9,7 +9,7 @@ This page does not claim conformance. It says what was checked, how, and what is
 | | |
 |---|---|
 | Date | 2026-12-30 |
-| Checked | The card before its first release |
+| Checked | The card before its first release. The automatic checks again for 0.2.1 |
 | Browser | Chromium only |
 | States | The 23 states in `a11y/states.ts`: list, collapsed, selected, search, filter, both panels, no match, nothing passes the filters, three kinds of details, no new data, no sensor, sensor not ready, unknown sensor, no mesh, missing values, deep levels, long names |
 | axe | Each state in light and dark, on phone and desktop, in English and German, and once in a custom theme |
@@ -65,7 +65,7 @@ This page does not claim conformance. It says what was checked, how, and what is
 | 2.4.1 Bypass Blocks | A | HA | Read: concerns the page. The card has a heading |
 | 2.4.2 Page Titled | A | HA | Read: concerns the page |
 | 2.4.3 Focus Order | A | Met | Keyboard: order equals position, and the focus survives Clear, an empty filter and a device that disappears. Test A11Y-6 |
-| 2.4.4 Link Purpose | A | Not applicable | Read: there are no links |
+| 2.4.4 Link Purpose | A | Met | Read: the only link is the IP address in the details. Its name says that it opens the web page of the device |
 | 2.4.5 Multiple Ways | AA | HA | Read: concerns sets of pages |
 | 2.4.6 Headings and Labels | AA | Met | Tree and texts, read. Tests A11Y-20 and USE-7 |
 | 2.4.7 Focus Visible | AA | Met | Measured: pixels that change with the focus, test A11Y-8. **Found and fixed:** disabled check boxes, and the button **Show** without a result, faded together with their focus outline |
