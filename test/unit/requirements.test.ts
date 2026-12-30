@@ -36,6 +36,14 @@ describe('requirements for accessibility, usability and themes', () => {
   });
 });
 
+describe('structure', () => {
+  it('SRC-3 only the sources know field names of an integration', () => {
+    const field = /mesh_nodes|unassigned_clients|_kbps|parent_uid|connection_state|ha_entity_/;
+    const knows = files('src', '.ts').filter((file) => field.test(read(file)));
+    expect(knows).toEqual(['src/sources/fritzmesh.ts']);
+  });
+});
+
 describe('look', () => {
   const sources = files('src', '.ts').map((file) => ({ file, text: read(file) }));
 

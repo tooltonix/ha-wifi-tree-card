@@ -10,7 +10,7 @@ const FIELDS = {
     'Report repeaters on Wi-Fi',
     'Good signal from (dBm)',
     'Weak signal from (dBm)',
-    'Slow repeater link below (Mbit/s)',
+    'Slow repeater/switch link below (Mbit/s)',
     'Language',
   ],
   de: [

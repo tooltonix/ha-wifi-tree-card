@@ -351,6 +351,29 @@ describe('details', () => {
     expect(query('.selection')).toBeNull();
   });
 
+  it('DET-1 A11Y-4 closes if the device goes offline and offline devices are hidden', async () => {
+    await mount(fakeHass(), { show_offline: false });
+    const dialog = await openDetails('Home server');
+    await update((home) => {
+      client(home, 'Home server').connection_state = 'DISCONNECTED';
+    });
+    expect(dialog.open).toBe(false);
+    expect(query('.selection')).toBeNull();
+    expect(all('.row.faded')).toEqual([]);
+  });
+
+  it('FIND-3 drops the filter for a band that no longer occurs', async () => {
+    await mount();
+    await press('[data-focus="open-filters"]');
+    await press('[data-focus="f:band_6"]');
+    expect(query('.selection')).not.toBeNull();
+    await update((home) => {
+      Object.assign(client(home, 'Laptop red'), { wifi_band: '5', interface_name: 'AP:5G:0' });
+    });
+    expect(query('[data-focus="f:band_6"]')).toBeNull();
+    expect(query('.selection')).toBeNull();
+  });
+
   it('FIND-2 highlights the path until Esc or Clear', async () => {
     await mount();
     const select = async (name: string) => {
@@ -382,7 +405,7 @@ describe('problems', () => {
     await mount();
     expect(problems()).toEqual([
       '1 repeater/switch offline',
-      '1 slow repeater link',
+      '1 slow repeater/switch link',
       '2 poor signals',
       '1 repeater on Wi-Fi',
     ]);

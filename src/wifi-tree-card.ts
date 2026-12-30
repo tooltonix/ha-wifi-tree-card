@@ -10,6 +10,7 @@ import { countConnected, listStyles, renderList } from './list';
 import { allEntries, buildTree, pathTo, withPaths } from './model/build-tree';
 import {
   applyFilters,
+  BAND_FILTERS,
   countFilters,
   FILTERS,
   type Filter,
@@ -220,8 +221,8 @@ export class WifiTreeCard extends LitElement {
   }
 
   private forgetSelected(): void {
-    const known = this.state.mesh?.nodes.some(({ id }) => id === this.selected);
-    if (known) return;
+    // Not the mesh: the card may hide what went offline.
+    if (this.tree && allEntries(this.tree).some(({ node }) => node.id === this.selected)) return;
     // Closing returns the focus to the row, which is gone too.
     if (this.detailsOpen) this.focusKeeper.remember(`m:${this.selected}`);
     this.detailsOpen = false;
@@ -248,6 +249,14 @@ export class WifiTreeCard extends LitElement {
     // A solved problem no longer filters.
     if (!problem) this.openProblem = null;
 
+    this.bands = BANDS.filter((band) =>
+      nodes.some(({ links }) => links.some((link) => link.band === band)),
+    );
+    // Its button is gone, so nobody could switch it off.
+    for (const band of BANDS) {
+      if (!this.bands.includes(band)) this.filters.delete(BAND_FILTERS[band]);
+    }
+
     const parentOf = ({ parent }: MeshNode): string => parent ?? '';
     const areaOf = (node: MeshNode): string => this.infoOf(node)?.area ?? '';
     // A parent or area that no longer exists does not filter.
@@ -273,9 +282,6 @@ export class WifiTreeCard extends LitElement {
       (area) => area || t('no_area'),
       (group) => pass(group.filter(below)).length,
       locale,
-    );
-    this.bands = BANDS.filter((band) =>
-      nodes.some(({ links }) => links.some((link) => link.band === band)),
     );
     const chosen = nodes.filter((node) => below(node) && inside(node));
     this.counts = countFilters(chosen, this.filters, thresholds);

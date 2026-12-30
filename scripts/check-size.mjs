@@ -6,6 +6,7 @@ const limit = 60_000;
 const code = readFileSync(file);
 const size = gzipSync(code).length;
 
+// PERF-3
 console.log(`dist/wifi-tree-card.js: ${size} bytes gzip (limit ${limit})`);
 if (size > limit) {
   console.error('Bundle size limit exceeded.');

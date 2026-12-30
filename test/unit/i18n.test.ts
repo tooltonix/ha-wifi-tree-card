@@ -24,7 +24,7 @@ describe('languages', () => {
     expect(localizer('de').plural('devices', 1200)).toBe('1.200 Geräte');
   });
 
-  it('writes a time as set in the profile', () => {
+  it('I18N-2 writes a time as set in the profile', () => {
     const noon = new Date(2026, 4, 4, 15, 30).getTime();
     expect(localizer('en', '24').dateTime(noon)).toContain('15:30');
     expect(localizer('de', '12').dateTime(noon)).toContain('03:30');

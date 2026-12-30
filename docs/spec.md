@@ -38,7 +38,7 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| SRC-1 | The card reads the topology sensor of the integration [FRITZ! Mesh](https://github.com/werthdavid/homeassistant-fritzmesh) (version 1.3.7 or newer). It finds the sensor by its content, so a renamed sensor works too. With several, `entity` chooses one. |
+| SRC-1 | The card reads the topology sensor of the integration [FRITZ! Mesh](https://github.com/werthdavid/homeassistant-fritzmesh) (developed for version 1.3.8). It finds the sensor by its content, so a renamed sensor works too. With several, `entity` chooses one. |
 | SRC-2 | It works for all users, including read-only ones. |
 | SRC-3 | Only `src/sources/` knows field names of an integration. A further source can be added without changing the model or the interface. |
 | SRC-4 | Unknown, missing or damaged fields never cause an error card. A value that cannot be read counts as missing. |
@@ -93,10 +93,10 @@ A FRITZ!Box knows which device is connected to which repeater, by cable or by Wi
 
 | ID | Requirement |
 |---|---|
-| INS-1 | A panel (FIND-6) lists the problems: offline repeaters, slow connections of repeaters, poor signal, repeaters on Wi-Fi. Each device counts once, with its most urgent problem. Tapping an entry lists its devices and filters the tree to them, and tapping a device closes the panel and leads to its row. With no problems, there is no button for them. |
+| INS-1 | A panel (FIND-6) lists the problems: offline repeaters, slow connections of repeaters, poor signal, repeaters on Wi-Fi. Each device counts once, with its most urgent problem. A repeater or switch without any reported connection counts as offline. Tapping an entry lists its devices and filters the tree to them, and tapping a device closes the panel and leads to its row. With no problems, there is no button for them. |
 | INS-2 | Each device in an entry has at least one likely cause and a next step. |
 | INS-3 | If a repeater is offline behind another offline repeater, the card names the first one as the likely cause. |
-| INS-4 | No problem on their own: the 2.4 GHz band, an offline device, a weak but usable signal, an unknown value. |
+| INS-4 | No problem on their own: the 2.4 GHz band, an offline device, a weak but usable signal, an unknown data rate or signal. |
 | INS-5 | A repeater on Wi-Fi is a hint, not a fault. `report_wifi_repeaters: false` turns this entry off. |
 
 Rules: every rule is a pure function with its own tests, without AI and without a network request. Wording states likelihood ("probably"), never certainty.
@@ -222,7 +222,7 @@ A repeater has no signal strength here, because the topology sensor does not con
 
 ## 6. Acceptance for 1.0
 
-- Every requirement above has at least one automated test that names its ID, or accessibility.md says why it cannot be tested.
+- Every requirement above has at least one automated test or check in CI that names its ID, or accessibility.md says why it cannot be tested.
 - No accessibility or usability requirement is open without a reason in accessibility.md.
 - A new user gets from installation to a visible tree using only the README.
 - Feedback from at least three installations with a real FRITZ! mesh.

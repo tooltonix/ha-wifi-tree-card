@@ -7,7 +7,7 @@ dialog "Problems" [modal]
       button "Garden repeater"
       paragraph
         text "It probably has no power, or it is too far away. Check the socket first."
-  button "1 slow repeater link"
+  button "1 slow repeater/switch link"
   button "2 poor signals"
   button "1 repeater on Wi-Fi"
   status [live=polite]
