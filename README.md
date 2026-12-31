@@ -74,19 +74,9 @@ First install [FRITZ! Mesh](https://github.com/werthdavid/homeassistant-fritzmes
 
 The Marketplace is built into Home Assistant since version 2026.11 and replaces HACS. You need administrator rights.
 
-The card is not in the default catalog yet. Add it from its link, which needs a GitHub account:
-
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=tooltonix&repository=ha-wifi-tree-card&category=plugin)
-
-Or by hand:
-
-1. Go to **Settings > Marketplace** and choose **Add from link**.
-2. Enter `https://github.com/tooltonix/ha-wifi-tree-card` and the type **Dashboard**. Connect your GitHub account if you are asked to.
-
-Then:
-
-1. Open **WiFi Tree Card** in the Marketplace and choose **Install**.
-2. Reload the browser page.
+1. Go to **Settings > Marketplace** and search for **WiFi Tree Card**.
+2. Open it and choose **Install**.
+3. Reload the browser page.
 
 New versions appear under **Settings > Updates**.
 
