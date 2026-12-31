@@ -54,8 +54,8 @@ Each version is usable on its own.
 ## Default catalog
 
 - [x] First release, checked with `hacs/action` without exceptions
-- [ ] Apply for the default catalog
-- [ ] After the card is accepted, shorten the installation in the README
+- [x] Apply for the default catalog, accepted on 2026-12-31 ([hacs/default#17712](https://github.com/hacs/default/pull/17712))
+- [x] Shorten the installation in the README: searching in the Marketplace is enough
 
 The next milestones have no version number yet.
 
